@@ -1,0 +1,7 @@
+{
+  "_note": "Each new repo sets repo_name, repo_url, year and description to its own values. ship-check fails while repo_name is still the template's own name.",
+  "description": "Private, offline Battle Cats collection checklist: cats and forms, levels, wishlist, completion stats. Runs in your browser, nothing is uploaded.",
+  "repo_name": "bc-checklist",
+  "repo_url": "https://github.com/ASM-21/bc-checklist",
+  "year": 2026
+}
