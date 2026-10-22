@@ -1,7 +1,6 @@
-<!-- skeleton -->
 # Maintaining
 
-How the shared machinery from bc-template works, and how to keep it working with almost no effort. The sections up to "Removing the template demo" come from the template and stay true in every repo. Add this repo's own pipelines in the last section, then remove the skeleton marker at the top.
+How the shared machinery from bc-template works, and how to keep it working with almost no effort. The sections up to "Removing the template demo" come from the template and stay true in every repo. The last section covers this repo's own code and checks.
 
 ## Make targets
 
@@ -110,4 +109,12 @@ In M1, once the repo has its first real schema, output, claim and console exampl
 
 ## This repo's pipelines
 
-Each workflow this repo adds: what it fetches, its schedule, its sanity gates, its failure keys, and how to rerun it by hand.
+Interim, written at milestone M1. No workflow of this repo fetches anything yet; the refresh workflow (a pull request for each new bc-dataset release) and the Pages workflow arrive in M3 and will be described here.
+
+What exists now:
+
+- `python -m src.refresh.validate_units`: the gate a new unit list must pass before it is published. It checks `site/data/units.json` against its schema, the sort order and repeats, canonical JSON form, and that `site/data/PROVENANCE.json` holds the right hashes. `make test` runs it on the committed list.
+- `python -m src.refresh.golden`: compares the human observations in `tests/golden/` with the unit list. `make test` fails if any case fails.
+- `site/app/contract.js`, `site/app/validate.js`, `site/app/migrate.js`: the app's import check and migrations. When a schema changes, bump its `schema_version` default, update `site/app/contract.js` (tests/js/contract.test.js compares the two), add a migration step in `site/app/migrate.js` for the profile backup, and add a test that the step loses nothing.
+- `fixtures/`: synthetic test files, written by `python tests/make_synthetic_fixtures.py`. Edit the script, not the files.
+- JavaScript tests run with Node's built-in runner (`node --test`), no packages. `package.json` sets `"type": "module"` so the app's ES modules load in Node unchanged.

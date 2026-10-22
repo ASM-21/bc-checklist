@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "bc-checklist"
 type: software
-abstract: "Shared starter folder for the Battle Cats community tool suite."
+abstract: "Private, offline Battle Cats collection checklist: cats and forms, levels, wishlist, completion stats. Runs in your browser, nothing is uploaded."
 authors:
   - family-names: Morrissey
     given-names: Andrew

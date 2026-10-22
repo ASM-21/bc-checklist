@@ -1,44 +1,41 @@
-<!-- skeleton -->
 # bc-checklist
 
-One sentence: what this Battle Cats tool is and who it is for, using the words players search for (for example "Battle Cats", the tool's job, the regions).
+A private, offline Battle Cats collection checklist for EN and JP players: tick the cats and forms you own, note levels, keep a wishlist and see what is missing. It runs in your browser and uploads nothing.
 
-> Warning: this tool never asks for, stores or sends transfer codes, confirmation codes or any account data. Never paste them anywhere.
+> This tool never asks for your transfer code or confirmation code. Never enter them anywhere.
 
-## Use it in 30 seconds
+## Status: in development, not usable yet
 
-Copy-paste steps that work from a fresh clone, written as `console example` blocks so `make examples` runs them.
+This repo is being built in stages (docs/PROGRESS.md). What exists today:
 
-## Example output
+- The file formats: the profile backup, `owned.json` for bc-counters, and the unit list. They are described in [docs/DATA_MODEL.md](docs/DATA_MODEL.md) and field by field in [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
+- The import check and migration code the app will use, with tests.
+- The checks that guard the unit list and the human observations it will be compared with.
 
-Real output from the latest run. Every number sits inside a claim marker and is written by `make claims`.
+What does not exist yet: the app itself, and any real unit list. The unit list will come only from a tagged release of the sibling repo bc-dataset. Until then the committed list is empty on purpose, so nothing here shows a wrong or out-of-date list.
 
 ## What it is not
 
-What this tool does not do, with links to the Battle Cats Wiki on Miraheze for explanations and to the sibling suite tools.
+It is not a wiki, a save editor or an account tool. For what a cat does, use the [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/). It never touches your game account and never shows game art.
 
 ## How accurate it is
 
-A status table (verified-in-game, cross-checked, single-source, unverified) with a link to [docs/ACCURACY.md](docs/ACCURACY.md).
+There is no game data in the repo yet, so there is nothing to rate. [docs/ACCURACY.md](docs/ACCURACY.md) explains how each value will be labeled.
 
-## Install and usage
+## Check it yourself
 
-Install from a git tag (`pip install git+https://github.com/ASM-21/<repo>@vX.Y.Z` style) and the main commands, each with `--help`.
+You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and Node 22 or later.
 
-## Data dictionary
-
-Link to [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md), generated from the JSON Schemas in `schemas/`.
-
-## FAQ
-
-Questions in the community's own words, with short answers and wiki links.
+```sh
+make verify
+```
 
 ## Report a wrong value or contribute
 
 Use the "Report a wrong value" issue form. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Credits, license and non-affiliation
+## License and non-affiliation
 
-Credits to the projects this tool builds on, once confirmed in Stage 1. Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
+Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
 
 Unofficial fan project. Not affiliated with or endorsed by PONOS Corp. The Battle Cats, its names and its game data are the property of PONOS.

@@ -1,7 +1,7 @@
 [project]
 name = "bc-checklist"
 version = "0.1.0"
-description = "Shared starter folder for the Battle Cats community tool suite."
+description = "Private, offline Battle Cats collection checklist: cats and forms, levels, wishlist, completion stats. Runs in your browser, nothing is uploaded."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"

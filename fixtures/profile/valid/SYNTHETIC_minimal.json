@@ -1,0 +1,17 @@
+{
+  "exported_utc": "2026-10-22T12:00:00.000Z",
+  "format": "bc-checklist-profiles",
+  "profiles": [
+    {
+      "completion_set": "cat_guide",
+      "created_utc": "2026-10-22T10:00:00.000Z",
+      "data_game_version": null,
+      "name": "SYNTHETIC profile",
+      "profile_id": "p-min",
+      "region": "en",
+      "units": [],
+      "updated_utc": "2026-10-22T11:00:00.000Z"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

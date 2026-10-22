@@ -1,0 +1,16 @@
+{
+  "case_id": "SYNTHETIC_en-missing-unit",
+  "evidence": "SYNTHETIC: test plumbing only, not an observation",
+  "form": null,
+  "game_version": "15.6.0",
+  "kind": "unit",
+  "observed": {
+    "form_count": 2
+  },
+  "observed_by": "SYNTHETIC",
+  "observed_date": "2026-10-22",
+  "region": "en",
+  "schema_version": "1.0.0",
+  "source": "in-game",
+  "unit_id": 99
+}

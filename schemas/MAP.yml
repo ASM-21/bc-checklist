@@ -1,3 +1,14 @@
 # Data files to validate: glob pattern (relative to the repo root) -> schema.
-# Used by tools/validate_schemas.py. Delete the template_demo line in M1.
-"template_demo/output/*.json": schemas/template_demo_output.schema.json
+# Used by tools/validate_schemas.py. Fixtures in invalid/ and invariant/
+# folders are left out on purpose: they must fail (tests/test_contracts.py).
+"site/data/units.json": schemas/units.schema.json
+"site/data/PROVENANCE.json": schemas/provenance.schema.json
+"tests/golden/*.json": schemas/golden_case.schema.json
+"fixtures/profile/valid/*.json": schemas/profile.schema.json
+"fixtures/profile/invariant/*.json": schemas/profile.schema.json
+"fixtures/owned/valid/*.json": schemas/owned.schema.json
+"fixtures/units/valid/*.json": schemas/units.schema.json
+"fixtures/units/invariant/*.json": schemas/units.schema.json
+"fixtures/golden/pass/*.json": schemas/golden_case.schema.json
+"fixtures/golden/fail/*.json": schemas/golden_case.schema.json
+"fixtures/golden/skipped/*.json": schemas/golden_case.schema.json

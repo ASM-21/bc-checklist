@@ -1,7 +1,6 @@
-<!-- skeleton -->
 # First run checklist
 
-What a human checks after the first real run in GitHub Actions (CLAUDE.md A10). The first part comes from the template and applies to every repo. Add this repo's own checks in the second part, then remove the skeleton marker.
+What a human checks after the first real run in GitHub Actions (CLAUDE.md A10). The first part comes from the template and applies to every repo. The second part is this repo's own.
 
 ## From the template
 
@@ -16,4 +15,8 @@ What a human checks after the first real run in GitHub Actions (CLAUDE.md A10). 
 
 ## This repo
 
-Checks specific to this repo's pipelines and outputs: what the first real output should contain, which counts to compare against the source, and what to do if the first run fails.
+Interim, written at milestone M1. The refresh and Pages workflows arrive in M3 and add their own checks here.
+
+1. In the first `ci` run, confirm the `node --test` step ran the JavaScript tests in tests/js/ (the log ends with a pass count and `fail 0`), rather than printing that node was not found.
+2. Confirm the `make ship-check` step ran (it runs because `template_demo/` is gone) and passed.
+3. Nothing in this repo fetches data yet, so a failed first run changes nothing.

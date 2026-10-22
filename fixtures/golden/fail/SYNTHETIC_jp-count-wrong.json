@@ -1,0 +1,16 @@
+{
+  "case_id": "SYNTHETIC_jp-count-wrong",
+  "evidence": "SYNTHETIC: test plumbing only, not an observation",
+  "form": null,
+  "game_version": "15.7.0",
+  "kind": "cat_guide_count",
+  "observed": {
+    "count": 3
+  },
+  "observed_by": "SYNTHETIC",
+  "observed_date": "2026-10-22",
+  "region": "jp",
+  "schema_version": "1.0.0",
+  "source": "in-game",
+  "unit_id": null
+}

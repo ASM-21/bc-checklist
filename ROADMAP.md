@@ -1,26 +1,25 @@
 # Roadmap
 
 This roadmap is short on purpose. Scope grows only after the current version
-is accurate and passes its audit. Each tool repo replaces the sections below
-with its own plan from docs/SPEC.md.
+is accurate and passes its audit. The v1 scope is in docs/SPEC.md section 4.
 
 ## Now
 
-- Stage 1 recon: confirm the sources named in docs/SPEC.md and check for
-  existing tools that already do this job.
+- Stage 2, milestone M2 (core app): waits for bc-dataset's real unit data.
 
 ## Next
 
-- Stage 2 build in four milestones: contracts, core, delivery, docs and
-  handoff (CLAUDE.md section 9).
-- Stage 3 independent audit by a fresh session.
+- M3: installable offline site, the refresh workflow that opens a pull request
+  for each new bc-dataset release, and the Pages workflow.
+- M4: docs and handoff. Then Stage 3, an independent audit by a fresh session.
 
-## Later
+## Later (v1.1 and v1.2, not now)
 
-- Stretch items from the spec, marked experimental, only after the definition
-  of done is met.
+- Talents, treasures by chapter, stage clears.
+- godfat's Battle Cats Rolls owned-cats code, only once its format is read
+  from source at a pinned commit (it could not be in Stage 1).
 
 ## Not planned
 
-- Anything CLAUDE.md section 3 rules out: save editing, account access, game
-  assets, raw game files, hosting or paid services.
+- Game art of any kind, including icons. Save editing, account access, raw
+  game files, hosting or paid services (CLAUDE.md section 3).

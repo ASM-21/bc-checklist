@@ -1,0 +1,16 @@
+{
+  "case_id": "SYNTHETIC_en-name-wrong",
+  "evidence": "SYNTHETIC: test plumbing only, not an observation",
+  "form": 0,
+  "game_version": "15.6.0",
+  "kind": "unit",
+  "observed": {
+    "name": "SYNTHETIC other name"
+  },
+  "observed_by": "SYNTHETIC",
+  "observed_date": "2026-10-22",
+  "region": "en",
+  "schema_version": "1.0.0",
+  "source": "in-game",
+  "unit_id": 0
+}

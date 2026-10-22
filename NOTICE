@@ -1,4 +1,4 @@
-bc-template
+bc-checklist
 Copyright 2026 Andrew Morrissey
 
 Licensed under the Apache License, Version 2.0. The full licence text is in
@@ -36,4 +36,12 @@ status ("unverified" is a valid status).
 
 | Source | What this repo uses | Pinned commit or version | Licence | Licence status |
 |---|---|---|---|---|
-| none | The template contains no game data and reads no upstream game source. Each tool repo lists its sources here. | n/a | n/a | n/a |
+| bc-dataset (sibling suite repo) | Will be the only source of site/data/units.json, through a tagged release with PROVENANCE.json. Not used yet. | none yet | Apache-2.0 (suite rule) | pending |
+| fieryhenry/BCData, GitHub mirror | Read in Stage 1 recon to learn file layouts and count units. Nothing copied. | ce139aac2d644ecca895e90fc1151f8f1729ae74 | none found | none found |
+| battlecatsultimate/BCU_java_util_common | Read in Stage 1 for column meanings. No code copied. | 8920447e73bea56289a2da5a2a9294e24ff08c67 | none found | none found |
+| fieryhenry/tbcml | Read in Stage 1 for column meanings. No code copied. | 9bb62d99b2b1e0da113c5592685a47f720bf7a4d | GPL-3.0 | read from LICENSE at that commit |
+| thasmin/bcplanner | Read in Stage 1 for column meanings. No code copied. | 128e2b2acbafbc21ad4e4a1a2525bc399648d810 | none found | none found |
+| GeckMan/Battle-Cats-Progress-Tracker | Read in Stage 1 as a lead and for comparison. No code copied. | 62e35aa00057762c9c83e64e0ae1f16adb603bcc | none found | none found |
+| xirba13/battle-cats-gacha-explorer | Read in Stage 1 for comparison. No code copied. | 6f7f80c | Unlicense | read from LICENSE at that commit |
+| fieryhenry/BCSFE-Python | Only its README and LICENSE were read in Stage 1. Not used. | 85fb94c | GPL-3.0 | read from LICENSE at that commit |
+| godfat/battle-cats-rolls | Not read (host blocked in Stage 1). Its owned-cats code is not supported in v1. | none | Apache-2.0 per a summarized page | unverified |

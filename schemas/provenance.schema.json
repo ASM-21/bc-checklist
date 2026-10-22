@@ -1,0 +1,83 @@
+{
+  "$id": "https://github.com/ASM-21/bc-checklist/schemas/provenance.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "input": {
+      "additionalProperties": false,
+      "description": "One file taken from the bc-dataset release.",
+      "properties": {
+        "name": {
+          "description": "File name of the release asset or snapshot file.",
+          "examples": ["units.jsonl"],
+          "minLength": 1,
+          "type": "string",
+          "x-unit": null
+        },
+        "sha256": {
+          "description": "SHA-256 of the file's bytes as downloaded, lowercase hex.",
+          "examples": ["e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"],
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string",
+          "x-unit": null
+        }
+      },
+      "required": ["name", "sha256"],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Where site/data/units.json came from (CLAUDE.md section 2: source repo, tag, sha256, date). Written next to units.json by the refresh script.",
+  "properties": {
+    "inputs": {
+      "description": "Every bc-dataset file used to build units.json, sorted by name. Empty while no release has been vendored.",
+      "examples": [[]],
+      "items": {"$ref": "#/$defs/input"},
+      "type": "array",
+      "x-unit": null
+    },
+    "note": {
+      "description": "One plain sentence about the state of the data, shown to maintainers.",
+      "examples": ["No bc-dataset release has been vendored yet, so the unit list is empty."],
+      "maxLength": 500,
+      "type": "string",
+      "x-unit": null
+    },
+    "output_sha256": {
+      "description": "SHA-256 of site/data/units.json as written, lowercase hex. A test checks that it matches the file.",
+      "examples": ["e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"],
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string",
+      "x-unit": null
+    },
+    "retrieved_utc": {
+      "description": "When the release files were downloaded, ISO 8601 UTC with a Z suffix. Null while no release has been vendored.",
+      "examples": ["2026-10-22T12:00:00Z", null],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,6})?Z$",
+      "type": ["string", "null"],
+      "x-unit": "utc"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "description": "Version of this schema, SemVer. The schema's default is the current version.",
+      "examples": ["1.0.0"],
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "source_repo": {
+      "description": "Repository URL of the bc-dataset release. Null while no release has been vendored.",
+      "examples": ["https://github.com/ASM-21/bc-dataset", null],
+      "type": ["string", "null"],
+      "x-unit": null
+    },
+    "tag": {
+      "description": "Git tag of the bc-dataset release. Null while no release has been vendored.",
+      "examples": ["v1.0.0", null],
+      "type": ["string", "null"],
+      "x-unit": null
+    }
+  },
+  "required": ["schema_version", "source_repo", "tag", "retrieved_utc", "inputs", "output_sha256", "note"],
+  "title": "Unit list provenance (site/data/PROVENANCE.json)",
+  "type": "object"
+}

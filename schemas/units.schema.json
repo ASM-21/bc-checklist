@@ -1,0 +1,193 @@
+{
+  "$id": "https://github.com/ASM-21/bc-checklist/schemas/units.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "form": {
+      "additionalProperties": false,
+      "description": "One form of a unit, as listed by bc-dataset.",
+      "properties": {
+        "form": {
+          "description": "Form index, exactly as bc-dataset numbers it (suite contract field name). This tool never renumbers forms.",
+          "examples": [0, 1],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "name": {
+          "description": "Name of this form in the region's language, copied from bc-dataset's names table. Null when bc-dataset has no name for it.",
+          "examples": ["SYNTHETIC form name", null],
+          "maxLength": 200,
+          "type": ["string", "null"],
+          "x-unit": null
+        }
+      },
+      "required": ["form", "name"],
+      "type": "object"
+    },
+    "rarity_label": {
+      "additionalProperties": false,
+      "description": "Display label for one rarity code in one region.",
+      "properties": {
+        "label": {
+          "description": "Label shown in filters and on rows, copied from bc-dataset's names table.",
+          "examples": ["SYNTHETIC rarity label"],
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string",
+          "x-unit": null
+        },
+        "rarity": {
+          "description": "Rarity code as stored in bc-dataset.",
+          "examples": [0],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        }
+      },
+      "required": ["rarity", "label"],
+      "type": "object"
+    },
+    "region_list": {
+      "additionalProperties": false,
+      "description": "The unit list for one region at one game version.",
+      "properties": {
+        "field_status": {
+          "additionalProperties": false,
+          "description": "Verification status (CLAUDE.md A3) of each unit field in this region's list, taken from bc-dataset's column registry. The app shows these next to the values.",
+          "examples": [{"form_name": "cross-checked", "in_cat_guide": "single-source", "max_base_level": "cross-checked", "max_plus_level": "cross-checked", "rarity": "cross-checked", "rarity_label": "single-source"}],
+          "properties": {
+            "form_name": {"$ref": "#/$defs/status", "description": "Status of forms[].name.", "examples": ["cross-checked"], "x-unit": null},
+            "in_cat_guide": {"$ref": "#/$defs/status", "description": "Status of in_cat_guide.", "examples": ["single-source"], "x-unit": null},
+            "max_base_level": {"$ref": "#/$defs/status", "description": "Status of max_base_level.", "examples": ["cross-checked"], "x-unit": null},
+            "max_plus_level": {"$ref": "#/$defs/status", "description": "Status of max_plus_level.", "examples": ["cross-checked"], "x-unit": null},
+            "rarity": {"$ref": "#/$defs/status", "description": "Status of the rarity code.", "examples": ["cross-checked"], "x-unit": null},
+            "rarity_label": {"$ref": "#/$defs/status", "description": "Status of rarity_labels[].label.", "examples": ["single-source"], "x-unit": null}
+          },
+          "required": ["rarity", "rarity_label", "form_name", "in_cat_guide", "max_base_level", "max_plus_level"],
+          "type": "object",
+          "x-unit": null
+        },
+        "game_version": {
+          "description": "Game version of this list, in the form bc-dataset publishes it (suite contract).",
+          "examples": ["15.6.0"],
+          "pattern": "^[0-9]+(\\.[0-9]+)*$",
+          "type": "string",
+          "x-unit": null
+        },
+        "rarity_labels": {
+          "description": "Label for each rarity code used in this region. Sorted by rarity code.",
+          "examples": [[{"label": "SYNTHETIC rarity label", "rarity": 0}]],
+          "items": {"$ref": "#/$defs/rarity_label"},
+          "type": "array",
+          "x-unit": null
+        },
+        "region": {
+          "description": "Region code (suite contract).",
+          "enum": ["en", "jp", "kr", "tw"],
+          "examples": ["en"],
+          "type": "string",
+          "x-unit": null
+        },
+        "units": {
+          "description": "Every unit in this region's list, sorted by unit_id.",
+          "examples": [[]],
+          "items": {"$ref": "#/$defs/unit"},
+          "type": "array",
+          "x-unit": null
+        }
+      },
+      "required": ["region", "game_version", "field_status", "rarity_labels", "units"],
+      "type": "object"
+    },
+    "status": {
+      "description": "A verification status from CLAUDE.md A3.",
+      "enum": ["verified-in-game", "cross-checked", "single-source", "unverified"],
+      "examples": ["cross-checked"],
+      "type": "string",
+      "x-unit": null
+    },
+    "unit": {
+      "additionalProperties": false,
+      "description": "One unit (one cat) in a region's list.",
+      "properties": {
+        "forms": {
+          "description": "The unit's forms, sorted by form index. May be empty if bc-dataset lists no forms for the unit.",
+          "examples": [[{"form": 0, "name": "SYNTHETIC form name"}]],
+          "items": {"$ref": "#/$defs/form"},
+          "type": "array",
+          "x-unit": null
+        },
+        "in_cat_guide": {
+          "description": "True when bc-dataset marks the unit as shown in the in-game Cat Guide. The default completion count uses only these units. Null when bc-dataset does not say.",
+          "examples": [true, null],
+          "type": ["boolean", "null"],
+          "x-unit": null
+        },
+        "max_base_level": {
+          "description": "Base level cap from bc-dataset. Used only for a soft warning, never to block or clamp an entry. Null when bc-dataset publishes no cap.",
+          "examples": [50, null],
+          "minimum": 0,
+          "type": ["integer", "null"],
+          "x-unit": "level"
+        },
+        "max_plus_level": {
+          "description": "Plus-level cap from bc-dataset. Used only for a soft warning. Null when bc-dataset publishes no cap.",
+          "examples": [70, null],
+          "minimum": 0,
+          "type": ["integer", "null"],
+          "x-unit": "level"
+        },
+        "rarity": {
+          "description": "Rarity code from bc-dataset; its label is in the region's rarity_labels. Null when unknown.",
+          "examples": [2, null],
+          "minimum": 0,
+          "type": ["integer", "null"],
+          "x-unit": null
+        },
+        "unit_id": {
+          "description": "Unit ID, exactly as bc-dataset assigns it (suite contract). Stable across dataset versions.",
+          "examples": [0],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        }
+      },
+      "required": ["unit_id", "rarity", "in_cat_guide", "forms", "max_base_level", "max_plus_level"],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The unit list the app loads from site/data/units.json. Built only from a tagged bc-dataset release or a vendored bc-dataset snapshot with PROVENANCE.json. Holds facts only (IDs, codes, names, counts), never art.",
+  "properties": {
+    "dataset_repo": {
+      "description": "Repository URL of the bc-dataset release this list was built from. Null while no release has been vendored.",
+      "examples": ["https://github.com/ASM-21/bc-dataset", null],
+      "type": ["string", "null"],
+      "x-unit": null
+    },
+    "dataset_tag": {
+      "description": "Git tag of that bc-dataset release, shown in the app footer as the data version. Null while no release has been vendored.",
+      "examples": ["v1.0.0", null],
+      "type": ["string", "null"],
+      "x-unit": null
+    },
+    "regions": {
+      "description": "One list per region, sorted by region code. Empty until a bc-dataset release is vendored.",
+      "examples": [[]],
+      "items": {"$ref": "#/$defs/region_list"},
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "description": "Version of this schema, SemVer. The schema's default is the current version.",
+      "examples": ["1.0.0"],
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": ["schema_version", "dataset_repo", "dataset_tag", "regions"],
+  "title": "Unit list (site/data/units.json)",
+  "type": "object"
+}

@@ -1,0 +1,72 @@
+"""Golden-test harness: the loader and comparator, then the real cases.
+
+Plumbing is tested with SYNTHETIC cases in fixtures/golden/ against
+fixtures/units/valid/SYNTHETIC_units.json. The real cases live in
+tests/golden/ (human observations, CLAUDE.md A1 source S4) and are compared
+with site/data/units.json; none may fail.
+"""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from src.refresh import golden
+from src.refresh.contracts import ROOT, UNITS_PATH
+from tools.stable_json import dumps
+
+FIX = ROOT / "fixtures" / "golden"
+SYNTH_UNITS = ROOT / "fixtures" / "units" / "valid" / "SYNTHETIC_units.json"
+
+
+@pytest.mark.parametrize("expected", ["pass", "fail", "skipped"])
+def test_synthetic_cases_give_expected_status(expected):
+    results = golden.run(FIX / expected, SYNTH_UNITS)
+    assert results, f"no cases in fixtures/golden/{expected}"
+    for result in results:
+        assert result.status == expected, (result.case_id, result.details)
+        if expected != "pass":
+            assert result.details
+
+
+def test_failure_details_name_the_field():
+    results = {r.case_id: r for r in golden.run(FIX / "fail", SYNTH_UNITS)}
+    detail = results["SYNTHETIC_en-name-wrong"].details[0]
+    assert detail.startswith("name: observed 'SYNTHETIC other name'")
+
+
+def test_case_breaking_schema_is_refused():
+    with pytest.raises(golden.GoldenError, match="golden_case.schema.json"):
+        golden.load_cases(FIX / "invalid")
+
+
+def test_case_id_must_match_file_name(tmp_path):
+    case = json.loads((FIX / "pass" / "SYNTHETIC_en-count.json").read_text(encoding="utf-8"))
+    (tmp_path / "SYNTHETIC_other.json").write_text(dumps(case), encoding="utf-8")
+    with pytest.raises(golden.GoldenError, match="must equal the file name"):
+        golden.load_cases(tmp_path)
+
+
+def test_null_cat_guide_flag_fails_count(tmp_path):
+    units = json.loads(SYNTH_UNITS.read_text(encoding="utf-8"))
+    units["regions"][0]["units"][0]["in_cat_guide"] = None
+    path = tmp_path / "units.json"
+    path.write_text(dumps(units), encoding="utf-8")
+    results = golden.run(FIX / "pass", path)
+    count = [r for r in results if r.case_id == "SYNTHETIC_en-count"][0]
+    assert count.status == "fail"
+
+
+def test_cli_exit_codes(capsys):
+    assert golden.main(["--cases", str(FIX / "pass"), "--units", str(SYNTH_UNITS)]) == 0
+    assert golden.main(["--cases", str(FIX / "fail"), "--units", str(SYNTH_UNITS)]) == 1
+    assert golden.main(["--cases", str(FIX / "invalid"), "--units", str(SYNTH_UNITS)]) == 2
+    err = capsys.readouterr().err
+    assert "What to do" in err and "Traceback" not in err
+
+
+def test_real_golden_cases_do_not_fail():
+    results = golden.run(golden.GOLDEN_DIR, UNITS_PATH)
+    failed = [(r.case_id, r.details) for r in results if r.status == "fail"]
+    assert failed == []

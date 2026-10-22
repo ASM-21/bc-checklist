@@ -9,7 +9,18 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
-- Shared tools in `tools/`: claims checker, console example runner, schema
+- JSON Schemas for the profile backup, `owned.json` (for bc-counters), the
+  unit list, its PROVENANCE.json and golden cases, with docs/DATA_MODEL.md.
+- An empty, valid `site/data/units.json` and PROVENANCE.json. Real units come
+  only from a bc-dataset release.
+- The app's import check and migration harness (`site/app/`), tested with
+  Node's built-in test runner against the same synthetic fixtures as the
+  Python schema tests.
+- The unit-list gate `python -m src.refresh.validate_units` and the golden
+  case runner `python -m src.refresh.golden`.
+- Synthetic fixtures in `fixtures/`, written by
+  `tests/make_synthetic_fixtures.py`.
+- From bc-template: shared tools in `tools/`: claims checker, console example runner, schema
   validator, data dictionary generator, canonical JSON writer, polite HTTP
   client, one-issue-per-failure GitHub issue tool, static site offline check,
   social preview renderer, keepalive and ship check.
@@ -17,6 +28,9 @@ Breaking changes to outputs or schemas happen only in major versions.
   `ship-check`.
 - CI and keepalive workflows with third-party actions pinned to commit SHAs.
 - "Report a wrong value" issue form.
-- Documentation skeletons, LICENSE, NOTICE, CITATION.cff, CONTRIBUTING.md and
+- Documentation, LICENSE, NOTICE, CITATION.cff, CONTRIBUTING.md and
   ROADMAP.md.
-- A synthetic template demo that `make verify` runs through every tool.
+
+### Removed
+
+- The bc-template demo files.
