@@ -191,3 +191,25 @@ GitHub repository search (API and web page) is not available in this sandbox, so
 - Not checked: repos of the same name under other owners, and repos whose description matches. Andrew should run https://github.com/search?q=bc-checklist&type=repositories (and the two alternates) before creating the repo (LAUNCH_CHECKLIST item in Stage 2).
 
 Result: no collision found in the partial checks; the full search is still owed.
+
+## 7. Recheck against bc-dataset inputs (2026-10-23)
+
+Done at the end of M1, when docs/inputs/bc-dataset/ arrived (orchestrator commit aaeb0b5, a copy of bc-dataset at commit 17e53266ed28a26d561f740e82436f2a8b1d763b; bc-dataset Stage 2 complete, its audit not finished, no release published). Inputs read: ID_SCHEME.md, columns.yml, DATA_DICTIONARY.md, LATEST.json, PROVENANCE.json and the samples. The full `units`, `unit_forms` and `names` tables were read from the dev-only release zips that PROVENANCE.json lists (sha256 6bd40319... en, 1cc6ea00... jp, f153fdb6... kr, eb928d37... tw; the hashes matched), extracted to the session scratchpad and compared with the Stage 1 extracts from the BCData mirror (section 3.1) by a scratch script. Nothing from the zips was committed. Both sides come from the same upstream commit (ce139aa), so agreement below is a consistency check between two readings, not an independent cross-check (A3).
+
+| Item | bc-dataset | Stage 1 reading | Result |
+|---|---|---|---|
+| Regions and versions | en 14.7.0, jp 15.0.0, kr 14.7.0, tw 14.7.0 | same folders | same; still the frozen mirror, so units added after these versions are missing |
+| Unit rows | en 830, jp 837, kr 830, tw 830; unit_id 0 to n-1 with no gaps | en 830, jp 837 | same |
+| unit_id scheme | `unitNNN.csv` number minus 1 (cross-checked in bc-dataset) | row index of unitbuy.csv | same IDs |
+| form scheme | row k of `unitNNN.csv` is form k | line k of the name file is form k | consistent |
+| Rarity code | `units.rarity_code`, unitbuy index 13 | col 13 | equal for every unit in en and jp |
+| Rarity names | UNKNOWN (ID_SCHEME.md, "No source in reach gives English names"); not in any table | two English label sets in localizable.tsv (section 3.5) | difference: bc-dataset publishes no labels |
+| Level caps | `units.max_level` (index 50), `units.max_plus_level` (index 51), both cross-checked in bc-dataset; index 49 not published | cols 50 and 51 | equal for every unit in en and jp |
+| Form count | `units.form_count`, a derived rule (raw rows, unitbuy evolution fields, regional names), single-source | picture book col 2 | en: differs on 4 units, 1 of them in the Cat Guide (unit 714: 3 vs 2); jp: differs on 2 units, 1 in the Cat Guide (unit 202: 3 vs 2). Sum over Cat Guide units: en 1818 vs 1817, jp 2011 vs 2010 |
+| Forms listed | unit_forms rows: en 2062, jp 2080, kr 2063, tw 2062; every unit's forms are 0 to form_count-1 | not computed | kr lists one more form than en at the same version |
+| Form names | `names` rows with entity_type unit_form; empty, repeated, digit-only and placeholder names are dropped | first field of each line | en: 227 listed forms have no name, none of them in a Cat Guide unit; 114 units have no name even for form 0, all outside the Cat Guide. jp: 58 and 36, also all outside the Cat Guide |
+| Cat Guide flag | not published | picture book col 0 (single-source, tbcml) | difference: not available from bc-dataset |
+| Obtainable flag | not published | unitbuy col 57 (single-source) | not needed (D13) |
+| Release identity | LATEST.json lists tags, but nothing is published; zip hashes change on every rebuild (retrieval time is embedded), table CSV hashes do not | n/a | vendor by bc-dataset commit plus per-table csv_sha256 |
+
+Decisions taken from this recheck are D28 to D36 in docs/DECISIONS.md; open items are Q1 to Q4 and Q13 to Q16 in docs/OPEN_QUESTIONS.md.

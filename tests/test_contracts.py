@@ -192,6 +192,14 @@ def test_missing_rarity_label_is_a_warning_only():
     assert warnings == ["units.json region en: rarity codes with no label: [1]"]
 
 
+def test_no_rarity_labels_at_all_is_not_a_warning():
+    # bc-dataset publishes no rarity names (its docs/ID_SCHEME.md); the app shows codes.
+    doc = load(FIX / "units" / "valid" / "SYNTHETIC_units.json")
+    for block in doc["regions"]:
+        block["rarity_labels"] = []
+    assert validate_units.check_units(doc) == ([], [])
+
+
 # --- committed site data ----------------------------------------------------
 
 
@@ -210,7 +218,7 @@ def test_unit_list_is_empty_until_a_bc_dataset_release_is_vendored():
     # Andrew's decision 2 (2026-10-22): real units come only from bc-dataset.
     units = load(UNITS_PATH)
     prov = load(PROVENANCE_PATH)
-    if prov["tag"] is None:
+    if prov["tag"] is None and prov["source_commit"] is None:
         assert units["regions"] == [] and units["dataset_tag"] is None
         assert prov["inputs"] == [] and prov["retrieved_utc"] is None
     else:
@@ -263,3 +271,28 @@ def test_cli_not_json_exits_2(tmp_path, capsys):
     bad.write_text("{not json", encoding="utf-8")
     assert validate_units.main([str(bad), "--no-provenance"]) == 2
     assert "not valid UTF-8 JSON" in capsys.readouterr().err
+
+
+# --- bc-dataset inputs (real samples, docs/inputs/bc-dataset/) ---------------
+
+INPUTS = ROOT / "docs" / "inputs" / "bc-dataset" / "samples"
+NEEDED = {
+    "units.csv": {"region", "game_version", "unit_id", "rarity_code", "max_level",
+                  "max_plus_level", "form_count"},
+    "unit_forms.csv": {"region", "game_version", "unit_id", "form"},
+    "names.csv": {"region", "game_version", "lang", "entity_type", "unit_id", "form", "name"},
+}
+
+
+@pytest.mark.parametrize("region", ["en", "jp", "kr", "tw"])
+@pytest.mark.parametrize("table", sorted(NEEDED))
+def test_bc_dataset_samples_have_the_columns_units_json_needs(region, table):
+    header = (INPUTS / region / table).read_text(encoding="utf-8").splitlines()[0].split(",")
+    assert NEEDED[table] <= set(header), sorted(NEEDED[table] - set(header))
+
+
+def test_bc_dataset_publishes_no_cat_guide_flag_yet():
+    # Recheck of 2026-10-23 (docs/DECISIONS.md D28): units.json in_cat_guide stays null
+    # until bc-dataset publishes the flag. This test fails when it does, as a reminder.
+    header = (INPUTS / "en" / "units.csv").read_text(encoding="utf-8").splitlines()[0]
+    assert "cat_guide" not in header and "picture_book" not in header

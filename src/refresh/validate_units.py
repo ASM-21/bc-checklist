@@ -11,8 +11,10 @@ list, and `make verify` runs on the committed one. Checks:
      equals the SHA-256 of units.json, and its repo and tag equal those in
      units.json.
 
-A rarity code used by a unit but missing from rarity_labels is a warning, not a
-failure: the app then shows the code with no label.
+A rarity code used by a unit but missing from a non-empty rarity_labels list is
+a warning, not a failure: the app then shows the code with no label. An empty
+list is the normal state while bc-dataset publishes no rarity names, and gives
+no warning.
 
 Examples:
   python -m src.refresh.validate_units
@@ -68,7 +70,7 @@ def check_units(doc: Any) -> tuple[list[str], list[str]]:
         ids = [u["unit_id"] for u in block["units"]]
         if not _strictly_sorted(ids):
             errors.append(f"{where}: unit_id values must be unique and sorted")
-        codes = [r["rarity"] for r in block["rarity_labels"]]
+        codes = [r["rarity_code"] for r in block["rarity_labels"]]
         if not _strictly_sorted(codes):
             errors.append(f"{where}: rarity_labels must have unique rarity codes, sorted")
         for unit in block["units"]:
@@ -76,9 +78,10 @@ def check_units(doc: Any) -> tuple[list[str], list[str]]:
             if not _strictly_sorted(forms):
                 errors.append(f"{where} unit_id {unit['unit_id']}: form indexes must be "
                               "unique and sorted")
-        missing = sorted({u["rarity"] for u in block["units"] if u["rarity"] is not None}
+        missing = sorted({u["rarity_code"] for u in block["units"]
+                          if u["rarity_code"] is not None}
                          - set(codes))
-        if missing:
+        if missing and codes:
             warnings.append(f"{where}: rarity codes with no label: {missing}")
     return errors, warnings
 
@@ -96,6 +99,9 @@ def check_provenance(prov: Any, units_doc: Any, units_bytes: bytes) -> list[str]
             errors.append("PROVENANCE.json: tag differs from units.json dataset_tag")
         if prov["source_repo"] != units_doc.get("dataset_repo"):
             errors.append("PROVENANCE.json: source_repo differs from units.json dataset_repo")
+        if prov["source_commit"] != units_doc.get("dataset_commit"):
+            errors.append("PROVENANCE.json: source_commit differs from units.json "
+                          "dataset_commit")
     names = [i["name"] for i in prov["inputs"]]
     if not _strictly_sorted(names):
         errors.append("PROVENANCE.json: inputs must have unique names, sorted")

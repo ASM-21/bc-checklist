@@ -6,14 +6,18 @@
   "properties": {
     "case_id": {
       "description": "Short unique ID, equal to the file name without .json.",
-      "examples": ["en-15.6.0-cat-guide-count"],
+      "examples": [
+        "en-15.6.0-cat-guide-count"
+      ],
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$",
       "type": "string",
       "x-unit": null
     },
     "evidence": {
       "description": "How to check the observation again: a wiki page revision URL, or exact in-game steps plus the name of the screenshot attached to the pull request or issue.",
-      "examples": ["Cat Guide screen, sorted by number; screenshot in issue 12"],
+      "examples": [
+        "Cat Guide screen, sorted by number; screenshot in issue 12"
+      ],
       "maxLength": 1000,
       "minLength": 1,
       "type": "string",
@@ -21,72 +25,101 @@
     },
     "form": {
       "description": "Form index whose name was observed, numbered as bc-dataset numbers forms. Null when the case does not concern one form.",
-      "examples": [0, null],
+      "examples": [
+        0,
+        null
+      ],
       "minimum": 0,
-      "type": ["integer", "null"],
+      "type": [
+        "integer",
+        "null"
+      ],
       "x-unit": null
     },
     "game_version": {
       "description": "Game version shown in the game (or stated on the wiki page) when the observation was made.",
-      "examples": ["15.6.0"],
+      "examples": [
+        "15.6.0"
+      ],
       "pattern": "^[0-9]+(\\.[0-9]+)*$",
       "type": "string",
       "x-unit": null
     },
     "kind": {
       "description": "What was observed: cat_guide_count (number of units in the Cat Guide) or unit (facts about one unit).",
-      "enum": ["cat_guide_count", "unit"],
-      "examples": ["unit"],
+      "enum": [
+        "cat_guide_count",
+        "unit"
+      ],
+      "examples": [
+        "unit"
+      ],
       "type": "string",
       "x-unit": null
     },
     "observed": {
       "additionalProperties": false,
       "description": "The observed values. Only the fields that were actually looked at are present.",
-      "examples": [{"rarity_label": "SYNTHETIC rarity label"}],
+      "examples": [
+        {
+          "rarity_label": "SYNTHETIC rarity label"
+        }
+      ],
       "minProperties": 1,
       "properties": {
         "count": {
           "description": "Number of units counted (kind cat_guide_count).",
-          "examples": [123],
+          "examples": [
+            123
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "units"
         },
         "form_count": {
           "description": "Number of forms the unit has.",
-          "examples": [3],
+          "examples": [
+            3
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "forms"
         },
-        "max_base_level": {
-          "description": "Base level cap seen for the unit.",
-          "examples": [50],
-          "minimum": 0,
-          "type": "integer",
-          "x-unit": "level"
-        },
         "max_plus_level": {
           "description": "Plus-level cap seen for the unit.",
-          "examples": [10],
+          "examples": [
+            10
+          ],
           "minimum": 0,
           "type": "integer",
           "x-unit": "level"
         },
         "name": {
           "description": "Name of the given form, exactly as shown.",
-          "examples": ["SYNTHETIC unit name"],
+          "examples": [
+            "SYNTHETIC unit name"
+          ],
           "minLength": 1,
           "type": "string",
           "x-unit": null
         },
         "rarity_label": {
           "description": "Rarity label exactly as shown.",
-          "examples": ["SYNTHETIC rarity label"],
+          "examples": [
+            "SYNTHETIC rarity label"
+          ],
           "minLength": 1,
           "type": "string",
           "x-unit": null
+        },
+        "max_level": {
+          "description": "Highest ordinary level (before plus levels) seen for the unit.",
+          "examples": [
+            50
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": "level"
         }
       },
       "type": "object",
@@ -94,63 +127,151 @@
     },
     "observed_by": {
       "description": "GitHub username of the person who made the observation.",
-      "examples": ["ASM-21"],
+      "examples": [
+        "ASM-21"
+      ],
       "minLength": 1,
       "type": "string",
       "x-unit": null
     },
     "observed_date": {
       "description": "Date of the observation, YYYY-MM-DD (UTC).",
-      "examples": ["2026-10-22"],
+      "examples": [
+        "2026-10-22"
+      ],
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
       "type": "string",
       "x-unit": "utc"
     },
     "region": {
       "description": "Region code of the game or wiki page observed (suite contract).",
-      "enum": ["en", "jp", "kr", "tw"],
-      "examples": ["en"],
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
       "type": "string",
       "x-unit": null
     },
     "schema_version": {
       "default": "1.0.0",
       "description": "Version of this schema, SemVer. The schema's default is the current version.",
-      "examples": ["1.0.0"],
+      "examples": [
+        "1.0.0"
+      ],
       "pattern": "^1\\.[0-9]+\\.[0-9]+$",
       "type": "string",
       "x-unit": null
     },
     "source": {
       "description": "Where the observation was made: in-game, or the Battle Cats Wiki on Miraheze (a page revision URL goes in evidence).",
-      "enum": ["in-game", "wiki"],
-      "examples": ["in-game"],
+      "enum": [
+        "in-game",
+        "wiki"
+      ],
+      "examples": [
+        "in-game"
+      ],
       "type": "string",
       "x-unit": null
     },
     "unit_id": {
       "description": "Unit ID observed (kind unit). Null for kind cat_guide_count.",
-      "examples": [0, null],
+      "examples": [
+        0,
+        null
+      ],
       "minimum": 0,
-      "type": ["integer", "null"],
+      "type": [
+        "integer",
+        "null"
+      ],
       "x-unit": null
     }
   },
-  "required": ["schema_version", "case_id", "kind", "region", "game_version", "unit_id", "form", "observed", "source", "evidence", "observed_by", "observed_date"],
+  "required": [
+    "schema_version",
+    "case_id",
+    "kind",
+    "region",
+    "game_version",
+    "unit_id",
+    "form",
+    "observed",
+    "source",
+    "evidence",
+    "observed_by",
+    "observed_date"
+  ],
   "title": "Golden case (human observation)",
   "type": "object",
   "allOf": [
     {
-      "if": {"properties": {"kind": {"const": "cat_guide_count"}}},
-      "then": {"properties": {"unit_id": {"const": null}, "observed": {"required": ["count"], "maxProperties": 1}}}
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "cat_guide_count"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit_id": {
+            "const": null
+          },
+          "observed": {
+            "required": [
+              "count"
+            ],
+            "maxProperties": 1
+          }
+        }
+      }
     },
     {
-      "if": {"properties": {"kind": {"const": "unit"}}},
-      "then": {"properties": {"unit_id": {"type": "integer"}, "observed": {"not": {"required": ["count"]}}}}
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "unit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "unit_id": {
+            "type": "integer"
+          },
+          "observed": {
+            "not": {
+              "required": [
+                "count"
+              ]
+            }
+          }
+        }
+      }
     },
     {
-      "if": {"properties": {"observed": {"required": ["name"]}}},
-      "then": {"properties": {"form": {"type": "integer"}}}
+      "if": {
+        "properties": {
+          "observed": {
+            "required": [
+              "name"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "form": {
+            "type": "integer"
+          }
+        }
+      }
     }
   ]
 }

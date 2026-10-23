@@ -90,9 +90,11 @@ A backup never holds transfer codes, confirmation codes or any account data, and
 
 ## The unit list
 
-`site/data/units.json` holds one list per region. Each unit has its `unit_id`, rarity code, Cat Guide flag, forms with names, and the base and plus level caps where bc-dataset publishes them. Each region's list also carries `rarity_labels` and `field_status`, the verification status (CLAUDE.md A3) of each field as bc-dataset's column registry gives it. The app shows those statuses next to the values.
+`site/data/units.json` holds one list per region. Field names follow bc-dataset's tables: each unit has its `unit_id`, `rarity_code`, `max_level` and `max_plus_level` (from bc-dataset's `units` table), its forms with names (from `unit_forms` and `names`), and `in_cat_guide`. Each region's list also carries `rarity_labels` and `field_status`, the verification status (CLAUDE.md A3) of each field as bc-dataset's column registry gives it. The app shows those statuses next to the values and hides anything `unverified`.
 
-The list is built only from a tagged bc-dataset release or a vendored bc-dataset snapshot, never from another source (Andrew's decision of 2026-10-22). `PROVENANCE.json` next to it records the bc-dataset repo, tag, download time, the SHA-256 of every input file, and the SHA-256 of `units.json` itself.
+Two fields have no source yet. bc-dataset publishes no Cat Guide flag, so `in_cat_guide` is null and completion counts every unit in the region's list. bc-dataset publishes no rarity names, so `rarity_labels` is empty and the app shows the rarity code. Both are open questions (docs/OPEN_QUESTIONS.md Q13, Q14).
+
+The list is built only from a tagged bc-dataset release or a vendored bc-dataset snapshot, never from another source (Andrew's decision of 2026-10-22). `PROVENANCE.json` next to it records the bc-dataset repo, its tag (null for an unpublished snapshot) and commit, the download time, the SHA-256 of every input table as bc-dataset's `_versions` table lists it, and the SHA-256 of `units.json` itself.
 
 <!-- caveat:units-empty-until-dataset -->No bc-dataset release has been vendored yet. The committed unit list has <!-- claim:units-region-count -->0<!-- /claim --> regions and <!-- claim:units-unit-count -->0<!-- /claim --> units, and the data version is <!-- claim:units-data-version -->none yet<!-- /claim -->. The app cannot be used for a real collection until a release is vendored.
 

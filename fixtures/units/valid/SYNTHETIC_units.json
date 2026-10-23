@@ -1,4 +1,5 @@
 {
+  "dataset_commit": "0000000000000000000000000000000000000000",
   "dataset_repo": "https://github.com/ASM-21/bc-dataset",
   "dataset_tag": "SYNTHETIC-v0",
   "regions": [
@@ -6,20 +7,20 @@
       "field_status": {
         "form_name": "cross-checked",
         "in_cat_guide": "single-source",
-        "max_base_level": "cross-checked",
+        "max_level": "cross-checked",
         "max_plus_level": "cross-checked",
-        "rarity": "cross-checked",
+        "rarity_code": "cross-checked",
         "rarity_label": "single-source"
       },
       "game_version": "15.6.0",
       "rarity_labels": [
         {
           "label": "SYNTHETIC rarity A",
-          "rarity": 0
+          "rarity_code": 0
         },
         {
           "label": "SYNTHETIC rarity B",
-          "rarity": 1
+          "rarity_code": 1
         }
       ],
       "region": "en",
@@ -36,9 +37,9 @@
             }
           ],
           "in_cat_guide": true,
-          "max_base_level": 50,
+          "max_level": 50,
           "max_plus_level": 10,
-          "rarity": 0,
+          "rarity_code": 0,
           "unit_id": 0
         },
         {
@@ -57,9 +58,9 @@
             }
           ],
           "in_cat_guide": true,
-          "max_base_level": 50,
+          "max_level": 50,
           "max_plus_level": 10,
-          "rarity": 1,
+          "rarity_code": 1,
           "unit_id": 1
         },
         {
@@ -74,9 +75,9 @@
             }
           ],
           "in_cat_guide": false,
-          "max_base_level": null,
+          "max_level": null,
           "max_plus_level": null,
-          "rarity": 1,
+          "rarity_code": 1,
           "unit_id": 2
         }
       ]
@@ -85,20 +86,20 @@
       "field_status": {
         "form_name": "cross-checked",
         "in_cat_guide": "single-source",
-        "max_base_level": "cross-checked",
+        "max_level": "cross-checked",
         "max_plus_level": "cross-checked",
-        "rarity": "cross-checked",
+        "rarity_code": "cross-checked",
         "rarity_label": "single-source"
       },
       "game_version": "15.7.0",
       "rarity_labels": [
         {
           "label": "SYNTHETIC rarity A",
-          "rarity": 0
+          "rarity_code": 0
         },
         {
           "label": "SYNTHETIC rarity B",
-          "rarity": 1
+          "rarity_code": 1
         }
       ],
       "region": "jp",
@@ -119,9 +120,9 @@
             }
           ],
           "in_cat_guide": true,
-          "max_base_level": 50,
+          "max_level": 50,
           "max_plus_level": 10,
-          "rarity": 0,
+          "rarity_code": 0,
           "unit_id": 0
         },
         {
@@ -140,9 +141,9 @@
             }
           ],
           "in_cat_guide": true,
-          "max_base_level": 50,
+          "max_level": 50,
           "max_plus_level": 10,
-          "rarity": 1,
+          "rarity_code": 1,
           "unit_id": 1
         },
         {
@@ -157,9 +158,9 @@
             }
           ],
           "in_cat_guide": true,
-          "max_base_level": 50,
+          "max_level": 50,
           "max_plus_level": 10,
-          "rarity": 1,
+          "rarity_code": 1,
           "unit_id": 2
         },
         {
@@ -170,9 +171,9 @@
             }
           ],
           "in_cat_guide": true,
-          "max_base_level": 50,
+          "max_level": 50,
           "max_plus_level": 10,
-          "rarity": 0,
+          "rarity_code": 0,
           "unit_id": 3
         }
       ]

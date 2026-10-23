@@ -6,7 +6,7 @@
   "kind": "unit",
   "observed": {
     "form_count": 3,
-    "max_base_level": 50,
+    "max_level": 50,
     "max_plus_level": 10,
     "name": "SYNTHETIC en unit 1 form 2",
     "rarity_label": "SYNTHETIC rarity B"

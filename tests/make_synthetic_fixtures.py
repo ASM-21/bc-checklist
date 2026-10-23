@@ -127,8 +127,8 @@ def owned() -> None:
 
 
 def unit_row(uid, rarity, in_guide, nforms, region, base=50, plus=10):
-    return {"unit_id": uid, "rarity": rarity, "in_cat_guide": in_guide,
-            "max_base_level": base, "max_plus_level": plus,
+    return {"unit_id": uid, "rarity_code": rarity, "in_cat_guide": in_guide,
+            "max_level": base, "max_plus_level": plus,
             "forms": [{"form": f, "name": f"SYNTHETIC {region} unit {uid} form {f}"}
                       for f in range(nforms)]}
 
@@ -147,15 +147,16 @@ def reverse_forms(doc):
 
 
 def units() -> None:
-    status = {"rarity": "cross-checked", "rarity_label": "single-source",
+    status = {"rarity_code": "cross-checked", "rarity_label": "single-source",
               "form_name": "cross-checked", "in_cat_guide": "single-source",
-              "max_base_level": "cross-checked", "max_plus_level": "cross-checked"}
-    labels = [{"rarity": 0, "label": "SYNTHETIC rarity A"},
-              {"rarity": 1, "label": "SYNTHETIC rarity B"}]
+              "max_level": "cross-checked", "max_plus_level": "cross-checked"}
+    labels = [{"rarity_code": 0, "label": "SYNTHETIC rarity A"},
+              {"rarity_code": 1, "label": "SYNTHETIC rarity B"}]
     # The same unit_id has a different form count in each region.
     doc = {
         "schema_version": "1.0.0", "dataset_repo": "https://github.com/ASM-21/bc-dataset",
-        "dataset_tag": "SYNTHETIC-v0", "regions": [
+        "dataset_tag": "SYNTHETIC-v0",
+        "dataset_commit": "0" * 40, "regions": [
             {"region": "en", "game_version": "15.6.0", "field_status": status,
              "rarity_labels": labels,
              "units": [unit_row(0, 0, True, 2, "en"), unit_row(1, 1, True, 3, "en"),
@@ -172,8 +173,8 @@ def units() -> None:
         "SYNTHETIC_unsorted_forms": edited(doc, reverse_forms),
     })
     write_all(F / "units" / "invalid", {
-        "SYNTHETIC_string_rarity": changed(doc, ("regions", 0, "units", 0, "rarity"), "0"),
-        "SYNTHETIC_bad_status": changed(doc, ("regions", 0, "field_status", "rarity"),
+        "SYNTHETIC_string_rarity": changed(doc, ("regions", 0, "units", 0, "rarity_code"), "0"),
+        "SYNTHETIC_bad_status": changed(doc, ("regions", 0, "field_status", "rarity_code"),
                                         "probably"),
     })
 
@@ -194,7 +195,7 @@ def golden() -> None:
              {"count": 2}),
             ("SYNTHETIC_en-unit1", "unit", "en", "15.6.0", 1, 2,
              {"name": "SYNTHETIC en unit 1 form 2", "rarity_label": "SYNTHETIC rarity B",
-              "form_count": 3, "max_base_level": 50, "max_plus_level": 10}),
+              "form_count": 3, "max_level": 50, "max_plus_level": 10}),
         ],
         "fail": [
             ("SYNTHETIC_jp-count-wrong", "cat_guide_count", "jp", "15.7.0", None, None,

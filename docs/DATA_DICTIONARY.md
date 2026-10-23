@@ -20,10 +20,10 @@ One human observation (CLAUDE.md A1 source S4) stored in tests/golden/. The gold
 | `observed` | object | yes | no | none | The observed values. Only the fields that were actually looked at are present. | `{"rarity_label": "SYNTHETIC rarity label"}` |
 | `observed.count` | integer | no | no | units | Number of units counted (kind cat_guide_count). | `123` |
 | `observed.form_count` | integer | no | no | forms | Number of forms the unit has. | `3` |
-| `observed.max_base_level` | integer | no | no | level | Base level cap seen for the unit. | `50` |
 | `observed.max_plus_level` | integer | no | no | level | Plus-level cap seen for the unit. | `10` |
 | `observed.name` | string | no | no | none | Name of the given form, exactly as shown. | `"SYNTHETIC unit name"` |
 | `observed.rarity_label` | string | no | no | none | Rarity label exactly as shown. | `"SYNTHETIC rarity label"` |
+| `observed.max_level` | integer | no | no | level | Highest ordinary level (before plus levels) seen for the unit. | `50` |
 | `observed_by` | string | yes | no | none | GitHub username of the person who made the observation. | `"ASM-21"` |
 | `observed_date` | string | yes | no | utc | Date of the observation, YYYY-MM-DD (UTC). | `"2026-10-22"` |
 | `region` | string | yes | no | none | Region code of the game or wiki page observed (suite contract). | `"en"` |
@@ -92,9 +92,10 @@ Where site/data/units.json came from (CLAUDE.md section 2: source repo, tag, sha
 | `retrieved_utc` | string or null | yes | yes | utc | When the release files were downloaded, ISO 8601 UTC with a Z suffix. Null while no release has been vendored. | `"2026-10-22T12:00:00Z"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. The schema's default is the current version. | `"1.0.0"` |
 | `source_repo` | string or null | yes | yes | none | Repository URL of the bc-dataset release. Null while no release has been vendored. | `"https://github.com/ASM-21/bc-dataset"` |
-| `tag` | string or null | yes | yes | none | Git tag of the bc-dataset release. Null while no release has been vendored. | `"v1.0.0"` |
+| `tag` | string or null | yes | yes | none | Git tag of the bc-dataset release. Null while no release has been vendored, and for an unpublished snapshot. | `"v1.0.0"` |
+| `source_commit` | string or null | yes | yes | none | Git commit of bc-dataset the inputs came from. Null while nothing has been vendored. | `"17e53266ed28a26d561f740e82436f2a8b1d763b"` |
 | `$defs.input.name` | string | yes | no | none | File name of the release asset or snapshot file. | `"units.jsonl"` |
-| `$defs.input.sha256` | string | yes | no | none | SHA-256 of the file's bytes as downloaded, lowercase hex. | `"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b...` |
+| `$defs.input.sha256` | string | yes | no | none | SHA-256 of the file's bytes, lowercase hex. For a bc-dataset table this equals csv_sha256 in bc-dataset's _versions table, which stays the same across rebuilds (release zip hashes do not). | `"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b...` |
 
 ## Unit list (site/data/units.json)
 
@@ -105,27 +106,28 @@ The unit list the app loads from site/data/units.json. Built only from a tagged 
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
 | `dataset_repo` | string or null | yes | yes | none | Repository URL of the bc-dataset release this list was built from. Null while no release has been vendored. | `"https://github.com/ASM-21/bc-dataset"` |
-| `dataset_tag` | string or null | yes | yes | none | Git tag of that bc-dataset release, shown in the app footer as the data version. Null while no release has been vendored. | `"v1.0.0"` |
+| `dataset_tag` | string or null | yes | yes | none | Git tag of the bc-dataset release, shown in the app footer as the data version. Null while no release has been vendored, and for an unpublished snapshot (then dataset_commit identifies it). | `"v1.0.0"` |
 | `regions` | array | yes | no | none | One list per region, sorted by region code. Empty until a bc-dataset release is vendored. | `[]` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. The schema's default is the current version. | `"1.0.0"` |
+| `dataset_commit` | string or null | yes | yes | none | Git commit of bc-dataset the list was built from. Null while nothing has been vendored. An unpublished snapshot has a commit but no tag. | `"17e53266ed28a26d561f740e82436f2a8b1d763b"` |
 | `$defs.form.form` | integer | yes | no | none | Form index, exactly as bc-dataset numbers it (suite contract field name). This tool never renumbers forms. | `0` |
 | `$defs.form.name` | string or null | yes | yes | none | Name of this form in the region's language, copied from bc-dataset's names table. Null when bc-dataset has no name for it. | `"SYNTHETIC form name"` |
 | `$defs.rarity_label.label` | string | yes | no | none | Label shown in filters and on rows, copied from bc-dataset's names table. | `"SYNTHETIC rarity label"` |
-| `$defs.rarity_label.rarity` | integer | yes | no | none | Rarity code as stored in bc-dataset. | `0` |
-| `$defs.region_list.field_status` | object | yes | no | none | Verification status (CLAUDE.md A3) of each unit field in this region's list, taken from bc-dataset's column registry. The app shows these next to the values. | `{"form_name": "cross-checked", "in_cat_guide": "single-so...` |
+| `$defs.rarity_label.rarity_code` | integer | yes | no | none | Rarity code as stored in bc-dataset. | `0` |
+| `$defs.region_list.field_status` | object | yes | no | none | Verification status (CLAUDE.md A3) of each unit field in this region's list, taken from bc-dataset's column registry. The app shows these next to the values. | `{"form_name": "cross-checked", "in_cat_guide": "unverifie...` |
 | `$defs.region_list.field_status.form_name` | ref #/$defs/status | yes | no | none | Status of forms[].name. | `"cross-checked"` |
 | `$defs.region_list.field_status.in_cat_guide` | ref #/$defs/status | yes | no | none | Status of in_cat_guide. | `"single-source"` |
-| `$defs.region_list.field_status.max_base_level` | ref #/$defs/status | yes | no | none | Status of max_base_level. | `"cross-checked"` |
 | `$defs.region_list.field_status.max_plus_level` | ref #/$defs/status | yes | no | none | Status of max_plus_level. | `"cross-checked"` |
-| `$defs.region_list.field_status.rarity` | ref #/$defs/status | yes | no | none | Status of the rarity code. | `"cross-checked"` |
 | `$defs.region_list.field_status.rarity_label` | ref #/$defs/status | yes | no | none | Status of rarity_labels[].label. | `"single-source"` |
+| `$defs.region_list.field_status.rarity_code` | ref #/$defs/status | yes | no | none | Status of rarity_code. | `"cross-checked"` |
+| `$defs.region_list.field_status.max_level` | ref #/$defs/status | yes | no | none | Status of max_level. | `"cross-checked"` |
 | `$defs.region_list.game_version` | string | yes | no | none | Game version of this list, in the form bc-dataset publishes it (suite contract). | `"15.6.0"` |
-| `$defs.region_list.rarity_labels` | array | yes | no | none | Label for each rarity code used in this region. Sorted by rarity code. | `[{"label": "SYNTHETIC rarity label", "rarity": 0}]` |
+| `$defs.region_list.rarity_labels` | array | yes | no | none | Label for each rarity code, sorted by rarity code. Empty when bc-dataset publishes no labels; the app then shows the code. | `[{"label": "SYNTHETIC rarity label", "rarity_code": 0}]` |
 | `$defs.region_list.region` | string | yes | no | none | Region code (suite contract). | `"en"` |
 | `$defs.region_list.units` | array | yes | no | none | Every unit in this region's list, sorted by unit_id. | `[]` |
 | `$defs.unit.forms` | array | yes | no | none | The unit's forms, sorted by form index. May be empty if bc-dataset lists no forms for the unit. | `[{"form": 0, "name": "SYNTHETIC form name"}]` |
 | `$defs.unit.in_cat_guide` | boolean or null | yes | yes | none | True when bc-dataset marks the unit as shown in the in-game Cat Guide. The default completion count uses only these units. Null when bc-dataset does not say. | `true` |
-| `$defs.unit.max_base_level` | integer or null | yes | yes | level | Base level cap from bc-dataset. Used only for a soft warning, never to block or clamp an entry. Null when bc-dataset publishes no cap. | `50` |
-| `$defs.unit.max_plus_level` | integer or null | yes | yes | level | Plus-level cap from bc-dataset. Used only for a soft warning. Null when bc-dataset publishes no cap. | `70` |
-| `$defs.unit.rarity` | integer or null | yes | yes | none | Rarity code from bc-dataset; its label is in the region's rarity_labels. Null when unknown. | `2` |
+| `$defs.unit.max_plus_level` | integer or null | yes | yes | level | Highest plus level as bc-dataset publishes it (units.max_plus_level). Used only for a soft warning. Null when bc-dataset publishes no cap. | `70` |
 | `$defs.unit.unit_id` | integer | yes | no | none | Unit ID, exactly as bc-dataset assigns it (suite contract). Stable across dataset versions. | `0` |
+| `$defs.unit.rarity_code` | integer or null | yes | yes | none | Rarity code as bc-dataset publishes it (units.rarity_code); its label, if bc-dataset publishes one, is in the region's rarity_labels. Null when unknown. | `2` |
+| `$defs.unit.max_level` | integer or null | yes | yes | level | Highest ordinary level (before plus levels) as bc-dataset publishes it (units.max_level). Used only for a soft warning, never to block or clamp an entry. Null when bc-dataset publishes no cap. | `50` |

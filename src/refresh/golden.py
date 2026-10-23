@@ -61,13 +61,13 @@ def load_cases(folder: Path) -> list[dict[str, Any]]:
 
 
 def _unit_facts(block: dict[str, Any], unit: dict[str, Any], form: int | None) -> dict:
-    labels = {r["rarity"]: r["label"] for r in block["rarity_labels"]}
+    labels = {r["rarity_code"]: r["label"] for r in block["rarity_labels"]}
     names = {f["form"]: f["name"] for f in unit["forms"]}
     return {
         "name": names.get(form) if form is not None else None,
-        "rarity_label": labels.get(unit["rarity"]),
+        "rarity_label": labels.get(unit["rarity_code"]),
         "form_count": len(unit["forms"]),
-        "max_base_level": unit["max_base_level"],
+        "max_level": unit["max_level"],
         "max_plus_level": unit["max_plus_level"],
     }
 
