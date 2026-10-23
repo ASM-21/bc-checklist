@@ -61,6 +61,10 @@ def _form_count(code: str):
     return lambda: str(sum(len(u["forms"]) for u in _region(code)["units"]))
 
 
+def _version_of(code: str):
+    return lambda: _region(code)["game_version"]
+
+
 def _nameless(code: str):
     return lambda: str(sum(1 for u in _region(code)["units"]
                            if not any(f["name"] for f in u["forms"])))
@@ -81,6 +85,10 @@ CLAIMS = {
     "units-unit-count": unit_count,
     "units-data-version": data_version,
     "units-region-versions": region_versions,
+    "en-version": _version_of("en"),
+    "jp-version": _version_of("jp"),
+    "kr-version": _version_of("kr"),
+    "tw-version": _version_of("tw"),
     "units-en-count": _unit_count("en"),
     "forms-en-count": _form_count("en"),
     "nameless-en-count": _nameless("en"),

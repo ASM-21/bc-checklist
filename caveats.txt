@@ -4,3 +4,6 @@
 unpublished-snapshot
 synthetic-fixtures
 owned-without-form
+stale-data
+completion-counts-all
+form-list-derived

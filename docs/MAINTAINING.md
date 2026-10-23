@@ -89,6 +89,11 @@ Each third-party action is pinned to a full commit SHA with the tag in a comment
 | actions/checkout | v7.0.1 | 3d3c42e5aac5ba805825da76410c181273ba90b1 |
 | actions/setup-python | v7.0.0 | 5fda3b95a4ea91299a34e894583c3862153e4b97 |
 | astral-sh/setup-uv | v10.3.0 | 1c37ad07a6a961277cf70c0d37d6f313000f5884 |
+| actions/configure-pages | v6.0.0 | 45bfe0192ca1faeb007ade9deae92b16b8254a0d |
+| actions/upload-pages-artifact | v5.0.0 | fc324d3547104276b827a68afc52ff2a11cc49c9 |
+| actions/deploy-pages | v5.0.1 | 368f82528645a54fb793d4d04e342629a3f51346 |
+
+The last three (used by the `pages` workflow) were checked the same way on 2026-10-23.
 
 To update one: run `git ls-remote --tags https://github.com/OWNER/ACTION`, take the commit for the new tag (for an annotated tag, the line ending in `^{}`), read its action.yml, and change the SHA and the comment together. If a SHA cannot be checked, mark the line `# SHA UNVERIFIED` and add it to docs/FIRST_RUN_CHECKLIST.md; ship-check will refuse to pass until it is checked.
 
@@ -109,12 +114,31 @@ In M1, once the repo has its first real schema, output, claim and console exampl
 
 ## This repo's pipelines
 
-Interim, written at milestone M1. No workflow of this repo fetches anything yet; the refresh workflow (a pull request for each new bc-dataset release) and the Pages workflow arrive in M3 and will be described here.
+### refresh (weekly, Monday 06:41 UTC, and by hand)
 
-What exists now:
+- Fetches: one GitHub API request for bc-dataset's releases (`https://api.github.com/repos/ASM-21/bc-dataset/releases`), then, only if needed, the release zips. Untagged snapshots are never fetched.
+- Acts only when every region in `site/data/units.json` has a published release tagged `<region>-<version>` with the asset `bc-dataset-<tag>.zip`, and at least one tag is new. Otherwise it logs `waiting` or `up-to-date` and changes nothing.
+- Gates (src/refresh/build_units.py): the asset's sha256 digest when the API gives one; each table's SHA-256 and row count against bc-dataset's `_versions`; region and version on every row; unique unit IDs; every form and name belongs to a listed unit; form counts; mapped columns exist; game version never goes down; at most 2% of a region's units disappear; the result passes `validate_units`. Then `src.site_version --write`, `tools/claims.py --write` and `make verify` run before the pull request is opened.
+- Output: a pull request from the branch `refresh/bc-dataset` titled "Update unit list to bc-dataset <tags>". Merge it after checking the counts (docs/FIRST_RUN_CHECKLIST.md item 0). Saved profiles adapt on their own: removed units are archived, never deleted.
+- Failure keys: `refresh:fetch` (API or download), `refresh:gate` (a gate failed), `refresh:source` (a zip is not a bc-dataset release), `refresh:verify` (`make verify` failed after a rebuild). One issue per key (tools/gh_issue.py).
+- When bc-dataset publishes the Cat Guide flag or rarity names: set the column in `src/refresh/field_map.json` (and nothing else), run the refresh, and the app shows the Cat Guide setting and rarity names through `field_status`. Then update docs/ACCURACY.md and close Q13 or Q14.
+- To rerun by hand: Actions tab, `refresh`, "Run workflow". To build locally from release zips: `python -m src.refresh.build_units --source <zip> ... --tag <tag> ... --retrieved-utc <time>` (see `--help`).
 
-- `python -m src.refresh.validate_units`: the gate a new unit list must pass before it is published. It checks `site/data/units.json` against its schema, the sort order and repeats, canonical JSON form, and that `site/data/PROVENANCE.json` holds the right hashes. `make test` runs it on the committed list.
-- `python -m src.refresh.golden`: compares the human observations in `tests/golden/` with the unit list. `make test` fails if any case fails.
-- `site/app/contract.js`, `site/app/validate.js`, `site/app/migrate.js`: the app's import check and migrations. When a schema changes, bump its `schema_version` default, update `site/app/contract.js` (tests/js/contract.test.js compares the two), add a migration step in `site/app/migrate.js` for the profile backup, and add a test that the step loses nothing.
-- `fixtures/`: synthetic test files, written by `python tests/make_synthetic_fixtures.py`. Edit the script, not the files.
-- JavaScript tests run with Node's built-in runner (`node --test`), no packages. `package.json` sets `"type": "module"` so the app's ES modules load in Node unchanged.
+### pages (on push to `main` touching `site/`, and by hand)
+
+- Checks `validate_units`, `site_version --check` and `site_offline_check`, then publishes `site/` to GitHub Pages. If a check fails, nothing is published and the last site stays.
+- Needs Pages set to "GitHub Actions" in the repo settings.
+
+### The site
+
+- `site/index.html`, `site/app.css`, `site/app/*.js` (ES modules, no build step), `site/sw.js`, `site/manifest.webmanifest`, `site/icon.svg`, `site/data/units.json` and `site/data/PROVENANCE.json`.
+- After any change in `site/`, run `python -m src.site_version --write` so the service worker's VERSION changes; tests fail otherwise. A new file in `site/` must also be added to `FILES` in `site/sw.js`.
+- To try it locally, serve the folder: `python -m http.server --directory site` and open the address it prints. The README has a runnable example.
+- Schema changes: bump the schema's `schema_version` default, update `site/app/contract.js` (tests/js/contract.test.js compares the two), add a migration step in `site/app/migrate.js` for the profile backup, and add a test that the step loses nothing.
+
+### Checks and helpers
+
+- `python -m src.refresh.validate_units`: the unit-list gate (schema, order, canonical JSON, provenance hashes).
+- `python -m src.refresh.golden`: compares the human observations in `tests/golden/` with the unit list.
+- `fixtures/`: synthetic test files (`python tests/make_synthetic_fixtures.py`) and real cut-down bc-dataset tables in `fixtures/bc-dataset/` (`python tests/make_real_fixtures.py <release zips>`).
+- JavaScript tests run with Node's built-in runner (`node --test`), no packages. `package.json` sets `"type": "module"` so the app's modules load in Node unchanged.

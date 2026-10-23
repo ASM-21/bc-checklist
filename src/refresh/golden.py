@@ -28,6 +28,9 @@ from typing import Any
 from src.refresh.contracts import ROOT, UNITS_PATH, schema_errors
 
 GOLDEN_DIR = ROOT / "tests" / "golden"
+# units.json field_status entry behind each observed field.
+STATUS_FIELD = {"name": "form_name", "rarity_label": "rarity_label", "form_count": "forms",
+                "max_level": "max_level", "max_plus_level": "max_plus_level"}
 
 
 class GoldenError(Exception):
@@ -85,6 +88,9 @@ def compare(case: dict[str, Any], units_doc: dict[str, Any]) -> Result:
             f"the unit list is {block['game_version']}"])
     if case["kind"] == "cat_guide_count":
         flags = [u["in_cat_guide"] for u in block["units"]]
+        if block["field_status"]["in_cat_guide"] == "unverified" or all(f is None for f in flags):
+            return Result(cid, "skipped", ["the unit list has no Cat Guide flag yet "
+                                           "(docs/OPEN_QUESTIONS.md Q13)"])
         if any(flag is None for flag in flags):
             return Result(cid, "fail", ["some units have no Cat Guide flag, so the count "
                                         "cannot be checked"])
@@ -98,12 +104,17 @@ def compare(case: dict[str, Any], units_doc: dict[str, Any]) -> Result:
     if unit is None:
         return Result(cid, "fail", [f"unit_id {case['unit_id']} is not in the unit list"])
     facts = _unit_facts(block, unit, case["form"])
-    details = [
-        f"{key}: observed {want!r}, unit list has {facts[key]!r}"
-        for key, want in sorted(case["observed"].items())
-        if facts[key] != want
-    ]
-    return Result(cid, "fail" if details else "pass", details)
+    details, compared = [], 0
+    for key, want in sorted(case["observed"].items()):
+        if block["field_status"].get(STATUS_FIELD[key]) == "unverified":
+            details.append(f"{key}: not compared, the unit list does not publish it yet")
+            continue
+        compared += 1
+        if facts[key] != want:
+            details.append(f"{key}: observed {want!r}, unit list has {facts[key]!r}")
+    failed = any("observed" in d for d in details)
+    status = "fail" if failed else "pass" if compared else "skipped"
+    return Result(cid, status, details)
 
 
 def run(cases_dir: Path, units_path: Path) -> list[Result]:

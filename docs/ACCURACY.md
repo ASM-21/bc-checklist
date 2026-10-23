@@ -1,33 +1,62 @@
 # Accuracy
 
-How far each output of this tool can be trusted (CLAUDE.md A3). This page is an interim version written at milestone M1, when the repo holds file formats and checks but no game data. It is rewritten in M4.
+How far each value this tool shows can be trusted (CLAUDE.md A3). Accuracy here means two things: the unit list is what bc-dataset publishes, and your saved collection is never lost or changed by the tool.
 
-## Status table
+The audit (Stage 3) has not been run. Everything below is the builder's own account, checked by tests and by the 5-record self-check in [SELF_CHECK.md](SELF_CHECK.md), which is not the audit.
 
-| Item | Status | Basis | Source |
-|---|---|---|---|
-| Unit list (unit IDs, forms, form names) | not shipped: the committed list is empty | source | a bc-dataset release, once vendored |
-| Rarity codes | not shipped yet; cross-checked in bc-dataset's registry | source | bc-dataset `units.rarity_code` |
-| Rarity labels (names) | unverified: bc-dataset publishes none, so the app will show codes only (D30) | none | none |
-| Cat Guide flag (sets the default completion count) | unverified: bc-dataset publishes none, so completion counts every listed unit (D29) | none | none |
-| Base and plus level caps (soft warnings only) | not shipped yet; cross-checked in bc-dataset's registry | source | bc-dataset `units.max_level`, `units.max_plus_level` |
-| Profile backup format, import check and migrations | tested with synthetic files; no game facts involved | derived | schemas/profile.schema.json, site/app/validate.js, site/app/migrate.js |
-| owned.json format for bc-counters | defined here; no game facts involved | derived | schemas/owned.schema.json |
+## Status table: game facts
 
-When a unit list is vendored, each region's list carries the status of each field as bc-dataset's column registry gives it (`field_status` in docs/DATA_MODEL.md), and this table will repeat those statuses. Stage 1 findings on the same fields, from other sources, are in docs/RECON.md section 3.
+Each game fact comes from bc-dataset (snapshot 17e53266ed28a26d561f740e82436f2a8b1d763b, built from the BCData GitHub copy at ce139aac). The statuses are the `verification` labels in bc-dataset's column registry (docs/inputs/bc-dataset/columns.yml), copied into `field_status` in `site/data/units.json` and shown in the app under "How sure is each value?".
+
+| Value | Status | Basis | Source | Notes |
+|---|---|---|---|---|
+| Unit ID (`unit_id`) | cross-checked | derived | bc-dataset ID_SCHEME.md: raw file number minus 1 (BCU, battlecatsinfo) | Same IDs as this repo's Stage 1 reading (docs/RECON.md section 7). |
+| Form number (`form`) | cross-checked | derived | bc-dataset ID_SCHEME.md: row k of the unit file is form k (BCU, nyanko) | |
+| Rarity code | cross-checked | source | bc-dataset `units.rarity_code`, unitbuy.csv index 13 (BCU, nyanko) | Stage 1 also read the same column in BCU, tbcml and bcplanner; values equal for every en and jp unit. |
+| Form names | cross-checked | source | bc-dataset `names.name` | bc-dataset drops empty, repeated and placeholder names, so some forms show "Form N". |
+| Level cap | cross-checked | source | bc-dataset `units.max_level`, unitbuy.csv index 50 | Used only for a warning; an entry above it is saved. Whether players can reach it today is not checked (Q4). |
+| Plus-level cap | cross-checked | source | bc-dataset `units.max_plus_level`, index 51 | Warning only, as above. |
+| Which forms a unit has | single-source | derived | bc-dataset `unit_forms`, by its form rule (ID_SCHEME.md) | Differs from the picture book form count on one Cat Guide unit per region (Q15). |
+| Game version per region | single-source | source | BCData folder names, via bc-dataset | Old versions; see "Known limits". |
+| Rarity names | unverified | none | none: bc-dataset publishes none (Q14) | Hidden. Rarities show as "Rarity 0" to "Rarity 5". |
+| Shown in the Cat Guide | unverified | none | none: bc-dataset publishes no flag (Q13) | Hidden. Completion counts every listed unit. |
+
+Counts: verified-in-game 0, cross-checked 6, single-source 2, unverified 2.
+
+## Status table: this tool's own rules
+
+These are not game facts, so they have no game status. Each is tested.
+
+| Rule | Basis | Tested by |
+|---|---|---|
+| Completion: owned units over all units in the region's list (or over Cat Guide units once the flag exists), by rarity code | derived | tests/js/model.test.js: compared with an independent count on the real en list |
+| A dataset update keeps saved data: missing units are archived, returning units restored | derived | tests/js/model.test.js (rename plus removal), browser check in SELF_CHECK.md |
+| Backup export then import gives back exactly the same data | derived | tests/js/model.test.js, tests/js/migrate.test.js |
+| Older backup formats are migrated step by step; newer ones are refused | derived | tests/js/migrate.test.js (synthetic chain; the real chain is empty at format 1.0.0) |
+| Bad imports (unknown, missing or wrong-type fields) are refused with the path of each problem, and nothing changes | derived | tests/js/validate.test.js, tests/test_contracts.py, browser check |
+| `owned.json` matches schemas/owned.schema.json | derived | tests/test_site.py runs the app code in Node and validates its output |
+| Unit list matches bc-dataset's tables: hashes, row counts, references, form counts | source | tests/test_units_data.py, tests/test_build_units.py |
+| No request ever goes to another site | derived | tests/test_site.py (CSP and code scan), tools/site_offline_check.py |
 
 ## What the statuses mean
 
 - `verified-in-game`: matches a person's in-game observation stored in tests/golden/.
 - `cross-checked`: two independent sources agree.
 - `single-source`: one source only.
-- `unverified`: plausible, no source. Unverified items ship disabled or hidden.
+- `unverified`: plausible or missing, no source. Unverified values ship hidden.
 - Basis `source`: read directly from upstream. `derived`: computed from sources by fixed rules. `modeled`: a forecast or heuristic. This tool has nothing modeled.
 
 ## Unverified items
 
-None ship. Not available from bc-dataset: rarity names and the Cat Guide flag (docs/OPEN_QUESTIONS.md Q13, Q14). Not verified so far: which rarity label set players see, whether the level caps are the caps players can reach, and the current game version per region (docs/OPEN_QUESTIONS.md).
+Both are hidden in the app and listed in docs/OPEN_QUESTIONS.md:
+
+1. Rarity names (Q2, Q14). The game's text file has two English label sets; which one players see is not checked, and bc-dataset publishes neither.
+2. The Cat Guide flag (Q13). Without it, completion counts every listed unit.
 
 ## Known limits
 
-The committed unit list is empty until a bc-dataset release is vendored (see the caveat in docs/DATA_MODEL.md).
+<!-- caveat:form-list-derived -->Which forms a unit has is a rule bc-dataset derives from several raw fields, not one raw value. A form that exists in the game but leaves no trace in those fields would be missing, and a placeholder row could be listed. The form list needs the human check in docs/HUMAN_VERIFICATION.md.
+
+- The unit list is an unpublished bc-dataset snapshot from old game versions (README "Data status"; docs/DATA_MODEL.md).
+- Nothing has been checked in game yet. Golden cases are compared only when their game version equals the list's, so observations from today's game stay "skipped" until the list catches up; observations from wiki page revisions of the list's versions can be compared now.
+- IndexedDB, persistent storage, installing the app and the update prompt run only in a browser. They were checked in headless Chromium (SELF_CHECK.md) but not yet on a real phone (docs/HUMAN_VERIFICATION.md).

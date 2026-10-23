@@ -15,8 +15,11 @@ What a human checks after the first real run in GitHub Actions (CLAUDE.md A10). 
 
 ## This repo
 
-Interim, written at milestone M1. The refresh and Pages workflows arrive in M3 and add their own checks here.
-
-1. In the first `ci` run, confirm the `node --test` step ran the JavaScript tests in tests/js/ (the log ends with a pass count and `fail 0`), rather than printing that node was not found.
+0. **Launch blocker: replace the snapshot with a tagged bc-dataset release.** The committed `site/data/units.json` is an unpublished bc-dataset snapshot (`dataset_tag` is null, `dataset_commit` is 17e53266ed28a26d561f740e82436f2a8b1d763b). Andrew's decision 2 says units come only from a tagged release. Once bc-dataset publishes tagged releases for en, jp, kr and tw (tags such as `en-14.7.0`, asset `bc-dataset-en-14.7.0.zip`), run the `refresh` workflow by hand. It should open a pull request "Update unit list to bc-dataset en-...,jp-...,kr-...,tw-...". Before merging, check in the pull request: the unit and form counts per region in the README table equal the release's `_versions` rows, `dataset_commit` is null and `dataset_tag` lists four tags, and the CI run on the pull request passed. Until this is done, the site must not be announced.
+1. In the first `ci` run, confirm the `node --test` step ran the JavaScript tests in tests/js/ (the log ends with a pass count and `fail 0`), and that the pytest step did not skip tests/test_site.py's JavaScript export checks for lack of node.
 2. Confirm the `make ship-check` step ran (it runs because `template_demo/` is gone) and passed.
-3. Nothing in this repo fetches data yet, so a failed first run changes nothing.
+3. Pages: in the repo settings, under Pages, set the source to "GitHub Actions". Run the `pages` workflow by hand. Its log shows the `page_url`. Open it on a phone and do docs/HUMAN_VERIFICATION.md steps 1 and 2. Check the page's footer shows the same data version as the README "Data status" line.
+4. Pages action pins: actions/configure-pages v6.0.0 (45bfe019...), actions/upload-pages-artifact v5.0.0 (fc324d35...) and actions/deploy-pages v5.0.1 (368f8252...) were checked with `git ls-remote --tags` and their action.yml read on 2026-10-23. Confirm the run log shows the same commits.
+5. Refresh permissions: the `refresh` workflow opens pull requests with the workflow token. In the repo settings, under Actions, General, turn on "Allow GitHub Actions to create and approve pull requests". Assumed, not verified here: that the runner provides the `gh` command, which the workflow uses for the pull request.
+6. Refresh before releases exist: run the `refresh` workflow by hand now. While bc-dataset has no tagged release for every region, it should log `check_release: waiting` and change nothing. If it fails to reach the GitHub API, it opens one issue with the key `refresh:fetch` and changes nothing.
+7. A failed first run changes nothing: every gate runs before any file is written, and a failed pull request step leaves the default branch as it was.

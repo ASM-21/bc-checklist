@@ -1,40 +1,103 @@
 # bc-checklist
 
-A private, offline Battle Cats collection checklist for EN and JP players: tick the cats and forms you own, note levels, keep a wishlist and see what is missing. It runs in your browser and uploads nothing.
+bc-checklist is a private, offline collection checklist for The Battle Cats (EN, JP, KR and TW): tick the cats and forms you own, note levels, keep a wishlist, and see what you are missing.
+It runs in your browser as an installable web app. Nothing is uploaded, and there is no account.
+
+<!-- caveat:stale-data -->**Data status:** the unit list is <!-- claim:units-data-version -->unpublished bc-dataset snapshot 17e5326<!-- /claim -->, from game versions <!-- claim:units-region-versions -->en 14.7.0, jp 15.0.0, kr 14.7.0, tw 14.7.0<!-- /claim -->. Those versions are old, so cats added to the game since then are missing. The list is not yet from a published bc-dataset release; that must change before launch.
 
 > This tool never asks for your transfer code or confirmation code. Never enter them anywhere.
 
-## Status: in development, not usable yet
+## Use it in 30 seconds
 
-This repo is being built in stages (docs/PROGRESS.md). What exists today:
+1. Open the app at https://asm-21.github.io/bc-checklist/ (live once the repo is published; see docs/LAUNCH_CHECKLIST.md).
+2. Create a profile: give it a name and pick your game region.
+3. Tick "Owned" or a form chip on each cat you have. Export a backup now and then.
 
-- The file formats: the profile backup, `owned.json` for bc-counters, and the unit list. They are described in [docs/DATA_MODEL.md](docs/DATA_MODEL.md) and field by field in [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md).
-- The import check and migration code the app will use, with tests.
-- The checks that guard the unit list and the human observations it will be compared with.
+To try it from a copy of this repo, serve the `site` folder and open the address it prints (this example stops the server after 3 seconds):
 
-What does not exist yet: the app itself, and any real unit list. The unit list will come only from a tagged release of the sibling repo bc-dataset. Until then the committed list is empty on purpose, so nothing here shows a wrong or out-of-date list.
+```console example exit=124 timeout=15
+$ timeout 3 python -m http.server --directory site --bind 127.0.0.1 0
+...
+```
+
+## Example output
+
+The unit list in this repo, as `make claims` reads it from `site/data/units.json`:
+
+| Region | Game version | Units | Forms | Units with no name in the data |
+|---|---|---|---|---|
+| EN | <!-- claim:en-version -->14.7.0<!-- /claim --> | <!-- claim:units-en-count -->830<!-- /claim --> | <!-- claim:forms-en-count -->2062<!-- /claim --> | <!-- claim:nameless-en-count -->114<!-- /claim --> |
+| JP | <!-- claim:jp-version -->15.0.0<!-- /claim --> | <!-- claim:units-jp-count -->837<!-- /claim --> | <!-- claim:forms-jp-count -->2080<!-- /claim --> | <!-- claim:nameless-jp-count -->36<!-- /claim --> |
+| KR | <!-- claim:kr-version -->14.7.0<!-- /claim --> | <!-- claim:units-kr-count -->830<!-- /claim --> | <!-- claim:forms-kr-count -->2063<!-- /claim --> | <!-- claim:nameless-kr-count -->99<!-- /claim --> |
+| TW | <!-- claim:tw-version -->14.7.0<!-- /claim --> | <!-- claim:units-tw-count -->830<!-- /claim --> | <!-- claim:forms-tw-count -->2062<!-- /claim --> | <!-- claim:nameless-tw-count -->90<!-- /claim --> |
+
+<!-- caveat:completion-counts-all -->Completion counts every unit in the region's list. The in-game Cat Guide shows fewer, because the data does not yet say which units the Cat Guide shows; units with no name are mostly entries outside the Cat Guide. The app says this on screen. When bc-dataset publishes that flag, the app switches to counting Cat Guide units without a code change.
+
+A profile backup and an `owned.json` export look like the examples in [docs/DATA_MODEL.md](docs/DATA_MODEL.md).
 
 ## What it is not
 
-It is not a wiki, a save editor or an account tool. For what a cat does, use the [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/). It never touches your game account and never shows game art.
+- Not a wiki. For what a cat does, read the [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/).
+- Not connected to your game. It cannot read or change your save, and it never touches your account.
+- No game art: rows show names, unit IDs and form chips only.
+- Not a gacha planner or damage calculator. Sibling tools in this suite: bc-dataset (the game data this app uses), bc-calc, bc-counters (reads this app's `owned.json`), bc-events and bc-changes, all under https://github.com/ASM-21.
+- Other community tools that track collections: [GeckMan's Battle Cats Progress Tracker](https://github.com/GeckMan/Battle-Cats-Progress-Tracker) (hosted, with accounts), [bcplanner](https://github.com/thasmin/bcplanner) and [battle-cats-gacha-explorer](https://github.com/xirba13/battle-cats-gacha-explorer).
 
 ## How accurate it is
 
-There is no game data in the repo yet, so there is nothing to rate. [docs/ACCURACY.md](docs/ACCURACY.md) explains how each value will be labeled.
+| Value | Status | What that means |
+|---|---|---|
+| Unit IDs and form numbers | cross-checked | two independent sources agree (bc-dataset's ID scheme) |
+| Rarity codes | cross-checked | two independent sources agree |
+| Form names | cross-checked | two independent sources agree |
+| Level and plus-level caps (warnings only) | cross-checked | two independent sources agree |
+| Which forms a unit has | single-source | a rule bc-dataset derives; one source |
+| Rarity names | unverified | no source yet, so hidden; rarities show as numbers |
+| Shown in the Cat Guide | unverified | no source yet, so hidden; completion counts every unit |
 
-## Check it yourself
+Nothing has been checked against the game by a person yet. Details, sources and the self-check: [docs/ACCURACY.md](docs/ACCURACY.md).
 
-You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and Node 22 or later.
+## Install and usage
 
-```sh
-make verify
+The app needs no install: open it, and use your browser's "Install" or "Add to Home Screen" to keep it on your phone. It works offline after the first visit.
+
+For maintainers: you need Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and Node 22 or later. `make verify` runs every check. Each command has `--help` with examples:
+
+```console example
+$ python -m src.refresh.validate_units > /dev/null && echo "unit list ok"
+unit list ok
+$ python -m src.site_version --check > /dev/null && echo "service worker ok"
+service worker ok
 ```
+
+- `python -m src.refresh.build_units`: build the unit list from bc-dataset release zips, behind gates.
+- `python -m src.refresh.check_release`: what the weekly refresh workflow runs.
+- `python -m src.refresh.golden`: compare human observations with the unit list.
+
+How the pieces fit: [docs/MAINTAINING.md](docs/MAINTAINING.md).
+
+## Data dictionary
+
+Every field of every file: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md), generated from the JSON Schemas in `schemas/`. The formats in plain words: [docs/DATA_MODEL.md](docs/DATA_MODEL.md).
+
+## FAQ
+
+- **Does this connect to my account?** No. It never asks for a transfer code or confirmation code, and it sends nothing anywhere.
+- **How do I back up, or move to another phone?** Use "Export backup", copy the file, and "Import a backup file" on the other device.
+- **Why does my count not match the Cat Guide?** The data has no Cat Guide flag yet, so every listed unit counts.
+- **Why are rarities numbers?** The data has no rarity names yet.
+- **Why are new cats missing?** The data is from an old game version (see "Data status" above).
+
+More, including why there are no icons: [docs/FAQ.md](docs/FAQ.md). Privacy in plain words: [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ## Report a wrong value or contribute
 
-Use the "Report a wrong value" issue form. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Use the "Report a wrong value" issue form: game version, region, what the game or wiki shows, what this tool shows, and a screenshot or exact steps. See [CONTRIBUTING.md](CONTRIBUTING.md); checks anyone can do are in [docs/HUMAN_VERIFICATION.md](docs/HUMAN_VERIFICATION.md).
 
-## License and non-affiliation
+## Credits, license and non-affiliation
+
+- Unit data: bc-dataset (this suite), built from [BCData by fieryhenry](https://github.com/fieryhenry/BCData) (GitHub copy at commit ce139aa).
+- Column meanings: bc-dataset cites [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common) and the nyanko data crate; this repo's Stage 1 also read Battle Cats Ultimate and [tbcml](https://github.com/fieryhenry/tbcml). No code was copied. Licences: [NOTICE](NOTICE).
 
 Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
 

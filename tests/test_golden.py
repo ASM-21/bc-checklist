@@ -48,6 +48,15 @@ def test_case_id_must_match_file_name(tmp_path):
         golden.load_cases(tmp_path)
 
 
+def test_count_is_skipped_while_the_list_has_no_cat_guide_flag(tmp_path):
+    units = json.loads(SYNTH_UNITS.read_text(encoding="utf-8"))
+    units["regions"][0]["field_status"]["in_cat_guide"] = "unverified"
+    path = tmp_path / "units.json"
+    path.write_text(dumps(units), encoding="utf-8")
+    count = [r for r in golden.run(FIX / "pass", path) if r.case_id == "SYNTHETIC_en-count"][0]
+    assert count.status == "skipped" and "Q13" in count.details[0]
+
+
 def test_null_cat_guide_flag_fails_count(tmp_path):
     units = json.loads(SYNTH_UNITS.read_text(encoding="utf-8"))
     units["regions"][0]["units"][0]["in_cat_guide"] = None
@@ -70,3 +79,18 @@ def test_real_golden_cases_do_not_fail():
     results = golden.run(golden.GOLDEN_DIR, UNITS_PATH)
     failed = [(r.case_id, r.details) for r in results if r.status == "fail"]
     assert failed == []
+
+
+def test_unpublished_fields_are_not_compared(tmp_path):
+    units = json.loads(SYNTH_UNITS.read_text(encoding="utf-8"))
+    units["regions"][0]["field_status"]["rarity_label"] = "unverified"
+    path = tmp_path / "units.json"
+    path.write_text(dumps(units), encoding="utf-8")
+    case = json.loads((FIX / "pass" / "SYNTHETIC_en-unit1.json").read_text(encoding="utf-8"))
+    case["observed"] = {"rarity_label": "SYNTHETIC wrong label"}
+    folder = tmp_path / "cases"
+    folder.mkdir()
+    (folder / "SYNTHETIC_en-unit1.json").write_text(dumps(case), encoding="utf-8")
+    result = golden.run(folder, path)[0]
+    assert result.status == "skipped"
+    assert "not compared" in result.details[0]
