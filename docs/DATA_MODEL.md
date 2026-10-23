@@ -25,6 +25,8 @@ When the app imports a backup (`site/app/migrate.js`):
 3. An older file is migrated one step at a time. Each step is a pure function that returns a new object, so the file being read is never changed. Schema 1.0.0 is the first version, so no migration exists yet.
 4. The result is validated. Any problem refuses the whole import and lists each problem with its path, such as `$.profiles[0].units[2].level`. The data already saved in the browser is not touched.
 
+5. Profiles from the file replace saved profiles with the same `profile_id` (the app names them and asks first); other saved profiles stay; new ones are added. Each imported profile is then checked against the current unit list, so units missing from it are archived.
+
 Unknown fields are a problem, not something to drop quietly: a file with a field the app does not know was made by a newer or different tool, and silently losing that field would lose data.
 
 ## Profile backup
@@ -107,7 +109,7 @@ unit list ok
 
 ## Golden cases
 
-A golden case records one value a person saw in the game or on the Battle Cats Wiki: the Cat Guide count for a region, or a unit's name, rarity label, form count or level caps. `python -m src.refresh.golden` compares each case with the unit list when the region and game version match, and reports pass, fail or skipped. `make test` fails if any case fails. There are <!-- claim:golden-case-count -->0<!-- /claim --> cases so far.
+A golden case records one value a person saw in the game or on the Battle Cats Wiki: the Cat Guide count for a region, or a unit's name, rarity label, form count or level caps. `python -m src.refresh.golden` compares each case with the unit list when the region and game version match, and reports pass, fail or skipped. A field the unit list does not publish yet (status `unverified`, such as rarity names) is not compared, and a Cat Guide count is skipped while the list has no Cat Guide flag. `make test` fails if any case fails. There are <!-- claim:golden-case-count -->0<!-- /claim --> cases so far.
 
 ```console example
 $ python -m src.refresh.golden

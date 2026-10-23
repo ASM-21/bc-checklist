@@ -26,7 +26,8 @@ Third-party components
 
 Python packages used by tools/ (Pillow, jsonschema, PyYAML and their
 dependencies) are installed from PyPI at the versions pinned in uv.lock. They
-are not copied into this repo.
+are not copied into this repo. The web app in site/ uses no third-party code.
+The app icon site/icon.svg is this project's own drawing (flat shapes).
 
 Upstream sources (game data and code)
 -------------------------------------
@@ -36,7 +37,8 @@ status ("unverified" is a valid status).
 
 | Source | What this repo uses | Pinned commit or version | Licence | Licence status |
 |---|---|---|---|---|
-| bc-dataset (sibling suite repo) | Will be the only source of site/data/units.json, through a tagged release with PROVENANCE.json. Not used yet. | none yet | Apache-2.0 (suite rule) | pending |
+| bc-dataset (sibling suite repo) | The only source of site/data/units.json (unit IDs, rarity codes, level caps, forms, form names) and of the real cut-down tables in fixtures/bc-dataset/. Now an unpublished snapshot; to be replaced by tagged releases. | 17e53266ed28a26d561f740e82436f2a8b1d763b | Apache-2.0 (suite rule) | suite rule; repo not yet public |
+| fieryhenry/BCData, through bc-dataset | The game data bc-dataset is built from (names and numbers only). | ce139aac2d644ecca895e90fc1151f8f1729ae74 | none found | none found |
 | fieryhenry/BCData, GitHub mirror | Read in Stage 1 recon to learn file layouts and count units. Nothing copied. | ce139aac2d644ecca895e90fc1151f8f1729ae74 | none found | none found |
 | battlecatsultimate/BCU_java_util_common | Read in Stage 1 for column meanings. No code copied. | 8920447e73bea56289a2da5a2a9294e24ff08c67 | none found | none found |
 | fieryhenry/tbcml | Read in Stage 1 for column meanings. No code copied. | 9bb62d99b2b1e0da113c5592685a47f720bf7a4d | GPL-3.0 | read from LICENSE at that commit |

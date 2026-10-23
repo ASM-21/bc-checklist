@@ -13,7 +13,8 @@ test.
 
 ## Set up and check
 
-You need Python 3.12 or later and [uv](https://docs.astral.sh/uv/).
+You need Python 3.12 or later, [uv](https://docs.astral.sh/uv/) and Node 22 or
+later (for the app's tests; no npm packages are installed).
 
 ```sh
 make verify
@@ -29,7 +30,9 @@ pull request should leave it passing.
   most useful thing a player can do.
 - Check one item in docs/HUMAN_VERIFICATION.md in the game and send the result.
 - Fix a typo or an unclear sentence in the README or docs/.
-- Add a FAQ entry, in the words players actually use, to the README.
+- Add a FAQ entry, in the words players actually use, to docs/FAQ.md.
+- Try the app on your phone and report anything hard to use (keyboard,
+  screen reader, small screens).
 - Add a test for a case that is not covered yet.
 
 ## How a wrong-value report becomes a fix
@@ -43,9 +46,11 @@ pull request should leave it passing.
    - a golden case in `tests/golden/` when it is something the player saw in
      the game (status `verified-in-game`), with the game version, region,
      date and a link to the issue; or
-   - a registry correction (the tool's own registry file, named in its README)
-     when it fixes how the tool reads or names upstream data, with the source
-     and a link to the issue.
+   - a report to bc-dataset when the unit list itself is wrong: this tool
+     copies every game fact from bc-dataset and corrects nothing locally.
+     The fix arrives through the next bc-dataset release and the refresh
+     workflow. Only the mapping in `src/refresh/field_map.json` is this
+     repo's own.
 4. The golden case or correction lands first, so the test fails. Then the fix
    lands and the test passes. Both go in the same pull request.
 5. docs/ACCURACY.md and the CHANGELOG are updated, and the issue is closed

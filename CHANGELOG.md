@@ -9,6 +9,22 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- The checklist web app in `site/`: profiles per account and region,
+  unit list with search, rarity and status filters and paging, owned and
+  form ticks, optional level and plus level with soft cap warnings,
+  wishlist, notes, completion overall and by rarity code, bulk mark and
+  clear, archived view, backup export and import (merge), CSV and
+  `owned.json` exports. Saves in IndexedDB, localStorage or memory; safe
+  across tabs; backup reminder; persistent storage request.
+- Installable and offline: service worker with a hashed version and a
+  "Reload now" prompt; manifest and icon; strict Content-Security-Policy.
+- The unit list for en, jp, kr and tw from the bc-dataset snapshot
+  17e5326 (unpublished; to be replaced by tagged releases before launch).
+- `src/refresh/build_units.py` (gated builder), `src/refresh/field_map.json`,
+  `src/refresh/check_release.py` and the `refresh` and `pages` workflows.
+- docs/PRIVACY.md, docs/FAQ.md, docs/SELF_CHECK.md and full versions of the
+  README, ACCURACY, HUMAN_VERIFICATION, FIRST_RUN_CHECKLIST and
+  LAUNCH_CHECKLIST.
 - JSON Schemas for the profile backup, `owned.json` (for bc-counters), the
   unit list, its PROVENANCE.json and golden cases, with docs/DATA_MODEL.md.
 - An empty, valid `site/data/units.json` and PROVENANCE.json. Real units come

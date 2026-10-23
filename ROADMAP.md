@@ -5,13 +5,15 @@ is accurate and passes its audit. The v1 scope is in docs/SPEC.md section 4.
 
 ## Now
 
-- Stage 2, milestone M2 (core app): waits for bc-dataset's real unit data.
+- Stage 3 audit by a fresh session.
+- Launch blockers in docs/LAUNCH_CHECKLIST.md: tagged bc-dataset releases
+  instead of the snapshot, and phone checks.
 
 ## Next
 
-- M3: installable offline site, the refresh workflow that opens a pull request
-  for each new bc-dataset release, and the Pages workflow.
-- M4: docs and handoff. Then Stage 3, an independent audit by a fresh session.
+- Count Cat Guide units and show rarity names, as soon as bc-dataset
+  publishes them (docs/OPEN_QUESTIONS.md Q13, Q14). Only
+  src/refresh/field_map.json changes.
 
 ## Later (v1.1 and v1.2, not now)
 
