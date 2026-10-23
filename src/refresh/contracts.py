@@ -25,6 +25,7 @@ SCHEMAS = {
     "profile": "profile.schema.json",
     "owned": "owned.schema.json",
     "golden_case": "golden_case.schema.json",
+    "field_map": "field_map.schema.json",
 }
 
 

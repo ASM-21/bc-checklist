@@ -1,0 +1,17 @@
+{
+  "builder_version": "0.1.0", 
+  "credits": "Raw data: BCData by fieryhenry. Column meanings: Battle Cats Ultimate and the nyanko crate. Value cross-check: battlecatsinfo.", 
+  "dataset": "bc-dataset", 
+  "dataset_repo": "https://github.com/ASM-21/bc-dataset", 
+  "game_version": "14.7.0", 
+  "notice": "Unofficial fan project. Not affiliated with or endorsed by PONOS Corp. The Battle Cats, its names and its game data are the property of PONOS.", 
+  "region": "en", 
+  "schema_version": "1.0.0", 
+  "source": {
+    "retrieved_utc": "2026-10-22T21:43:35Z", 
+    "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74", 
+    "source_folder": "14.7.0en", 
+    "source_name": "BCData (fieryhenry), GitHub copy", 
+    "source_repo": "https://github.com/fieryhenry/BCData"
+  }
+}

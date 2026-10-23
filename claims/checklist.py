@@ -37,8 +37,33 @@ def unit_count() -> str:
 
 
 def data_version() -> str:
-    tag = _units()["dataset_tag"]
-    return f"bc-dataset {tag}" if tag else "none yet"
+    units = _units()
+    if units["dataset_tag"]:
+        return f"bc-dataset {units['dataset_tag']}"
+    if units["dataset_commit"]:
+        return f"unpublished bc-dataset snapshot {units['dataset_commit'][:7]}"
+    return "none yet"
+
+
+def region_versions() -> str:
+    return ", ".join(f"{b['region']} {b['game_version']}" for b in _units()["regions"])
+
+
+def _region(code: str) -> dict:
+    return next(b for b in _units()["regions"] if b["region"] == code)
+
+
+def _unit_count(code: str):
+    return lambda: str(len(_region(code)["units"]))
+
+
+def _form_count(code: str):
+    return lambda: str(sum(len(u["forms"]) for u in _region(code)["units"]))
+
+
+def _nameless(code: str):
+    return lambda: str(sum(1 for u in _region(code)["units"]
+                           if not any(f["name"] for f in u["forms"])))
 
 
 def golden_case_count() -> str:
@@ -55,5 +80,18 @@ CLAIMS = {
     "units-region-count": region_count,
     "units-unit-count": unit_count,
     "units-data-version": data_version,
+    "units-region-versions": region_versions,
+    "units-en-count": _unit_count("en"),
+    "forms-en-count": _form_count("en"),
+    "nameless-en-count": _nameless("en"),
+    "units-jp-count": _unit_count("jp"),
+    "forms-jp-count": _form_count("jp"),
+    "nameless-jp-count": _nameless("jp"),
+    "units-kr-count": _unit_count("kr"),
+    "forms-kr-count": _form_count("kr"),
+    "nameless-kr-count": _nameless("kr"),
+    "units-tw-count": _unit_count("tw"),
+    "forms-tw-count": _form_count("tw"),
+    "nameless-tw-count": _nameless("tw"),
     "golden-case-count": golden_case_count,
 }

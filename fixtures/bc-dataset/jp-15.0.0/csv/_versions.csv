@@ -1,0 +1,5 @@
+region,game_version,table,rows,csv_sha256,source_name,source_repo,source_commit,source_folder,retrieved_utc,builder_version,schema_version
+jp,15.0.0,_columns,41,daf583b9bd2b67bae330535b95a41807c05f491abb498ca735180821a31119cd,"BCData (fieryhenry), GitHub copy",https://github.com/fieryhenry/BCData,ce139aac2d644ecca895e90fc1151f8f1729ae74,15.0.0jp,2026-10-22T21:43:35Z,0.1.0,1.0.0
+jp,15.0.0,names,87,e46f1bf290d3547b50be798081501dbc7bee0db48b83440318fa26bc4d395e34,"BCData (fieryhenry), GitHub copy",https://github.com/fieryhenry/BCData,ce139aac2d644ecca895e90fc1151f8f1729ae74,15.0.0jp,2026-10-22T21:43:35Z,0.1.0,1.0.0
+jp,15.0.0,unit_forms,87,ddd60eec4a70e9fdb523b0d16882c13dc5fa660b221fdcb13707825848d526ab,"BCData (fieryhenry), GitHub copy",https://github.com/fieryhenry/BCData,ce139aac2d644ecca895e90fc1151f8f1729ae74,15.0.0jp,2026-10-22T21:43:35Z,0.1.0,1.0.0
+jp,15.0.0,units,30,8867b1596fb611e858afb0e29489356bc42050f0892f68b44d68ae0105b1f501,"BCData (fieryhenry), GitHub copy",https://github.com/fieryhenry/BCData,ce139aac2d644ecca895e90fc1151f8f1729ae74,15.0.0jp,2026-10-22T21:43:35Z,0.1.0,1.0.0

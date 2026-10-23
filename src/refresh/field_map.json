@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "form_name": {"column": "name", "table": "names"},
+    "in_cat_guide": null,
+    "max_level": {"column": "max_level", "table": "units"},
+    "max_plus_level": {"column": "max_plus_level", "table": "units"},
+    "rarity_code": {"column": "rarity_code", "table": "units"},
+    "rarity_label": null
+  },
+  "notes": "Which bc-dataset column feeds each units.json field. null means bc-dataset publishes no such column yet (docs/DECISIONS.md D29, D30): the field is null in units.json and its status is unverified, so the app hides it. When bc-dataset publishes one, set it here; no code change is needed.",
+  "schema_version": "1.0.0"
+}

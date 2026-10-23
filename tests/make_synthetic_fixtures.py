@@ -148,6 +148,7 @@ def reverse_forms(doc):
 
 def units() -> None:
     status = {"rarity_code": "cross-checked", "rarity_label": "single-source",
+              "forms": "single-source",
               "form_name": "cross-checked", "in_cat_guide": "single-source",
               "max_level": "cross-checked", "max_plus_level": "cross-checked"}
     labels = [{"rarity_code": 0, "label": "SYNTHETIC rarity A"},
@@ -157,11 +158,11 @@ def units() -> None:
         "schema_version": "1.0.0", "dataset_repo": "https://github.com/ASM-21/bc-dataset",
         "dataset_tag": "SYNTHETIC-v0",
         "dataset_commit": "0" * 40, "regions": [
-            {"region": "en", "game_version": "15.6.0", "field_status": status,
+            {"region": "en", "game_version": "15.6.0", "dataset_tag": None, "field_status": status,
              "rarity_labels": labels,
              "units": [unit_row(0, 0, True, 2, "en"), unit_row(1, 1, True, 3, "en"),
                        unit_row(2, 1, False, 2, "en", base=None, plus=None)]},
-            {"region": "jp", "game_version": "15.7.0", "field_status": status,
+            {"region": "jp", "game_version": "15.7.0", "dataset_tag": None, "field_status": status,
              "rarity_labels": labels,
              "units": [unit_row(0, 0, True, 3, "jp"), unit_row(1, 1, True, 3, "jp"),
                        unit_row(2, 1, True, 2, "jp"), unit_row(3, 0, True, 1, "jp")]},

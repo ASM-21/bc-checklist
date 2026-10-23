@@ -80,7 +80,8 @@
               "max_level": "cross-checked",
               "max_plus_level": "cross-checked",
               "rarity_code": "cross-checked",
-              "rarity_label": "unverified"
+              "rarity_label": "unverified",
+              "forms": "single-source"
             }
           ],
           "properties": {
@@ -131,11 +132,20 @@
                 "cross-checked"
               ],
               "x-unit": null
+            },
+            "forms": {
+              "$ref": "#/$defs/status",
+              "description": "Status of the form list itself (which forms a unit has), a rule bc-dataset derives.",
+              "examples": [
+                "single-source"
+              ],
+              "x-unit": null
             }
           },
           "required": [
             "rarity_code",
             "rarity_label",
+            "forms",
             "form_name",
             "in_cat_guide",
             "max_level",
@@ -193,11 +203,24 @@
           },
           "type": "array",
           "x-unit": null
+        },
+        "dataset_tag": {
+          "description": "Git tag of the bc-dataset release for this region, or null for an unpublished snapshot.",
+          "examples": [
+            "en-14.7.0",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
         }
       },
       "required": [
         "region",
         "game_version",
+        "dataset_tag",
         "field_status",
         "rarity_labels",
         "units"
@@ -326,9 +349,9 @@
       "x-unit": null
     },
     "dataset_tag": {
-      "description": "Git tag of the bc-dataset release, shown in the app footer as the data version. Null while no release has been vendored, and for an unpublished snapshot (then dataset_commit identifies it).",
+      "description": "Git tags of the bc-dataset releases this list was built from, one per region, joined with commas in region order (for example en-15.6.0,jp-15.7.0). Shown in the app footer. Null while nothing is vendored and for an unpublished snapshot (then dataset_commit identifies it).",
       "examples": [
-        "v1.0.0",
+        "en-14.7.0,jp-15.0.0",
         null
       ],
       "type": [

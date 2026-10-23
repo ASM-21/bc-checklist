@@ -96,13 +96,13 @@ Two fields have no source yet. bc-dataset publishes no Cat Guide flag, so `in_ca
 
 The list is built only from a tagged bc-dataset release or a vendored bc-dataset snapshot, never from another source (Andrew's decision of 2026-10-22). `PROVENANCE.json` next to it records the bc-dataset repo, its tag (null for an unpublished snapshot) and commit, the download time, the SHA-256 of every input table as bc-dataset's `_versions` table lists it, and the SHA-256 of `units.json` itself.
 
-<!-- caveat:units-empty-until-dataset -->No bc-dataset release has been vendored yet. The committed unit list has <!-- claim:units-region-count -->0<!-- /claim --> regions and <!-- claim:units-unit-count -->0<!-- /claim --> units, and the data version is <!-- claim:units-data-version -->none yet<!-- /claim -->. The app cannot be used for a real collection until a release is vendored.
+<!-- caveat:unpublished-snapshot -->The committed unit list is an unpublished bc-dataset snapshot, not a tagged release: the data version is <!-- claim:units-data-version -->unpublished bc-dataset snapshot 17e5326<!-- /claim -->. It has <!-- claim:units-region-count -->4<!-- /claim --> regions and <!-- claim:units-unit-count -->3327<!-- /claim --> units in all, at game versions <!-- claim:units-region-versions -->en 14.7.0, jp 15.0.0, kr 14.7.0, tw 14.7.0<!-- /claim -->. Those are old versions (bc-dataset reads a frozen copy of the game data), so units added to the game since then are missing. Before launch the snapshot must be replaced with a tagged bc-dataset release (docs/LAUNCH_CHECKLIST.md).
 
 Before any new list is published, a gate checks the schema, sort order and repeats, canonical JSON form, and the provenance hashes. It changes nothing:
 
 ```console example
 $ python -m src.refresh.validate_units
-validate_units: ok (0 region(s), 0 unit(s))
+validate_units: ok (4 region(s), 3327 unit(s))
 ```
 
 ## Golden cases

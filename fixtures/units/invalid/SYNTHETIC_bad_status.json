@@ -4,8 +4,10 @@
   "dataset_tag": "SYNTHETIC-v0",
   "regions": [
     {
+      "dataset_tag": null,
       "field_status": {
         "form_name": "cross-checked",
+        "forms": "single-source",
         "in_cat_guide": "single-source",
         "max_level": "cross-checked",
         "max_plus_level": "cross-checked",
@@ -83,8 +85,10 @@
       ]
     },
     {
+      "dataset_tag": null,
       "field_status": {
         "form_name": "cross-checked",
+        "forms": "single-source",
         "in_cat_guide": "single-source",
         "max_level": "cross-checked",
         "max_plus_level": "cross-checked",
