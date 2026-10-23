@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Private, offline Battle Cats collection checklist: cats and forms, levels, wishlist, completion stats. Runs in your browser, nothing is uploaded.">
+<title>bc-checklist: Battle Cats collection checklist</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to the checklist</a>
+<header class="top">
+  <h1>bc-checklist</h1>
+  <p class="tagline">A private, offline checklist for your Battle Cats collection: cats and forms, levels, wishlist and what is missing. Everything stays in this browser.</p>
+  <p class="warning" role="note"><strong>This tool never asks for your transfer code or confirmation code. Never enter them anywhere.</strong></p>
+</header>
+<div id="banners" class="banners" aria-live="polite"></div>
+<main id="app" tabindex="-1">
+  <noscript>
+    <p class="notice">This checklist needs JavaScript to save your collection in this browser. Nothing is sent anywhere. To read how it works without JavaScript, see the <a href="https://github.com/ASM-21/bc-checklist">project page</a>.</p>
+  </noscript>
+  <p id="loading">Loading the unit list.</p>
+</main>
+<footer class="foot">
+  <p id="data-version">Unit data version is shown once the app has loaded.</p>
+  <p>Unofficial fan project. Not affiliated with or endorsed by PONOS Corp. The Battle Cats, its names and its game data are the property of PONOS.</p>
+  <p><a href="https://github.com/ASM-21/bc-checklist">Source, docs and privacy notes</a> <span aria-hidden="true">|</span> <a href="https://battlecats.miraheze.org/">Battle Cats Wiki</a> <span aria-hidden="true">|</span> <a href="https://github.com/ASM-21/bc-checklist/issues/new/choose">Report a wrong value</a></p>
+</footer>
+</body>
+</html>

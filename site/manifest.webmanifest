@@ -1,0 +1,13 @@
+{
+  "name": "bc-checklist: Battle Cats collection checklist",
+  "short_name": "bc-checklist",
+  "description": "Private, offline Battle Cats collection checklist. Runs in your browser, nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#0b5cad",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
