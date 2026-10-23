@@ -1,0 +1,75 @@
+# Weekly: if bc-dataset has published new tagged releases for every region in
+# site/data/units.json, rebuild the unit list behind its gates and open a pull
+# request. Untagged snapshots are never fetched. On failure nothing changes
+# and one issue per failure key is opened or updated (tools/gh_issue.py).
+# See docs/MAINTAINING.md.
+name: refresh
+
+on:
+  schedule:
+    # Weekly, Monday 06:41 UTC, off the hour on purpose.
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # make verify runs ship-check rules on commit authors
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          version: "0.11.32"
+          python-version: "3.12"
+      - name: Check bc-dataset releases and rebuild if new
+        id: check
+        run: uv run --frozen python -m src.refresh.check_release --github-output "$GITHUB_OUTPUT"
+      - name: Update the service worker version and run every check
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          uv run --frozen python -m src.site_version --write
+          uv run --frozen python tools/claims.py --write
+          make verify
+      - name: Open or update the pull request
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.check.outputs.title }}
+        run: |
+          branch="refresh/bc-dataset"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add site/ docs/ README.md
+          git commit -m "$TITLE"
+          git push --force origin "$branch"
+          if gh pr view "$branch" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --title "$TITLE" --body-file .cache/refresh/pr-body.md
+          else
+            gh pr create --head "$branch" --title "$TITLE" --body-file .cache/refresh/pr-body.md
+          fi
+      - name: Report the failure (one issue per failure key)
+        if: failure()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          KEY: ${{ steps.check.outputs.failure_key || 'refresh:verify' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python tools/gh_issue.py --key "$KEY" --title "Unit list refresh failed ($KEY)" \
+            --body "The weekly refresh from bc-dataset failed. Nothing was changed; the last good unit list stays. Run log: $RUN_URL"

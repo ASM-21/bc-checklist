@@ -101,8 +101,8 @@ The list is built only from a tagged bc-dataset release or a vendored bc-dataset
 Before any new list is published, a gate checks the schema, sort order and repeats, canonical JSON form, and the provenance hashes. It changes nothing:
 
 ```console example
-$ python -m src.refresh.validate_units
-validate_units: ok (4 region(s), 3327 unit(s))
+$ python -m src.refresh.validate_units > /dev/null && echo "unit list ok"
+unit list ok
 ```
 
 ## Golden cases
