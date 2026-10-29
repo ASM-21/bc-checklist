@@ -109,6 +109,15 @@ def test_service_worker_is_current():
     assert site_version.problems() == []
 
 
+def test_service_worker_install_bypasses_http_cache():
+    # Stage 3 audit: GitHub Pages lets browsers keep files for a while, so a new
+    # worker filling its cache from the HTTP cache could mix old and new modules.
+    sw = (SITE / "sw.js").read_text(encoding="utf-8")
+    install = sw[sw.index('addEventListener("install"'):sw.index('addEventListener("activate"')]
+    assert 'cache: "reload"' in install
+    assert "cache.addAll(FILES)" not in install
+
+
 def test_manifest():
     manifest = json.loads((SITE / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest["start_url"] == "./" and manifest["scope"] == "./"

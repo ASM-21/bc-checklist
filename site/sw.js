@@ -26,8 +26,10 @@ const FILES = [
   "data/units.json",
 ];
 
+// cache: "reload" skips the browser's HTTP cache, so a new version never
+// stores an older copy of a file that the HTTP cache still holds.
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))));
 });
 
 self.addEventListener("activate", (event) => {
