@@ -118,6 +118,13 @@ def test_service_worker_install_bypasses_http_cache():
     assert "cache.addAll(FILES)" not in install
 
 
+def test_hidden_file_input_is_out_of_the_tab_order():
+    # Stage 3 audit: keyboard focus landed on the invisible, unlabeled file input.
+    main = (SITE / "app" / "main.js").read_text(encoding="utf-8")
+    line = next(x for x in main.splitlines() if 'id: "import-file"' in x)
+    assert 'tabindex: "-1"' in line and '"aria-hidden": "true"' in line
+
+
 def test_manifest():
     manifest = json.loads((SITE / "manifest.webmanifest").read_text(encoding="utf-8"))
     assert manifest["start_url"] == "./" and manifest["scope"] == "./"

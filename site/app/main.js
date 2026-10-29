@@ -475,7 +475,8 @@ async function importFile(file) {
 }
 
 function importControl() {
-  const input = h("input", { type: "file", accept: ".json,application/json", class: "sr", id: "import-file",
+  // Hidden and out of the tab order: the visible button below opens it.
+  const input = h("input", { type: "file", accept: ".json,application/json", class: "sr", id: "import-file", tabindex: "-1", "aria-hidden": "true",
     onchange: (e) => { const f = e.target.files[0]; e.target.value = ""; if (f) importFile(f); } });
   return h("div", {}, input,
     h("button", { type: "button", dataset: { key: "import" }, onclick: () => input.click() }, "Import a backup file"));
