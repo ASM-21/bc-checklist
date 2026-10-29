@@ -72,7 +72,7 @@ A backup never holds transfer codes, confirmation codes or any account data, and
 `owned.json` lists what one profile owns, so bc-counters can suggest counters from the player's own units. bc-checklist defines this schema and bc-counters reads it (Andrew's decision of 2026-10-22).
 
 - Top level: `schema_version`, `region`, `game_version` (the unit list's version the profile was checked against) and `units`.
-- `units` has one entry per owned (`unit_id`, `form`) pair, sorted by `unit_id`, then `form`.
+- `units` has one entry per owned (`unit_id`, `form`) pair, sorted by `unit_id`, then `form`. Every pair exists in the unit list of `game_version`: a ticked form the current list does not have (for example after a dataset update) stays in the profile but is left out of `owned.json`, and the app says how many.
 - `level` and `plus_level` are copied from the profile when entered, and left out when not.
 - Readers should accept any `1.x.y`. Minor versions only add optional fields.
 

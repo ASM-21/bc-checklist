@@ -492,9 +492,12 @@ function exportSection(profile, list) {
   const last = ui.store.settings.last_backup_utc;
   const csv = () => download(`bc-checklist-${fileSafe(profile.name)}-${profile.region}.csv`, M.toCsv(profile, list), "text/csv");
   const owned = () => {
-    const { doc, skipped } = M.toOwned(profile, list);
+    const { doc, skipped, unlisted } = M.toOwned(profile, list);
     download("owned.json", `${JSON.stringify(doc, null, 2)}\n`, "application/json");
-    say(skipped ? `owned.json saved. ${skipped} unit(s) are marked owned with no form ticked, so they are not in it. Tick their forms to include them.` : "owned.json saved. Load it in bc-counters.");
+    const notes = [];
+    if (skipped) notes.push(`${skipped} unit(s) are marked owned with no form ticked, so they are not in it. Tick their forms to include them.`);
+    if (unlisted) notes.push(`${unlisted} ticked form(s) are not in the current unit list, so they are not in it. They stay saved in your profile.`);
+    say(notes.length ? `owned.json saved. ${notes.join(" ")}` : "owned.json saved. Load it in bc-counters.");
   };
   return h("section", { class: "card", "aria-labelledby": "h-export" },
     h("h2", { id: "h-export" }, "Backup and export"),

@@ -277,10 +277,15 @@ export function makeBackup(profiles, now) {
 
 // owned.json: one entry per owned (unit_id, form). Units marked owned with no
 // form ticked are left out and counted in `skipped`. Archived units are left
-// out too, since the current list does not have them.
+// out too, since the current list does not have them. A ticked form that the
+// list does not have (for example after a dataset update dropped it) is left
+// out and counted in `unlisted`, so every entry exists in `game_version`'s
+// list; the saved profile keeps it.
 export function toOwned(profile, list) {
   const units = [];
   let skipped = 0;
+  let unlisted = 0;
+  const listed = list ? new Map(list.units.map((u) => [u.unit_id, new Set(u.forms.map((f) => f.form))])) : null;
   for (const s of profile.units) {
     if (!s.owned || s.archived) continue;
     if (s.forms.length === 0) {
@@ -288,6 +293,10 @@ export function toOwned(profile, list) {
       continue;
     }
     for (const form of s.forms) {
+      if (listed && !(listed.has(s.unit_id) && listed.get(s.unit_id).has(form))) {
+        unlisted += 1;
+        continue;
+      }
       const entry = { unit_id: s.unit_id, form };
       if (s.level !== null) entry.level = s.level;
       if (s.plus_level !== null) entry.plus_level = s.plus_level;
@@ -301,7 +310,7 @@ export function toOwned(profile, list) {
     game_version: list ? list.game_version : profile.data_game_version,
     units,
   };
-  return { doc, skipped };
+  return { doc, skipped, unlisted };
 }
 
 const CSV_HEADER = [

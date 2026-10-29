@@ -200,6 +200,24 @@ test("owned.json: one entry per form, owned-without-form skipped, archived left 
   assert.equal(doc.game_version, EN.game_version);
 });
 
+test("owned.json leaves out ticked forms the list does not have (Stage 3 audit)", () => {
+  // A dataset update can drop a form; the profile keeps it, but owned.json
+  // names the list's game_version, so it must only hold forms of that list.
+  let p = M.updateUnit(blank(), unit(0), { forms: [0, 1, 2] }, T1);
+  const shrunk = structuredClone(EN);
+  shrunk.units.find((u) => u.unit_id === 0).forms.pop();
+  const { doc, skipped, unlisted } = M.toOwned(p, shrunk);
+  assert.equal(skipped, 0);
+  assert.equal(unlisted, 1);
+  assert.deepEqual(doc.units, [{ unit_id: 0, form: 0 }, { unit_id: 0, form: 1 }]);
+  assert.deepEqual(M.stateOf(p, 0).forms, [0, 1, 2]);
+  // a unit missing from the list but not yet archived is left out too
+  const without = { ...shrunk, units: shrunk.units.filter((u) => u.unit_id !== 0) };
+  assert.equal(M.toOwned(p, without).doc.units.length, 0);
+  assert.equal(M.toOwned(p, without).unlisted, 3);
+  assert.equal(M.toOwned(p, EN).unlisted, 0);
+});
+
 test("CSV quotes text and guards against spreadsheet formulas", () => {
   let p = M.updateUnit(blank(), unit(0), { note: '=HYPERLINK("x"), "hi"\nline' }, T1);
   p = M.updateUnit(p, unit(1), { note: "-5" }, T1);
