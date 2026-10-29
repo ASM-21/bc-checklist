@@ -46,6 +46,8 @@ class Result:
 
 def load_cases(folder: Path) -> list[dict[str, Any]]:
     """Read and schema-check every *.json case in folder, sorted by file name."""
+    if not folder.is_dir():
+        raise GoldenError(f"{folder}: is not a folder of golden cases")
     cases = []
     for path in sorted(folder.glob("*.json")):
         try:

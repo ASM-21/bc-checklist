@@ -75,6 +75,14 @@ def test_cli_exit_codes(capsys):
     assert "What to do" in err and "Traceback" not in err
 
 
+def test_missing_cases_folder_is_an_error_not_a_pass(tmp_path, capsys):
+    # Stage 3 audit: a mistyped --cases path used to report "0 case(s)" and exit 0.
+    missing = tmp_path / "no-such-folder"
+    assert golden.main(["--cases", str(missing), "--units", str(SYNTH_UNITS)]) == 2
+    err = capsys.readouterr().err
+    assert "is not a folder" in err and "Traceback" not in err
+
+
 def test_real_golden_cases_do_not_fail():
     results = golden.run(golden.GOLDEN_DIR, UNITS_PATH)
     failed = [(r.case_id, r.details) for r in results if r.status == "fail"]
