@@ -23,6 +23,8 @@ Each game fact comes from bc-dataset (snapshot 17e53266ed28a26d561f740e82436f2a8
 
 Counts: verified-in-game 0, cross-checked 6, single-source 2, unverified 2.
 
+What "cross-checked" covers here (Stage 3 audit, docs/AUDIT.md): the label is copied from bc-dataset's registry, where it means two community implementations (BCU and nyanko, or BCU and battlecatsinfo) agree on a column's meaning or an ID rule. Every value still comes from a single upstream copy, the BCData GitHub mirror at ce139aac, and the implementations are not shown to be independent of each other (docs/RECON.md section 3.2). No value has a second, separate data source. Whether to keep the label or relabel these rows `single-source` is a suite-wide decision for Andrew and bc-dataset.
+
 ## Status table: this tool's own rules
 
 These are not game facts, so they have no game status. Each is tested.

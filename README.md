@@ -55,6 +55,8 @@ A profile backup and an `owned.json` export look like the examples in [docs/DATA
 | Rarity names | unverified | no source yet, so hidden; rarities show as numbers |
 | Shown in the Cat Guide | unverified | no source yet, so hidden; completion counts every unit |
 
+<!-- caveat:cross-checked-scope -->"Cross-checked" here is bc-dataset's label. It means two community programs that read the game files (Battle Cats Ultimate and Battle-Cats-Complete's data crate, or battlecatsinfo) agree on what a column means. The values themselves all come from one copy of the game data (BCData), and those programs may have learned from each other, so this is weaker than two separate readings of the game agreeing.
+
 Nothing has been checked against the game by a person yet. Details, sources and the self-check: [docs/ACCURACY.md](docs/ACCURACY.md).
 
 ## Install and usage
