@@ -2,7 +2,7 @@
 
 How far each value this tool shows can be trusted (CLAUDE.md A3). Accuracy here means two things: the unit list is what bc-dataset publishes, and your saved collection is never lost or changed by the tool.
 
-The audit (Stage 3) has not been run. Everything below is the builder's own account, checked by tests and by the 5-record self-check in [SELF_CHECK.md](SELF_CHECK.md), which is not the audit.
+The Stage 3 audit ran on 2026-10-30 ([AUDIT.md](AUDIT.md)): 20 seeded random records re-derived from the raw BCData files all matched the unit list. That checks the list against its upstream, not against the game. The table below is the builder's account, with the audit's note on "cross-checked" added after it.
 
 ## Status table: game facts
 

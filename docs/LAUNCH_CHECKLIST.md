@@ -7,7 +7,7 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 These must be done before anyone is told about the app.
 
 1. **Replace the snapshot with a tagged bc-dataset release.** `site/data/units.json` is now built from an unpublished bc-dataset snapshot (commit 17e53266ed28a26d561f740e82436f2a8b1d763b). Andrew's decision 2 requires a tagged release. Publish bc-dataset's releases for en, jp, kr and tw, then run the `refresh` workflow and merge its pull request after the checks in docs/FIRST_RUN_CHECKLIST.md item 0. The README "Data status" line and the app footer then name the release tags.
-2. **Stage 3 audit.** A fresh session audits the repo (CLAUDE.md section 0). It has not been run.
+2. **Stage 3 audit.** Done on 2026-10-30: docs/AUDIT.md. Verdict: ship after bc-dataset publishes tagged releases (blocker B1) and the phone checks pass (B2); Andrew to decide on the cross-checked label (M2).
 3. **Phone checks.** docs/HUMAN_VERIFICATION.md steps 1 and 2 pass on at least one Android and one iPhone browser.
 
 ## Before creating the repo

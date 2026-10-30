@@ -7,6 +7,17 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+### Fixed (Stage 3 audit, docs/AUDIT.md)
+
+- `owned.json` leaves out ticked forms the current unit list does not
+  have, and the app says how many; the profile keeps them.
+- The service worker fills its cache past the browser's HTTP cache, so a
+  new version cannot store old copies of app files.
+- The hidden file input is out of the keyboard tab order.
+- `python -m src.refresh.golden` exits 2 when the cases folder is missing,
+  instead of reporting zero cases as a pass.
+- README and docs/ACCURACY.md say what "cross-checked" covers for this list.
+
 ### Added
 
 - The checklist web app in `site/`: profiles per account and region,

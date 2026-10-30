@@ -1,9 +1,10 @@
-Status: STAGE 2 COMPLETE
+Status: STAGE 3 COMPLETE
 
 # Progress: bc-checklist
 
 - Stage: 2 (build), complete on 2026-10-23. M1 to M4 done; `make verify` and `make ship-check` pass, also from a fresh clone.
-- Next: Stage 3, the independent audit, by a fresh session. It has not been run.
+- Stage 3 (audit), complete on 2026-10-30: docs/AUDIT.md. Verdict: do not ship yet; ship after the launch blockers below. 2 blockers (need bc-dataset and a phone), 3 major (1 fixed, 1 fixed in docs with a decision left, 1 open by design), 7 minor (3 fixed). Fixes ee6bf46 to 247fa35, each with a test.
+- Next: Andrew's decisions in docs/AUDIT.md ("Needs a human"), then launch steps.
 - Final report: docs/STAGE2_REPORT.md. Self-check (not the audit): docs/SELF_CHECK.md.
 
 ## Done
@@ -18,7 +19,7 @@ Status: STAGE 2 COMPLETE
 ## Launch blockers (docs/LAUNCH_CHECKLIST.md)
 
 1. Replace the unpublished snapshot with tagged bc-dataset releases (refresh workflow pull request).
-2. Stage 3 audit.
+2. Decide on the "cross-checked" label (docs/AUDIT.md M2).
 3. Phone checks (docs/HUMAN_VERIFICATION.md steps 1 and 2).
 
 ## Open (docs/OPEN_QUESTIONS.md)
@@ -29,4 +30,4 @@ Status: STAGE 2 COMPLETE
 
 ## Resume prompt
 
-"Stage 3 audit of bc-checklist: read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md and docs/STAGE2_REPORT.md, then audit as CLAUDE.md section 0 and A12 describe, writing docs/AUDIT.md."
+"bc-checklist after the Stage 3 audit: read CLAUDE.md, docs/PROGRESS.md and docs/AUDIT.md. When bc-dataset has tagged releases, run the refresh workflow, check its pull request against docs/FIRST_RUN_CHECKLIST.md, and rerun make verify and make ship-check."
