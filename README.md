@@ -45,17 +45,20 @@ A profile backup and an `owned.json` export look like the examples in [docs/DATA
 
 ## How accurate it is
 
-| Value | Status | What that means |
-|---|---|---|
-| Unit IDs and form numbers | cross-checked | two independent sources agree (bc-dataset's ID scheme) |
-| Rarity codes | cross-checked | two independent sources agree |
-| Form names | cross-checked | two independent sources agree |
-| Level and plus-level caps (warnings only) | cross-checked | two independent sources agree |
-| Which forms a unit has | single-source | a rule bc-dataset derives; one source |
-| Rarity names | unverified | no source yet, so hidden; rarities show as numbers |
-| Shown in the Cat Guide | unverified | no source yet, so hidden; completion counts every unit |
+| Value | Status |
+|---|---|
+| Unit IDs | <!-- claim:status-unit_id -->cross-checked*<!-- /claim --> |
+| Form numbers | <!-- claim:status-form -->single-source<!-- /claim --> |
+| Rarity codes | <!-- claim:status-rarity_code -->cross-checked*<!-- /claim --> |
+| Form names | <!-- claim:status-form_name -->single-source<!-- /claim --> |
+| Level and plus-level caps (warnings only) | <!-- claim:status-max_level -->cross-checked*<!-- /claim --> |
+| Which forms a unit has | <!-- claim:status-forms -->single-source<!-- /claim --> |
+| Rarity names (hidden; rarities show as numbers) | <!-- claim:status-rarity_label -->unverified<!-- /claim --> |
+| Shown in the Cat Guide (hidden; completion counts every unit) | <!-- claim:status-in_cat_guide -->unverified<!-- /claim --> |
 
-<!-- caveat:cross-checked-scope -->"Cross-checked" here is bc-dataset's label. It means two community programs that read the game files (Battle Cats Ultimate and Battle-Cats-Complete's data crate, or battlecatsinfo) agree on what a column means. The values themselves all come from one copy of the game data (BCData), and those programs may have learned from each other, so this is weaker than two separate readings of the game agreeing.
+What the labels mean: `cross-checked` means two independent sources agree. `cross-checked*` means two sources agree, but they are not shown to be independent of each other. `single-source` means one source only. `unverified` means no source, so the value is hidden.
+
+<!-- caveat:cross-checked-scope -->The labels come from bc-dataset's registry. Here "two sources" means two community programs that read the game files (Battle Cats Ultimate and battlecatsinfo) agree on what a column means. The values themselves all come from one copy of the game data (BCData), and those programs may have learned from each other. Such values carry the asterisk until a source is shown to be independent or a person checks the value in the game.
 
 Nothing has been checked against the game by a person yet. Details, sources and the self-check: [docs/ACCURACY.md](docs/ACCURACY.md).
 

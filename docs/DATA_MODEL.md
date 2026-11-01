@@ -92,7 +92,7 @@ A backup never holds transfer codes, confirmation codes or any account data, and
 
 ## The unit list
 
-`site/data/units.json` holds one list per region. Field names follow bc-dataset's tables: each unit has its `unit_id`, `rarity_code`, `max_level` and `max_plus_level` (from bc-dataset's `units` table), its forms with names (from `unit_forms` and `names`), and `in_cat_guide`. Each region's list also carries `rarity_labels` and `field_status`, the verification status (CLAUDE.md A3) of each field as bc-dataset's column registry gives it. The app shows those statuses next to the values and hides anything `unverified`.
+`site/data/units.json` holds one list per region. Field names follow bc-dataset's tables: each unit has its `unit_id`, `rarity_code`, `max_level` and `max_plus_level` (from bc-dataset's `units` table), its forms with names (from `unit_forms` and `names`), and `in_cat_guide`. Each region's list also carries `rarity_labels` and `field_status`, the verification status (CLAUDE.md A3) of each field as bc-dataset's column registry gives it. Beside it, `independence_unproven` says, per field, whether the two sources behind a `cross-checked` status are not shown to be independent (bc-dataset decision D-41); the app then shows the status as `cross-checked*`. The app shows those statuses next to the values and hides anything `unverified`.
 
 Two fields have no source yet. bc-dataset publishes no Cat Guide flag, so `in_cat_guide` is null and completion counts every unit in the region's list. bc-dataset publishes no rarity names, so `rarity_labels` is empty and the app shows the rarity code. Both are open questions (docs/OPEN_QUESTIONS.md Q13, Q14).
 

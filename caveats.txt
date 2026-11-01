@@ -8,3 +8,4 @@ stale-data
 completion-counts-all
 form-list-derived
 cross-checked-scope
+cross-checked-star

@@ -2,28 +2,28 @@
 
 How far each value this tool shows can be trusted (CLAUDE.md A3). Accuracy here means two things: the unit list is what bc-dataset publishes, and your saved collection is never lost or changed by the tool.
 
-The Stage 3 audit ran on 2026-10-30 ([AUDIT.md](AUDIT.md)): 20 seeded random records re-derived from the raw BCData files all matched the unit list. That checks the list against its upstream, not against the game. The table below is the builder's account, with the audit's note on "cross-checked" added after it.
+The Stage 3 audit ran on 2026-10-30 ([AUDIT.md](AUDIT.md)): 20 seeded random records re-derived from the raw BCData files all matched the unit list. That checks the list against its upstream, not against the game. The table below is the builder's account; after the audit, the status labels were changed to show `cross-checked*` (see the note under the table).
 
 ## Status table: game facts
 
-Each game fact comes from bc-dataset (snapshot 17e53266ed28a26d561f740e82436f2a8b1d763b, built from the BCData GitHub copy at ce139aac). The statuses are the `verification` labels in bc-dataset's column registry (docs/inputs/bc-dataset/columns.yml), copied into `field_status` in `site/data/units.json` and shown in the app under "How sure is each value?".
+Each game fact comes from bc-dataset (snapshot 04eb5bc61291dfd484d713c318f0d61fb42ffafa, built from the BCData GitHub copy at ce139aac). The statuses are the `verification` labels in bc-dataset's column registry (docs/inputs/bc-dataset/columns.yml), copied into `field_status` in `site/data/units.json`, with the registry's `independence_unproven` flag copied beside them. They are shown in the app under "How sure is each value?". Every status cell and count below is written by `make claims` from those files.
 
 | Value | Status | Basis | Source | Notes |
 |---|---|---|---|---|
-| Unit ID (`unit_id`) | cross-checked | derived | bc-dataset ID_SCHEME.md: raw file number minus 1 (BCU, battlecatsinfo) | Same IDs as this repo's Stage 1 reading (docs/RECON.md section 7). |
-| Form number (`form`) | cross-checked | derived | bc-dataset ID_SCHEME.md: row k of the unit file is form k (BCU, nyanko) | |
-| Rarity code | cross-checked | source | bc-dataset `units.rarity_code`, unitbuy.csv index 13 (BCU, nyanko) | Stage 1 also read the same column in BCU, tbcml and bcplanner; values equal for every en and jp unit. |
-| Form names | cross-checked | source | bc-dataset `names.name` | bc-dataset drops empty, repeated and placeholder names, so some forms show "Form N". |
-| Level cap | cross-checked | source | bc-dataset `units.max_level`, unitbuy.csv index 50 | Used only for a warning; an entry above it is saved. Whether players can reach it today is not checked (Q4). |
-| Plus-level cap | cross-checked | source | bc-dataset `units.max_plus_level`, index 51 | Warning only, as above. |
-| Which forms a unit has | single-source | derived | bc-dataset `unit_forms`, by its form rule (ID_SCHEME.md) | Differs from the picture book form count on one Cat Guide unit per region (Q15). |
-| Game version per region | single-source | source | BCData folder names, via bc-dataset | Old versions; see "Known limits". |
-| Rarity names | unverified | none | none: bc-dataset publishes none (Q14) | Hidden. Rarities show as "Rarity 0" to "Rarity 5". |
-| Shown in the Cat Guide | unverified | none | none: bc-dataset publishes no flag (Q13) | Hidden. Completion counts every listed unit. |
+| Unit ID (`unit_id`) | <!-- claim:status-unit_id -->cross-checked*<!-- /claim --> | derived | bc-dataset ID_SCHEME.md: raw file number minus 1 (BCU, battlecatsinfo) | Same IDs as this repo's Stage 1 reading (docs/RECON.md section 7). |
+| Form number (`form`) | <!-- claim:status-form -->single-source<!-- /claim --> | derived | bc-dataset ID_SCHEME.md: row k of the unit file is form k (BCU) | |
+| Rarity code | <!-- claim:status-rarity_code -->cross-checked*<!-- /claim --> | source | bc-dataset `units.rarity_code`, unitbuy.csv index 13 (BCU, battlecatsinfo) | Stage 1 also read the same column in BCU, tbcml and bcplanner; values equal for every en and jp unit. |
+| Form names | <!-- claim:status-form_name -->single-source<!-- /claim --> | source | bc-dataset `names.name` | bc-dataset drops empty, repeated and placeholder names, so some forms show "Form N". |
+| Level cap | <!-- claim:status-max_level -->cross-checked*<!-- /claim --> | source | bc-dataset `units.max_level`, unitbuy.csv index 50 | Used only for a warning; an entry above it is saved. Whether players can reach it today is not checked (Q4). |
+| Plus-level cap | <!-- claim:status-max_plus_level -->cross-checked*<!-- /claim --> | source | bc-dataset `units.max_plus_level`, index 51 | Warning only, as above. |
+| Which forms a unit has | <!-- claim:status-forms -->single-source<!-- /claim --> | derived | bc-dataset `unit_forms`, by its form rule (ID_SCHEME.md) | Differs from the picture book form count on one Cat Guide unit per region (Q15). |
+| Game version per region | <!-- claim:status-game_version -->single-source<!-- /claim --> | source | BCData folder names, via bc-dataset | Old versions; see "Known limits". |
+| Rarity names | <!-- claim:status-rarity_label -->unverified<!-- /claim --> | none | none: bc-dataset publishes none (Q14) | Hidden. Rarities show as "Rarity 0" to "Rarity 5". |
+| Shown in the Cat Guide | <!-- claim:status-in_cat_guide -->unverified<!-- /claim --> | none | none: bc-dataset publishes no flag (Q13) | Hidden. Completion counts every listed unit. |
 
-Counts: verified-in-game 0, cross-checked 6, single-source 2, unverified 2.
+Counts: verified-in-game <!-- claim:accuracy-count-verified-in-game -->0<!-- /claim -->, cross-checked <!-- claim:accuracy-count-cross-checked -->0<!-- /claim -->, cross-checked* <!-- claim:accuracy-count-cross-checked-star -->4<!-- /claim -->, single-source <!-- claim:accuracy-count-single-source -->4<!-- /claim -->, unverified <!-- claim:accuracy-count-unverified -->2<!-- /claim -->.
 
-What "cross-checked" covers here (Stage 3 audit, docs/AUDIT.md): the label is copied from bc-dataset's registry, where it means two community implementations (BCU and nyanko, or BCU and battlecatsinfo) agree on a column's meaning or an ID rule. Every value still comes from a single upstream copy, the BCData GitHub mirror at ce139aac, and the implementations are not shown to be independent of each other (docs/RECON.md section 3.2). No value has a second, separate data source. Whether to keep the label or relabel these rows `single-source` is a suite-wide decision for Andrew and bc-dataset.
+<!-- caveat:cross-checked-star -->`cross-checked*` (with the asterisk) means two sources agree, but they are not shown to be independent of each other. Here the two are Battle Cats Ultimate and battlecatsinfo, two community programs that read the game files; they may have learned from each other, and every value still comes from one copy of the game data, the BCData GitHub mirror at ce139aac. This is Andrew's suite-wide rule of 2026-10-31 (bc-dataset decision D-41, this repo's D46), which answers the audit's finding M2. The asterisk goes away only when a source is shown to have worked independently, or when a person checks the value in the game or on the wiki.
 
 ## Status table: this tool's own rules
 
@@ -44,6 +44,7 @@ These are not game facts, so they have no game status. Each is tested.
 
 - `verified-in-game`: matches a person's in-game observation stored in tests/golden/.
 - `cross-checked`: two independent sources agree.
+- `cross-checked*`: two sources agree, but they are not shown to be independent of each other.
 - `single-source`: one source only.
 - `unverified`: plausible or missing, no source. Unverified values ship hidden.
 - Basis `source`: read directly from upstream. `derived`: computed from sources by fixed rules. `modeled`: a forecast or heuristic. This tool has nothing modeled.
