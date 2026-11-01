@@ -13,6 +13,7 @@ import {
 export const STATUS_TEXT = Object.freeze({
   "verified-in-game": "checked against the game by a person",
   "cross-checked": "two independent sources agree",
+  "cross-checked*": "two sources agree, but they are not shown to be independent of each other",
   "single-source": "from one source only",
   unverified: "no source, so it is hidden",
 });
@@ -45,6 +46,16 @@ export function displayName(unit) {
 
 export function formLabel(form) {
   return form.name ?? `Form ${form.form}`;
+}
+
+// The status as people see it: cross-checked* when the sources' independence
+// is not shown (bc-dataset D-41). A list without the flag (unit list format
+// 1.0.0) reads every cross-checked as cross-checked*, the cautious reading.
+export function statusLabel(list, field) {
+  const status = list.field_status[field];
+  if (status !== "cross-checked") return status;
+  const flags = list.independence_unproven;
+  return !flags || flags[field] !== false ? "cross-checked*" : "cross-checked";
 }
 
 export function isShown(list, field) {
@@ -256,10 +267,10 @@ export function levelWarnings(list, unit, state) {
   const out = [];
   if (!unit) return out;
   if (state.level !== null && unit.max_level !== null && isShown(list, "max_level") && state.level > unit.max_level) {
-    out.push(`Level ${state.level} is above the cap in the data (${unit.max_level}). Saved anyway; the cap is ${list.field_status.max_level}.`);
+    out.push(`Level ${state.level} is above the cap in the data (${unit.max_level}). Saved anyway; the cap is ${statusLabel(list, "max_level")}.`);
   }
   if (state.plus_level !== null && unit.max_plus_level !== null && isShown(list, "max_plus_level") && state.plus_level > unit.max_plus_level) {
-    out.push(`Plus level ${state.plus_level} is above the cap in the data (${unit.max_plus_level}). Saved anyway; the cap is ${list.field_status.max_plus_level}.`);
+    out.push(`Plus level ${state.plus_level} is above the cap in the data (${unit.max_plus_level}). Saved anyway; the cap is ${statusLabel(list, "max_plus_level")}.`);
   }
   return out;
 }

@@ -16,7 +16,7 @@ Field names shared across the suite follow CLAUDE.md section 8: `unit_id`, `form
 
 ## Versions and migrations
 
-Every file carries `schema_version`. The current versions are: profile backup <!-- claim:profile-schema-version -->1.0.0<!-- /claim -->, owned.json <!-- claim:owned-schema-version -->1.0.0<!-- /claim -->, units.json <!-- claim:units-schema-version -->1.0.0<!-- /claim -->, golden case <!-- claim:golden-schema-version -->1.0.0<!-- /claim -->. Each schema stores its current version as the `default` of `schema_version`, and the app's constants in `site/app/contract.js` are tested against it.
+Every file carries `schema_version`. The current versions are: profile backup <!-- claim:profile-schema-version -->1.0.0<!-- /claim -->, owned.json <!-- claim:owned-schema-version -->1.0.0<!-- /claim -->, units.json <!-- claim:units-schema-version -->1.1.0<!-- /claim -->, golden case <!-- claim:golden-schema-version -->1.0.0<!-- /claim -->. Each schema stores its current version as the `default` of `schema_version`, and the app's constants in `site/app/contract.js` are tested against it.
 
 When the app imports a backup (`site/app/migrate.js`):
 
@@ -98,7 +98,7 @@ Two fields have no source yet. bc-dataset publishes no Cat Guide flag, so `in_ca
 
 The list is built only from a tagged bc-dataset release or a vendored bc-dataset snapshot, never from another source (Andrew's decision of 2026-10-22). `PROVENANCE.json` next to it records the bc-dataset repo, its tag (null for an unpublished snapshot) and commit, the download time, the SHA-256 of every input table as bc-dataset's `_versions` table lists it, and the SHA-256 of `units.json` itself.
 
-<!-- caveat:unpublished-snapshot -->The committed unit list is an unpublished bc-dataset snapshot, not a tagged release: the data version is <!-- claim:units-data-version -->unpublished bc-dataset snapshot 17e5326<!-- /claim -->. It has <!-- claim:units-region-count -->4<!-- /claim --> regions and <!-- claim:units-unit-count -->3327<!-- /claim --> units in all, at game versions <!-- claim:units-region-versions -->en 14.7.0, jp 15.0.0, kr 14.7.0, tw 14.7.0<!-- /claim -->. Those are old versions (bc-dataset reads a frozen copy of the game data), so units added to the game since then are missing. Before launch the snapshot must be replaced with a tagged bc-dataset release (docs/LAUNCH_CHECKLIST.md).
+<!-- caveat:unpublished-snapshot -->The committed unit list is an unpublished bc-dataset snapshot, not a tagged release: the data version is <!-- claim:units-data-version -->unpublished bc-dataset snapshot 04eb5bc<!-- /claim -->. It has <!-- claim:units-region-count -->4<!-- /claim --> regions and <!-- claim:units-unit-count -->3327<!-- /claim --> units in all, at game versions <!-- claim:units-region-versions -->en 14.7.0, jp 15.0.0, kr 14.7.0, tw 14.7.0<!-- /claim -->. Those are old versions (bc-dataset reads a frozen copy of the game data), so units added to the game since then are missing. Before launch the snapshot must be replaced with a tagged bc-dataset release (docs/LAUNCH_CHECKLIST.md).
 
 Before any new list is published, a gate checks the schema, sort order and repeats, canonical JSON form, and the provenance hashes. It changes nothing:
 

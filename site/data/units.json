@@ -1,12 +1,12 @@
 {
-  "dataset_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+  "dataset_commit": "04eb5bc61291dfd484d713c318f0d61fb42ffafa",
   "dataset_repo": "https://github.com/ASM-21/bc-dataset",
   "dataset_tag": null,
   "regions": [
     {
       "dataset_tag": null,
       "field_status": {
-        "form_name": "cross-checked",
+        "form_name": "single-source",
         "forms": "single-source",
         "in_cat_guide": "unverified",
         "max_level": "cross-checked",
@@ -15,6 +15,15 @@
         "rarity_label": "unverified"
       },
       "game_version": "14.7.0",
+      "independence_unproven": {
+        "form_name": false,
+        "forms": false,
+        "in_cat_guide": false,
+        "max_level": true,
+        "max_plus_level": true,
+        "rarity_code": true,
+        "rarity_label": false
+      },
       "rarity_labels": [],
       "region": "en",
       "units": [
@@ -15741,7 +15750,7 @@
     {
       "dataset_tag": null,
       "field_status": {
-        "form_name": "cross-checked",
+        "form_name": "single-source",
         "forms": "single-source",
         "in_cat_guide": "unverified",
         "max_level": "cross-checked",
@@ -15750,6 +15759,15 @@
         "rarity_label": "unverified"
       },
       "game_version": "15.0.0",
+      "independence_unproven": {
+        "form_name": false,
+        "forms": false,
+        "in_cat_guide": false,
+        "max_level": true,
+        "max_plus_level": true,
+        "rarity_code": true,
+        "rarity_label": false
+      },
       "rarity_labels": [],
       "region": "jp",
       "units": [
@@ -31611,7 +31629,7 @@
     {
       "dataset_tag": null,
       "field_status": {
-        "form_name": "cross-checked",
+        "form_name": "single-source",
         "forms": "single-source",
         "in_cat_guide": "unverified",
         "max_level": "cross-checked",
@@ -31620,6 +31638,15 @@
         "rarity_label": "unverified"
       },
       "game_version": "14.7.0",
+      "independence_unproven": {
+        "form_name": false,
+        "forms": false,
+        "in_cat_guide": false,
+        "max_level": true,
+        "max_plus_level": true,
+        "rarity_code": true,
+        "rarity_label": false
+      },
       "rarity_labels": [],
       "region": "kr",
       "units": [
@@ -47350,7 +47377,7 @@
     {
       "dataset_tag": null,
       "field_status": {
-        "form_name": "cross-checked",
+        "form_name": "single-source",
         "forms": "single-source",
         "in_cat_guide": "unverified",
         "max_level": "cross-checked",
@@ -47359,6 +47386,15 @@
         "rarity_label": "unverified"
       },
       "game_version": "14.7.0",
+      "independence_unproven": {
+        "form_name": false,
+        "forms": false,
+        "in_cat_guide": false,
+        "max_level": true,
+        "max_plus_level": true,
+        "rarity_code": true,
+        "rarity_label": false
+      },
       "rarity_labels": [],
       "region": "tw",
       "units": [
@@ -63083,5 +63119,5 @@
       ]
     }
   ],
-  "schema_version": "1.0.0"
+  "schema_version": "1.1.0"
 }

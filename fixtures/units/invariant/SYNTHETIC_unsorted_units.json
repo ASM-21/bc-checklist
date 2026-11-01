@@ -15,6 +15,15 @@
         "rarity_label": "single-source"
       },
       "game_version": "15.6.0",
+      "independence_unproven": {
+        "form_name": false,
+        "forms": false,
+        "in_cat_guide": false,
+        "max_level": false,
+        "max_plus_level": false,
+        "rarity_code": true,
+        "rarity_label": false
+      },
       "rarity_labels": [
         {
           "label": "SYNTHETIC rarity A",
@@ -96,6 +105,15 @@
         "rarity_label": "single-source"
       },
       "game_version": "15.7.0",
+      "independence_unproven": {
+        "form_name": false,
+        "forms": false,
+        "in_cat_guide": false,
+        "max_level": false,
+        "max_plus_level": false,
+        "rarity_code": true,
+        "rarity_label": false
+      },
       "rarity_labels": [
         {
           "label": "SYNTHETIC rarity A",
@@ -183,5 +201,5 @@
       ]
     }
   ],
-  "schema_version": "1.0.0"
+  "schema_version": "1.1.0"
 }

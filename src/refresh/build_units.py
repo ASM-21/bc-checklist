@@ -165,17 +165,31 @@ def check_hashes(rel: Release) -> list[dict[str, str]]:
     return inputs
 
 
-def _status(rel: Release, spec: dict[str, str] | None) -> str:
-    """The verification label bc-dataset's registry gives a mapped column."""
+def _status(rel: Release, spec: dict[str, str] | None) -> tuple[str, bool]:
+    """(verification label, independence_unproven) from bc-dataset's registry for a column.
+
+    independence_unproven is true when the registry says so (bc-dataset D-41). A
+    registry from before that field (schemas below 1.2.0) has no such column; then a
+    cross-checked label is treated as unproven, the conservative reading (D46).
+    """
     if spec is None:
-        return "unverified"
+        return "unverified", False
     for row in rel.rows.get("_columns", []):
         if row["table"] == spec["table"] and row["name"] == spec["column"]:
             label = row.get("verification", "")
             if label not in STATUSES:
                 raise GateError(f"{rel.label}: registry gives {spec['table']}.{spec['column']} "
                                 f"the unknown status {label!r}")
-            return label
+            flag = row.get("independence_unproven")
+            if flag is None:
+                return label, label == "cross-checked"
+            if flag not in ("true", "false"):
+                raise GateError(f"{rel.label}: registry gives {spec['table']}.{spec['column']} "
+                                f"independence_unproven {flag!r}, expected true or false")
+            if flag == "true" and label != "cross-checked":
+                raise GateError(f"{rel.label}: {spec['table']}.{spec['column']} is marked "
+                                f"independence_unproven but its status is {label}")
+            return label, flag == "true"
     raise GateError(f"{rel.label}: the registry slice has no entry for "
                     f"{spec['table']}.{spec['column']}")
 
@@ -254,13 +268,16 @@ def build_region(rel: Release, field_map: dict[str, Any]) -> dict[str, Any]:
             labels.append({"rarity_code": _int(row[spec["key_column"]], f"{rel.label} labels"),
                            "label": row[spec["column"]]})
         labels.sort(key=lambda r: r["rarity_code"])
-    status = {name: _status(rel, fields[name]) for name in fields}
-    status["forms"] = _status(rel, {"table": "units", "column": "form_count"})
+    pairs = {name: _status(rel, fields[name]) for name in fields}
+    pairs["forms"] = _status(rel, {"table": "units", "column": "form_count"})
     if fields["in_cat_guide"] is not None and all(u["in_cat_guide"] is None
                                                   for u in units.values()):
-        status["in_cat_guide"] = "unverified"
+        pairs["in_cat_guide"] = ("unverified", False)
+    status = {name: label for name, (label, _) in pairs.items()}
+    unproven = {name: flag for name, (_, flag) in pairs.items()}
     return {"region": rel.region, "game_version": rel.game_version, "dataset_tag": None,
-            "field_status": status, "rarity_labels": labels,
+            "field_status": status, "independence_unproven": unproven,
+            "rarity_labels": labels,
             "units": [units[uid] for uid in sorted(units)]}
 
 

@@ -6,9 +6,9 @@
   "game_version": "14.7.0", 
   "notice": "Unofficial fan project. Not affiliated with or endorsed by PONOS Corp. The Battle Cats, its names and its game data are the property of PONOS.", 
   "region": "en", 
-  "schema_version": "1.0.0", 
+  "schema_version": "1.2.0", 
   "source": {
-    "retrieved_utc": "2026-10-22T21:43:35Z", 
+    "retrieved_utc": "2026-10-31T17:49:37Z", 
     "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74", 
     "source_folder": "14.7.0en", 
     "source_name": "BCData (fieryhenry), GitHub copy", 

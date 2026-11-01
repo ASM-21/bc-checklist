@@ -67,6 +67,10 @@ def check_units(doc: Any) -> tuple[list[str], list[str]]:
         errors.append(f"units.json: regions must be unique and sorted, found {regions}")
     for block in doc["regions"]:
         where = f"units.json region {block['region']}"
+        for field, flag in block["independence_unproven"].items():
+            if flag and block["field_status"][field] != "cross-checked":
+                errors.append(f"{where}: independence_unproven is true for {field}, whose "
+                              f"status is {block['field_status'][field]}")
         ids = [u["unit_id"] for u in block["units"]]
         if not _strictly_sorted(ids):
             errors.append(f"{where}: unit_id values must be unique and sorted")

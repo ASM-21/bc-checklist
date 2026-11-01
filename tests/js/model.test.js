@@ -181,7 +181,7 @@ test("level warnings are soft and name the cap's status", () => {
   const s = { ...M.stateOf(blank(), 0), level: u.max_level + 1 };
   const w = M.levelWarnings(EN, u, s);
   assert.equal(w.length, 1);
-  assert.match(w[0], /Saved anyway; the cap is cross-checked/);
+  assert.match(w[0], /Saved anyway; the cap is cross-checked\*/);
 });
 
 test("owned.json: one entry per form, owned-without-form skipped, archived left out", () => {
@@ -264,4 +264,19 @@ test("ids and percent", () => {
   assert.equal(M.percent(1, 3), "33.3%");
   assert.equal(M.percent(0, 0), "0%");
   assert.equal(M.percent(2, 2), "100%");
+});
+
+test("cross-checked shows an asterisk when independence is not shown", () => {
+  assert.equal(M.statusLabel(EN, "rarity_code"), "cross-checked*");
+  assert.equal(M.statusLabel(EN, "forms"), "single-source");
+  assert.ok(M.STATUS_TEXT["cross-checked*"].includes("not shown to be independent"));
+  const proven = structuredClone(EN);
+  proven.independence_unproven.rarity_code = false;
+  assert.equal(M.statusLabel(proven, "rarity_code"), "cross-checked");
+  const old = structuredClone(EN);
+  delete old.independence_unproven;
+  assert.equal(M.statusLabel(old, "max_level"), "cross-checked*", "no flag: cautious reading");
+  const u = unit(0);
+  const w = M.levelWarnings(EN, u, { ...M.stateOf(blank(), 0), level: u.max_level + 1 });
+  assert.match(w[0], /the cap is cross-checked\*\./);
 });

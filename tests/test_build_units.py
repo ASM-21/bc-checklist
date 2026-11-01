@@ -85,6 +85,10 @@ def test_statuses_come_from_the_registry_and_unmapped_fields_are_unverified():
     status = units["regions"][0]["field_status"]
     assert status["in_cat_guide"] == "unverified" and status["rarity_label"] == "unverified"
     assert status["rarity_code"] == "cross-checked" and status["forms"] == "single-source"
+    unproven = units["regions"][0]["independence_unproven"]
+    # bc-dataset D-41: BCU and battlecatsinfo agree, independence not shown.
+    assert unproven["rarity_code"] and unproven["max_level"] and unproven["max_plus_level"]
+    assert not unproven["forms"] and not unproven["in_cat_guide"]
     assert all(u["in_cat_guide"] is None for u in units["regions"][0]["units"])
     assert units["regions"][0]["rarity_labels"] == []
 
@@ -107,7 +111,8 @@ def test_cat_guide_flag_switches_on_through_the_field_map(tmp_path):
     header = text[0].split(",")
     extra = dict.fromkeys(header, "")
     extra.update({"table": "units", "name": "in_cat_guide", "verification": "single-source",
-                  "status": "single-source", "dtype": "boolean"})
+                  "status": "single-source", "dtype": "boolean",
+                  "independence_unproven": "false", "verification_shown": "single-source"})
     edit_table(en, "_columns", lambda r: r)
     with path.open("a", encoding="utf-8", newline="") as f:
         csv.DictWriter(f, fieldnames=header, lineterminator="\n").writerow(extra)
@@ -198,3 +203,46 @@ def test_failed_gate_writes_nothing(tmp_path):
     assert code == 1
     assert (out / "units.json").read_text(encoding="utf-8") == "{}"
     assert not (out / "PROVENANCE.json").exists()
+
+
+def _edit_registry(folder, fn):
+    edit_table(folder, "_columns", fn)
+
+
+def test_registry_without_the_flag_reads_cross_checked_as_unproven(tmp_path):
+    # A registry from before bc-dataset schema 1.2.0 has no independence_unproven (D46).
+    en = copy(tmp_path, EN)
+
+    def drop(row):
+        row.pop("independence_unproven", None)
+        row.pop("verification_shown", None)
+        return row
+
+    path = en / "csv" / "_columns.csv"
+    header = path.read_text(encoding="utf-8").splitlines()[0].split(",")
+    keep = [h for h in header if h not in ("independence_unproven", "verification_shown")]
+    rows = list(csv.DictReader(io.StringIO(path.read_text(encoding="utf-8"), newline="")))
+    buf = io.StringIO(newline="")
+    writer = csv.DictWriter(buf, fieldnames=keep, lineterminator="\n", extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(rows)
+    path.write_text(buf.getvalue(), encoding="utf-8")
+    _edit_registry(en, drop)  # refresh _versions
+    units, _ = run([en])
+    block = units["regions"][0]
+    assert block["field_status"]["rarity_code"] == "cross-checked"
+    assert block["independence_unproven"]["rarity_code"] is True
+    assert block["independence_unproven"]["forms"] is False
+
+
+def test_flag_on_a_status_other_than_cross_checked_fails(tmp_path):
+    en = copy(tmp_path, EN)
+
+    def bad(row):
+        if (row["table"], row["name"]) == ("units", "form_count"):
+            row["independence_unproven"] = "true"
+        return row
+
+    _edit_registry(en, bad)
+    with pytest.raises(build_units.GateError, match="independence_unproven but its status"):
+        run([en])

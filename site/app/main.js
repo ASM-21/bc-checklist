@@ -351,7 +351,7 @@ function unitRow(profile, list, unit, state) {
     onclick: () => editActive((p, t) => M.toggleForm(p, unit, f.form, t)),
   }, M.formLabel(f)));
   const warnings = M.levelWarnings(list, unit, state);
-  const capText = (field, value) => (value !== null && M.isShown(list, field) ? `Cap in the data: ${value} (${list.field_status[field]}).` : "No cap in the data.");
+  const capText = (field, value) => (value !== null && M.isShown(list, field) ? `Cap in the data: ${value} (${M.statusLabel(list, field)}).` : "No cap in the data.");
   const num = (field, min, label, cap, capField) => h("label", { class: "field" }, h("span", {}, label),
     h("input", { type: "number", inputmode: "numeric", min, step: 1, value: state[field] ?? "", dataset: { key: `${field}-${id}` },
       onchange: (e) => {
@@ -521,7 +521,7 @@ function settingsSection(profile, list) {
   const setting = M.catGuideAvailable(list)
     ? h("label", { class: "field" }, h("span", {}, "Completion counts"),
       h("select", { dataset: { key: "set" }, onchange: (e) => editActive((p, t) => ({ ...p, completion_set: e.target.value, updated_utc: t })) },
-        h("option", { value: "cat_guide", selected: profile.completion_set === "cat_guide" }, `Units shown in the Cat Guide (${list.field_status.in_cat_guide})`),
+        h("option", { value: "cat_guide", selected: profile.completion_set === "cat_guide" }, `Units shown in the Cat Guide (${M.statusLabel(list, "in_cat_guide")})`),
         h("option", { value: "all", selected: profile.completion_set === "all" }, "Every unit in the data list")))
     : null;
   return h("section", { class: "card", "aria-labelledby": "h-settings" },
@@ -532,7 +532,7 @@ function settingsSection(profile, list) {
       h("table", {},
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Value"), h("th", { scope: "col" }, "Status"), h("th", { scope: "col" }, "Meaning"))),
         h("tbody", {}, Object.entries(FIELD_TEXT).map(([field, label]) => h("tr", {},
-          h("td", {}, label), h("td", {}, list.field_status[field]), h("td", {}, M.STATUS_TEXT[list.field_status[field]]))))),
+          h("td", {}, label), h("td", {}, M.statusLabel(list, field)), h("td", {}, M.STATUS_TEXT[M.statusLabel(list, field)]))))),
       h("p", { class: "hint" }, "No value has been checked against the game by a person yet. If you see a wrong value, use \"Report a wrong value\" below.")) : null);
 }
 

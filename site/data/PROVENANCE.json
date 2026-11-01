@@ -2,11 +2,11 @@
   "inputs": [
     {
       "name": "en-14.7.0/_columns.csv",
-      "sha256": "72c231c7b922fea0bfa09330ed823405a6ff96147045626c887530d3dad7b358"
+      "sha256": "576d39b71c45ea1e4f773394191a5c45370d9c16077575f0460cc737f08a117a"
     },
     {
       "name": "en-14.7.0/names.csv",
-      "sha256": "f061762b6e8bb6546c61b4426ad278295fa7ec3fc4a7970f3c725eb2601ca0f0"
+      "sha256": "5ae516b98fd7c58180ebc9de9d26b0adbe3f579bb68fabe64a8c113e414ba40d"
     },
     {
       "name": "en-14.7.0/unit_forms.csv",
@@ -18,11 +18,11 @@
     },
     {
       "name": "jp-15.0.0/_columns.csv",
-      "sha256": "72c231c7b922fea0bfa09330ed823405a6ff96147045626c887530d3dad7b358"
+      "sha256": "576d39b71c45ea1e4f773394191a5c45370d9c16077575f0460cc737f08a117a"
     },
     {
       "name": "jp-15.0.0/names.csv",
-      "sha256": "92810104a7cd285b4534589f07c9ac3d775e54f0bc92d80b763f5a099a117153"
+      "sha256": "6676c63042a36a681d42328a0afa5f8825cccdace0a1c17a78318468df3a3c6a"
     },
     {
       "name": "jp-15.0.0/unit_forms.csv",
@@ -34,11 +34,11 @@
     },
     {
       "name": "kr-14.7.0/_columns.csv",
-      "sha256": "72c231c7b922fea0bfa09330ed823405a6ff96147045626c887530d3dad7b358"
+      "sha256": "576d39b71c45ea1e4f773394191a5c45370d9c16077575f0460cc737f08a117a"
     },
     {
       "name": "kr-14.7.0/names.csv",
-      "sha256": "e120bc0dcd515dbaa74159e12f33d5398ad0291ef9ae5e794f0abb7ea521c352"
+      "sha256": "d30980a4d9a16c00dc27eb60d2a8669c72a16a1dbd5cb8a941d3ad11c7430c42"
     },
     {
       "name": "kr-14.7.0/unit_forms.csv",
@@ -50,11 +50,11 @@
     },
     {
       "name": "tw-14.7.0/_columns.csv",
-      "sha256": "72c231c7b922fea0bfa09330ed823405a6ff96147045626c887530d3dad7b358"
+      "sha256": "576d39b71c45ea1e4f773394191a5c45370d9c16077575f0460cc737f08a117a"
     },
     {
       "name": "tw-14.7.0/names.csv",
-      "sha256": "1768b16ffd4f7b6bc71db009ef7d0884c846d213695881b389d0e1e849b084ac"
+      "sha256": "9c51ff61ffcb8932edf2c7c492657f70364ec4461d208fb1c30d3e215161adce"
     },
     {
       "name": "tw-14.7.0/unit_forms.csv",
@@ -66,10 +66,10 @@
     }
   ],
   "note": "Built from an unpublished bc-dataset snapshot, identified by its commit. Replace it with a tagged release before launch.",
-  "output_sha256": "8e0575bb70267598da48e86d7175ea6a188dce366400bc0714289ab08612a968",
-  "retrieved_utc": "2026-10-22T21:45:53Z",
+  "output_sha256": "1ccdf05411a8f71a9a450749b8040433dd10ec9b84b834061e51f4f47f23518a",
+  "retrieved_utc": "2026-10-31T17:50:41Z",
   "schema_version": "1.0.0",
-  "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+  "source_commit": "04eb5bc61291dfd484d713c318f0d61fb42ffafa",
   "source_repo": "https://github.com/ASM-21/bc-dataset",
   "tag": null
 }

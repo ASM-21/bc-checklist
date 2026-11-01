@@ -148,6 +148,14 @@ The unit list the app loads from site/data/units.json. Built only from a tagged 
 | `$defs.region_list.region` | string | yes | no | none | Region code (suite contract). | `"en"` |
 | `$defs.region_list.units` | array | yes | no | none | Every unit in this region's list, sorted by unit_id. | `[]` |
 | `$defs.region_list.dataset_tag` | string or null | yes | yes | none | Git tag of the bc-dataset release for this region, or null for an unpublished snapshot. | `"en-14.7.0"` |
+| `$defs.region_list.independence_unproven` | object | yes | no | none | Per field: true when bc-dataset's registry marks the column cross-checked but the two sources' independence is not shown (bc-dataset decision D-41). The app and docs then show the status as cross-checked*. Copied from the registry's independence_unproven column; false for any status other than cross-checked. | `{"form_name": false, "forms": false, "in_cat_guide": fals...` |
+| `$defs.region_list.independence_unproven.rarity_code` | boolean | yes | no | none | Independence of the sources behind rarity_code is not shown. | `true` |
+| `$defs.region_list.independence_unproven.rarity_label` | boolean | yes | no | none | Independence of the sources behind rarity_label is not shown. | `false` |
+| `$defs.region_list.independence_unproven.forms` | boolean | yes | no | none | Independence of the sources behind forms is not shown. | `false` |
+| `$defs.region_list.independence_unproven.form_name` | boolean | yes | no | none | Independence of the sources behind form_name is not shown. | `false` |
+| `$defs.region_list.independence_unproven.in_cat_guide` | boolean | yes | no | none | Independence of the sources behind in_cat_guide is not shown. | `false` |
+| `$defs.region_list.independence_unproven.max_level` | boolean | yes | no | none | Independence of the sources behind max_level is not shown. | `true` |
+| `$defs.region_list.independence_unproven.max_plus_level` | boolean | yes | no | none | Independence of the sources behind max_plus_level is not shown. | `true` |
 | `$defs.unit.forms` | array | yes | no | none | The unit's forms, sorted by form index. May be empty if bc-dataset lists no forms for the unit. | `[{"form": 0, "name": "SYNTHETIC form name"}]` |
 | `$defs.unit.in_cat_guide` | boolean or null | yes | yes | none | True when bc-dataset marks the unit as shown in the in-game Cat Guide. The default completion count uses only these units. Null when bc-dataset does not say. | `true` |
 | `$defs.unit.max_plus_level` | integer or null | yes | yes | level | Highest plus level as bc-dataset publishes it (units.max_plus_level). Used only for a soft warning. Null when bc-dataset publishes no cap. | `70` |

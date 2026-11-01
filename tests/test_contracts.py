@@ -50,7 +50,7 @@ def ids(paths: list[Path]) -> list[str]:
 @pytest.mark.parametrize("name", sorted(SCHEMAS))
 def test_schema_declares_current_version(name):
     version = current_version(name)
-    assert version == "1.0.0"
+    assert version == ("1.1.0" if name == "units" else "1.0.0")
     assert schema_errors(name, {}) != []  # an empty object is never valid
 
 

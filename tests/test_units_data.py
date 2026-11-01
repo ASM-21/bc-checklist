@@ -12,6 +12,7 @@ import csv
 import json
 
 import pytest
+import yaml
 
 from src.refresh.contracts import PROVENANCE_PATH, ROOT, UNITS_PATH
 
@@ -77,3 +78,15 @@ def test_unmapped_fields_stay_hidden():
         assert block["field_status"]["rarity_label"] == "unverified"
         assert block["rarity_labels"] == []
         assert all(u["in_cat_guide"] is None for u in block["units"])
+
+
+@pytest.mark.parametrize("region", REGIONS)
+def test_independence_flags_equal_the_inputs_registry(region):
+    registry = yaml.safe_load((INPUTS / "columns.yml").read_text(encoding="utf-8"))
+    reg = {(c["table"], c["name"]): c for c in registry["columns"]}
+    block = BLOCKS[region]
+    for field, column in (("rarity_code", "rarity_code"), ("max_level", "max_level"),
+                          ("max_plus_level", "max_plus_level"), ("forms", "form_count")):
+        row = reg[("units", column)]
+        assert block["field_status"][field] == row["verification"], field
+        assert block["independence_unproven"][field] == bool(row["independence_unproven"])

@@ -215,6 +215,90 @@
             "null"
           ],
           "x-unit": null
+        },
+        "independence_unproven": {
+          "additionalProperties": false,
+          "description": "Per field: true when bc-dataset's registry marks the column cross-checked but the two sources' independence is not shown (bc-dataset decision D-41). The app and docs then show the status as cross-checked*. Copied from the registry's independence_unproven column; false for any status other than cross-checked.",
+          "examples": [
+            {
+              "rarity_code": true,
+              "rarity_label": false,
+              "forms": false,
+              "form_name": false,
+              "in_cat_guide": false,
+              "max_level": true,
+              "max_plus_level": true
+            }
+          ],
+          "properties": {
+            "rarity_code": {
+              "description": "Independence of the sources behind rarity_code is not shown.",
+              "examples": [
+                true
+              ],
+              "type": "boolean",
+              "x-unit": null
+            },
+            "rarity_label": {
+              "description": "Independence of the sources behind rarity_label is not shown.",
+              "examples": [
+                false
+              ],
+              "type": "boolean",
+              "x-unit": null
+            },
+            "forms": {
+              "description": "Independence of the sources behind forms is not shown.",
+              "examples": [
+                false
+              ],
+              "type": "boolean",
+              "x-unit": null
+            },
+            "form_name": {
+              "description": "Independence of the sources behind form_name is not shown.",
+              "examples": [
+                false
+              ],
+              "type": "boolean",
+              "x-unit": null
+            },
+            "in_cat_guide": {
+              "description": "Independence of the sources behind in_cat_guide is not shown.",
+              "examples": [
+                false
+              ],
+              "type": "boolean",
+              "x-unit": null
+            },
+            "max_level": {
+              "description": "Independence of the sources behind max_level is not shown.",
+              "examples": [
+                true
+              ],
+              "type": "boolean",
+              "x-unit": null
+            },
+            "max_plus_level": {
+              "description": "Independence of the sources behind max_plus_level is not shown.",
+              "examples": [
+                true
+              ],
+              "type": "boolean",
+              "x-unit": null
+            }
+          },
+          "required": [
+            "rarity_code",
+            "rarity_label",
+            "forms",
+            "form_name",
+            "in_cat_guide",
+            "max_level",
+            "max_plus_level"
+          ],
+          "type": "object",
+          "x-unit": null
         }
       },
       "required": [
@@ -222,6 +306,7 @@
         "game_version",
         "dataset_tag",
         "field_status",
+        "independence_unproven",
         "rarity_labels",
         "units"
       ],
@@ -372,7 +457,7 @@
       "x-unit": null
     },
     "schema_version": {
-      "default": "1.0.0",
+      "default": "1.1.0",
       "description": "Version of this schema, SemVer. The schema's default is the current version.",
       "examples": [
         "1.0.0"

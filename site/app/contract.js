@@ -7,7 +7,7 @@ export const COMPLETION_SETS = Object.freeze(["cat_guide", "all"]);
 export const PROFILE_FORMAT = "bc-checklist-profiles";
 export const PROFILE_SCHEMA_VERSION = "1.0.0";
 export const OWNED_SCHEMA_VERSION = "1.0.0";
-export const UNITS_SCHEMA_VERSION = "1.0.0";
+export const UNITS_SCHEMA_VERSION = "1.1.0";
 
 export const PROFILE_NAME_MAX_LENGTH = 60;
 export const NOTE_MAX_LENGTH = 1000;
