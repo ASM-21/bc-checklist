@@ -193,3 +193,16 @@ No fix changed a headline number or the scope.
 After the last fix, a fresh clone of the commit that adds this file: `make verify` pass (pytest 293 passed, 2 skipped; node --test 77 pass; claims ok with 7 caveats) and `make ship-check` pass.
 
 Audit scripts (seeded sampler, picture book comparison, variant counts, update simulation and fuzzer, Playwright check) were kept in the session scratchpad, not committed, because they read upstream game files that the repo must not hold.
+
+## Post-audit changes
+
+Made after this audit under Andrew's decisions (2026-10-23 and 2026-10-31), on the orchestrator's instruction. They have not been re-audited.
+
+| Commit | Change | Finding |
+|---|---|---|
+| 3d68b08 | units.json carries bc-dataset's `independence_unproven` per field (schema 1.1.0); the app shows `cross-checked*` with its meaning; unit list rebuilt from the bc-dataset 04eb5bc snapshot (same unit records; form names now single-source); real fixtures remade (D46, D48) | M2 |
+| 0159a45 | ACCURACY.md and README status cells and counts come from `make claims`; `cross-checked*` explained in both, with a new caveat marker | M2, m6 |
+| 6f5cfb3 | DECISIONS.md D47: owned.json keeps the optional plus_level | none (decision) |
+| 38ca455 | NOTICE lists battlecatsinfo (MIT) and the nyanko crate (licence unverified here), both via bc-dataset | m5 |
+
+Still open: B1 (tagged bc-dataset releases) and B2 (phone checks), both outside this repo; the data is still EN, KR, TW 14.7.0 and JP 15.0.0.
