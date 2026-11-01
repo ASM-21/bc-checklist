@@ -37,8 +37,10 @@ status ("unverified" is a valid status).
 
 | Source | What this repo uses | Pinned commit or version | Licence | Licence status |
 |---|---|---|---|---|
-| bc-dataset (sibling suite repo) | The only source of site/data/units.json (unit IDs, rarity codes, level caps, forms, form names) and of the real cut-down tables in fixtures/bc-dataset/. Now an unpublished snapshot; to be replaced by tagged releases. | 17e53266ed28a26d561f740e82436f2a8b1d763b | Apache-2.0 (suite rule) | suite rule; repo not yet public |
+| bc-dataset (sibling suite repo) | The only source of site/data/units.json (unit IDs, rarity codes, level caps, forms, form names) and of the real cut-down tables in fixtures/bc-dataset/. Now an unpublished snapshot; to be replaced by tagged releases. | 04eb5bc61291dfd484d713c318f0d61fb42ffafa | Apache-2.0 (suite rule) | suite rule; repo not yet public |
 | fieryhenry/BCData, through bc-dataset | The game data bc-dataset is built from (names and numbers only). | ce139aac2d644ecca895e90fc1151f8f1729ae74 | none found | none found |
+| battlecatsinfo/battlecatsinfo.github.io, via bc-dataset | bc-dataset compares its values with battlecatsinfo's tables; that comparison is the second source behind every cross-checked* status here. This repo reads none of its files. | 4baf8c1b468230a14f9350d646f60d888e3fe75d | MIT | read by the suite orchestrator from its LICENSE at 4baf8c1 on 2026-10-21; not read by this repo |
+| Battle-Cats-Complete nyanko data crate, via bc-dataset | bc-dataset read it for understanding of file formats; bc-dataset no longer counts it as a source for any status (its D-29). This repo reads none of its files. | 9597acbc7e3ef8e277b691dc376a108a886b41c8 | Apache-2.0 per bc-dataset's registry (data/LICENSE) | unverified here |
 | fieryhenry/BCData, GitHub mirror | Read in Stage 1 recon to learn file layouts and count units. Nothing copied. | ce139aac2d644ecca895e90fc1151f8f1729ae74 | none found | none found |
 | battlecatsultimate/BCU_java_util_common | Read in Stage 1 for column meanings. No code copied. | 8920447e73bea56289a2da5a2a9294e24ff08c67 | none found | none found |
 | fieryhenry/tbcml | Read in Stage 1 for column meanings. No code copied. | 9bb62d99b2b1e0da113c5592685a47f720bf7a4d | GPL-3.0 | read from LICENSE at that commit |
