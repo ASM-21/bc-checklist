@@ -2,7 +2,7 @@
   "inputs": [
     {
       "name": "en-14.7.0/_columns.csv",
-      "sha256": "576d39b71c45ea1e4f773394191a5c45370d9c16077575f0460cc737f08a117a"
+      "sha256": "408717d5d84a885eb84617f18e5968d7445943416fe97922c093782b59624bdc"
     },
     {
       "name": "en-14.7.0/names.csv",
@@ -18,7 +18,7 @@
     },
     {
       "name": "jp-15.0.0/_columns.csv",
-      "sha256": "576d39b71c45ea1e4f773394191a5c45370d9c16077575f0460cc737f08a117a"
+      "sha256": "408717d5d84a885eb84617f18e5968d7445943416fe97922c093782b59624bdc"
     },
     {
       "name": "jp-15.0.0/names.csv",
@@ -34,7 +34,7 @@
     },
     {
       "name": "kr-14.7.0/_columns.csv",
-      "sha256": "576d39b71c45ea1e4f773394191a5c45370d9c16077575f0460cc737f08a117a"
+      "sha256": "408717d5d84a885eb84617f18e5968d7445943416fe97922c093782b59624bdc"
     },
     {
       "name": "kr-14.7.0/names.csv",
@@ -50,7 +50,7 @@
     },
     {
       "name": "tw-14.7.0/_columns.csv",
-      "sha256": "576d39b71c45ea1e4f773394191a5c45370d9c16077575f0460cc737f08a117a"
+      "sha256": "408717d5d84a885eb84617f18e5968d7445943416fe97922c093782b59624bdc"
     },
     {
       "name": "tw-14.7.0/names.csv",
@@ -66,10 +66,10 @@
     }
   ],
   "note": "Built from an unpublished bc-dataset snapshot, identified by its commit. Replace it with a tagged release before launch.",
-  "output_sha256": "1ccdf05411a8f71a9a450749b8040433dd10ec9b84b834061e51f4f47f23518a",
-  "retrieved_utc": "2026-10-31T17:50:41Z",
+  "output_sha256": "84f46eaac5a5e41714677a15b56debcbc29e6f1f61b61416d2517d434060fdad",
+  "retrieved_utc": "2026-11-05T22:37:50Z",
   "schema_version": "1.0.0",
-  "source_commit": "04eb5bc61291dfd484d713c318f0d61fb42ffafa",
+  "source_commit": "b584f08f476cf88cb5b26d501b28ba4980432a63",
   "source_repo": "https://github.com/ASM-21/bc-dataset",
   "tag": null
 }

@@ -181,7 +181,7 @@ test("level warnings are soft and name the cap's status", () => {
   const s = { ...M.stateOf(blank(), 0), level: u.max_level + 1 };
   const w = M.levelWarnings(EN, u, s);
   assert.equal(w.length, 1);
-  assert.match(w[0], /Saved anyway; the cap is cross-checked\*/);
+  assert.match(w[0], /Saved anyway; the cap is single-source/);
 });
 
 test("owned.json: one entry per form, owned-without-form skipped, archived left out", () => {
@@ -267,16 +267,24 @@ test("ids and percent", () => {
 });
 
 test("cross-checked shows an asterisk when independence is not shown", () => {
-  assert.equal(M.statusLabel(EN, "rarity_code"), "cross-checked*");
+  // The real list is all single-source now (bc-dataset D-53); a SYNTHETIC
+  // copy marked cross-checked tests the asterisk support kept for later.
+  assert.equal(M.statusLabel(EN, "rarity_code"), "single-source");
+  const starred = structuredClone(EN);
+  starred.field_status.rarity_code = "cross-checked";
+  starred.field_status.max_level = "cross-checked";
+  starred.independence_unproven.rarity_code = true;
+  starred.independence_unproven.max_level = true;
+  assert.equal(M.statusLabel(starred, "rarity_code"), "cross-checked*");
   assert.equal(M.statusLabel(EN, "forms"), "single-source");
   assert.ok(M.STATUS_TEXT["cross-checked*"].includes("not shown to be independent"));
-  const proven = structuredClone(EN);
+  const proven = structuredClone(starred);
   proven.independence_unproven.rarity_code = false;
   assert.equal(M.statusLabel(proven, "rarity_code"), "cross-checked");
-  const old = structuredClone(EN);
+  const old = structuredClone(starred);
   delete old.independence_unproven;
   assert.equal(M.statusLabel(old, "max_level"), "cross-checked*", "no flag: cautious reading");
   const u = unit(0);
-  const w = M.levelWarnings(EN, u, { ...M.stateOf(blank(), 0), level: u.max_level + 1 });
+  const w = M.levelWarnings(starred, u, { ...M.stateOf(blank(), 0), level: u.max_level + 1 });
   assert.match(w[0], /the cap is cross-checked\*\./);
 });

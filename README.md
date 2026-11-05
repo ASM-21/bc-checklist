@@ -3,7 +3,7 @@
 bc-checklist is a private, offline collection checklist for The Battle Cats (EN, JP, KR and TW): tick the cats and forms you own, note levels, keep a wishlist, and see what you are missing.
 It runs in your browser as an installable web app. Nothing is uploaded, and there is no account.
 
-<!-- caveat:stale-data -->**Data status:** the unit list is <!-- claim:units-data-version -->unpublished bc-dataset snapshot 04eb5bc<!-- /claim -->, from game versions <!-- claim:units-region-versions -->en 14.7.0, jp 15.0.0, kr 14.7.0, tw 14.7.0<!-- /claim -->. Those versions are old, so cats added to the game since then are missing. The list is not yet from a published bc-dataset release; that must change before launch.
+<!-- caveat:stale-data -->**Data status:** the unit list is <!-- claim:units-data-version -->unpublished bc-dataset snapshot b584f08<!-- /claim -->, from game versions <!-- claim:units-region-versions -->en 14.7.0, jp 15.0.0, kr 14.7.0, tw 14.7.0<!-- /claim -->. Those versions are old, so cats added to the game since then are missing. The list is not yet from a published bc-dataset release; that must change before launch.
 
 > This tool never asks for your transfer code or confirmation code. Never enter them anywhere.
 
@@ -47,18 +47,18 @@ A profile backup and an `owned.json` export look like the examples in [docs/DATA
 
 | Value | Status |
 |---|---|
-| Unit IDs | <!-- claim:status-unit_id -->cross-checked*<!-- /claim --> |
+| Unit IDs | <!-- claim:status-unit_id -->single-source<!-- /claim --> |
 | Form numbers | <!-- claim:status-form -->single-source<!-- /claim --> |
-| Rarity codes | <!-- claim:status-rarity_code -->cross-checked*<!-- /claim --> |
+| Rarity codes | <!-- claim:status-rarity_code -->single-source<!-- /claim --> |
 | Form names | <!-- claim:status-form_name -->single-source<!-- /claim --> |
-| Level and plus-level caps (warnings only) | <!-- claim:status-max_level -->cross-checked*<!-- /claim --> |
+| Level and plus-level caps (warnings only) | <!-- claim:status-max_level -->single-source<!-- /claim --> |
 | Which forms a unit has | <!-- claim:status-forms -->single-source<!-- /claim --> |
 | Rarity names (hidden; rarities show as numbers) | <!-- claim:status-rarity_label -->unverified<!-- /claim --> |
 | Shown in the Cat Guide (hidden; completion counts every unit) | <!-- claim:status-in_cat_guide -->unverified<!-- /claim --> |
 
 What the labels mean: `cross-checked` means two independent sources agree. `cross-checked*` means two sources agree, but they are not shown to be independent of each other. `single-source` means one source only. `unverified` means no source, so the value is hidden.
 
-<!-- caveat:cross-checked-scope -->The labels come from bc-dataset's registry. Here "two sources" means two community programs that read the game files (Battle Cats Ultimate and battlecatsinfo) agree on what a column means. The values themselves all come from one copy of the game data (BCData), and those programs may have learned from each other. Such values carry the asterisk until a source is shown to be independent or a person checks the value in the game.
+<!-- caveat:cross-checked-scope -->The labels come from bc-dataset's registry. Two community programs that read the game files, Battle Cats Ultimate and battlecatsinfo, agree on these values, but battlecatsinfo's main developer said most of its formulas were referenced from Battle Cats Ultimate early on, so that agreement counts as one source. Every value also comes from one copy of the game data (BCData). So nothing is `cross-checked` yet; a person checking a value in the game is the way up.
 
 Nothing has been checked against the game by a person yet. Details, sources and the self-check: [docs/ACCURACY.md](docs/ACCURACY.md).
 

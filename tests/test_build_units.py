@@ -84,13 +84,29 @@ def test_statuses_come_from_the_registry_and_unmapped_fields_are_unverified():
     units, _ = run([EN])
     status = units["regions"][0]["field_status"]
     assert status["in_cat_guide"] == "unverified" and status["rarity_label"] == "unverified"
-    assert status["rarity_code"] == "cross-checked" and status["forms"] == "single-source"
-    unproven = units["regions"][0]["independence_unproven"]
-    # bc-dataset D-41: BCU and battlecatsinfo agree, independence not shown.
-    assert unproven["rarity_code"] and unproven["max_level"] and unproven["max_plus_level"]
-    assert not unproven["forms"] and not unproven["in_cat_guide"]
+    # bc-dataset D-53: battlecatsinfo is not independent of BCU, so one source.
+    assert status["rarity_code"] == "single-source" and status["forms"] == "single-source"
+    assert status["max_level"] == status["max_plus_level"] == "single-source"
+    assert not any(units["regions"][0]["independence_unproven"].values())
     assert all(u["in_cat_guide"] is None for u in units["regions"][0]["units"])
     assert units["regions"][0]["rarity_labels"] == []
+
+
+def test_cross_checked_star_is_carried_when_the_registry_says_so(tmp_path):
+    # Support kept for a later second source (D49): a registry row marked
+    # cross-checked with independence_unproven true reaches units.json as is.
+    en = copy(tmp_path, EN)
+
+    def star(row):
+        if (row["table"], row["name"]) == ("units", "rarity_code"):
+            row.update(verification="cross-checked", independence_unproven="true",
+                       verification_shown="cross-checked*")
+        return row
+
+    edit_table(en, "_columns", star)
+    block = run([en])[0]["regions"][0]
+    assert block["field_status"]["rarity_code"] == "cross-checked"
+    assert block["independence_unproven"]["rarity_code"] is True
 
 
 def test_cat_guide_flag_switches_on_through_the_field_map(tmp_path):
@@ -222,6 +238,9 @@ def test_registry_without_the_flag_reads_cross_checked_as_unproven(tmp_path):
     header = path.read_text(encoding="utf-8").splitlines()[0].split(",")
     keep = [h for h in header if h not in ("independence_unproven", "verification_shown")]
     rows = list(csv.DictReader(io.StringIO(path.read_text(encoding="utf-8"), newline="")))
+    for row in rows:
+        if (row["table"], row["name"]) == ("units", "rarity_code"):
+            row["verification"] = "cross-checked"
     buf = io.StringIO(newline="")
     writer = csv.DictWriter(buf, fieldnames=keep, lineterminator="\n", extrasaction="ignore")
     writer.writeheader()
