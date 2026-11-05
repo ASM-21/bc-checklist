@@ -204,6 +204,6 @@ Made after this audit under Andrew's decisions (2026-10-23 and 2026-10-31), on t
 | 0159a45 | ACCURACY.md and README status cells and counts come from `make claims`; `cross-checked*` explained in both, with a new caveat marker | M2, m6 |
 | 6f5cfb3 | DECISIONS.md D47: owned.json keeps the optional plus_level | none (decision) |
 | 38ca455 | NOTICE lists battlecatsinfo (MIT) and the nyanko crate (licence unverified here), both via bc-dataset | m5 |
-| (this commit) | battlecatsinfo counts as one source with BCU (its issue 50): unit list rebuilt from bc-dataset b584f08, every status single-source, docs, claims and NOTICE updated (D49) | M2 |
+| 8103de4 | battlecatsinfo counts as one source with BCU (its issue 50): unit list rebuilt from bc-dataset b584f08, every status single-source, docs, claims and NOTICE updated (D49) | M2 |
 
 Still open: B1 (tagged bc-dataset releases) and B2 (phone checks), both outside this repo; the data is still EN, KR, TW 14.7.0 and JP 15.0.0.
