@@ -206,4 +206,5 @@ Made after this audit under Andrew's decisions (2026-10-23 and 2026-10-31), on t
 | 38ca455 | NOTICE lists battlecatsinfo (MIT) and the nyanko crate (licence unverified here), both via bc-dataset | m5 |
 | 8103de4 | battlecatsinfo counts as one source with BCU (its issue 50): unit list rebuilt from bc-dataset b584f08, every status single-source, docs, claims and NOTICE updated (D49) | M2 |
 
+| a7871da | ship-check allows folders named `inputs`, because the bc-dataset registry copy in docs/inputs is now 314 KB (D50) | none (tooling) |
 Still open: B1 (tagged bc-dataset releases) and B2 (phone checks), both outside this repo; the data is still EN, KR, TW 14.7.0 and JP 15.0.0.
