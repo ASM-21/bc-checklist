@@ -85,8 +85,11 @@ def test_independence_flags_equal_the_inputs_registry(region):
     registry = yaml.safe_load((INPUTS / "columns.yml").read_text(encoding="utf-8"))
     reg = {(c["table"], c["name"]): c for c in registry["columns"]}
     block = BLOCKS[region]
-    for field, column in (("rarity_code", "rarity_code"), ("max_level", "max_level"),
-                          ("max_plus_level", "max_plus_level"), ("forms", "form_count")):
-        row = reg[("units", column)]
+    for field, key in (("rarity_code", ("units", "rarity_code")),
+                       ("max_level", ("units", "max_level")),
+                       ("max_plus_level", ("units", "max_plus_level")),
+                       ("forms", ("units", "form_count")),
+                       ("form_name", ("names", "name"))):
+        row = reg[key]
         assert block["field_status"][field] == row["verification"], field
         assert block["independence_unproven"][field] == bool(row["independence_unproven"])

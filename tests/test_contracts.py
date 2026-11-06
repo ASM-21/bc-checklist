@@ -200,6 +200,17 @@ def test_no_rarity_labels_at_all_is_not_a_warning():
     assert validate_units.check_units(doc) == ([], [])
 
 
+def test_independence_flag_on_a_status_other_than_cross_checked_is_an_error():
+    # independence_unproven only qualifies cross-checked (D46); the gate refuses it elsewhere.
+    doc = load(FIX / "units" / "valid" / "SYNTHETIC_units.json")
+    block = doc["regions"][0]
+    assert block["field_status"]["forms"] != "cross-checked"
+    block["independence_unproven"]["forms"] = True
+    assert schema_errors("units", doc) == []
+    errors, _ = validate_units.check_units(doc)
+    assert any("independence_unproven is true for forms" in e for e in errors)
+
+
 # --- committed site data ----------------------------------------------------
 
 
