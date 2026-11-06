@@ -1,3 +1,144 @@
+# Delta audit: post-audit changes
+
+Run by a fresh Claude session that neither built nor first audited this repo, on 2026-11-05 and 2026-11-06 (UTC), in a cloud sandbox behind an egress proxy. Scope: every commit from 3c6c89e (end of the Stage 3 audit) to b14d04c: 740a246, 3d68b08, 0159a45, 6f5cfb3, 38ca455, e3acc9b, 0cda068, 8103de4, 2fece4b, a7871da, b14d04c. The builder's claims about them were treated as unverified; docs/DECISIONS.md and docs/PROGRESS.md were read only after the code, data and docs checks. Fixes: 4512e51, 1b68d2c, 01c8e90, plus the commit that adds this section (the commit after 01c8e90).
+
+## Summary
+
+Verdict on the changes: **sound; keep them.** Each change does what its commit says. The unit list rebuilt from bc-dataset b584f08 matches the raw BCData files on every sampled record and bc-dataset's tables on every record, its unit records are identical to the audited 17e5326 build, and its status and independence flags equal bc-dataset's registry. The app shows the new statuses with their one-line meanings, and `cross-checked*` still renders correctly when data carries it. The defects were in tests and in docs the changes left stale; all clear ones are fixed. **The ship verdict does not change: do not ship yet. B1 (a tagged bc-dataset release from current data) and B2 (phone checks) still stand.**
+
+Counts by severity: blocker 0 new (B1 and B2 carried over, both open), major 0, minor 10 (7 fixed, 3 open), nit 3 (open).
+
+Top risks:
+
+1. The statuses now rest on a third party's statement. D49 (every game fact `single-source`) follows battlecatsinfo's answer on its issue 50, which this sandbox could not open (minor d9). The change only lowers statuses, so a wrong reading would make the app too cautious, not too confident.
+2. Three ACCURACY and README status cells (unit ID, form number, game version) come from the docs/inputs copy of bc-dataset's registry, not from the list the refresh workflow builds. After a refresh they can lag until the inputs are recopied (minor d10).
+3. The ship-check size exemption from D50 covers any folder named `inputs`, not only docs/inputs (minor d8).
+
+Needs a human: confirm the issue 50 statement (d9); B1 and B2 as before; Q12 name search (docs/LAUNCH_CHECKLIST.md).
+
+## D1. Fresh clone: make verify and make ship-check
+
+| Clone of | `make verify` | `make ship-check` |
+|---|---|---|
+| b14d04c (scope head) | pass: ruff clean; pytest 300 passed, 2 skipped (bc-template only); node --test 78 pass; schemas ok (6 schemas, 21 data files; warning that tests/golden has no cases); data dictionary current; claims ok (52 markers, 8 caveats); examples ok (5 commands); site offline check ok; social preview ok | pass |
+| 01c8e90 (after the fixes) | pass: pytest 301 passed, 2 skipped; node --test 78 pass; claims ok (52 markers, 8 caveats) | pass |
+
+An earlier pass on e3acc9b (before 0cda068 to b14d04c arrived) also passed both. No failures.
+
+## D2. Each change checked
+
+| Commit | Claim | Checked | Test | Result |
+|---|---|---|---|---|
+| 740a246, 0cda068 | Orchestrator copies of bc-dataset inputs (04eb5bc, then b584f08) | All 141 files in docs/inputs/bc-dataset match the sha256 in its PROVENANCE.json; dev zips match their listed sha256 | none needed (inputs) | holds. Not in the "Post-audit changes" list (nit n2) |
+| 3d68b08 | units.json 1.1.0 carries `independence_unproven`; app shows `cross-checked*`; rebuilt from 04eb5bc with the same unit records | Builder reads the flag, treats a registry without it as unproven, refuses a flag on a non-cross-checked status; `statusLabel` reads a missing object or key as `cross-checked*`; unit records at 04eb5bc equal the 3c6c89e build in all four regions | tests/test_build_units.py (3 tests), tests/js/model.test.js, tests/test_units_data.py | holds. The gate's new rule in validate_units had no test and the registry test skipped form_name (d1, fixed) |
+| 0159a45 | Status cells and counts in ACCURACY and README come from `make claims`; cross-checked* explained | claims/checklist.py reads units.json (one label for all regions or an error) and the registry for unit_id, form and game_version; counts recomputed by hand: 0 / 0 / 0 / 8 / 2 at b14d04c, right | `make claims` | holds; registry-sourced cells can lag a refresh (d10) |
+| 6f5cfb3 | D47 records the plus_level decision | DECISIONS D47, STAGE2_REPORT item 5; owned.json schema unchanged (plus_level optional) | existing owned.json tests | holds |
+| 38ca455 | NOTICE lists battlecatsinfo and the nyanko crate via bc-dataset | Pins equal bc-dataset's registry (4baf8c1b, 9597acbc); "no longer counts nyanko" matches registry `verification_rule` and bc-dataset RECON (D-29) | none needed | holds; README credits did not follow (d6, fixed) |
+| 8103de4 | battlecatsinfo is not a second source; rebuilt from b584f08; every status single-source | Registry at b584f08 has no `cross-checked` column and every `independence_unproven` false; `verification_rule.independent_sources` is only `bcu`; units.json field_status and flags equal the zip registry and docs/inputs copy for all mapped fields in all regions; unit records equal the 3c6c89e build | tests/test_build_units.py (cross-checked* still carried when a registry says so), tests/js/model.test.js (asterisk on a SYNTHETIC copy) | holds; basis not readable here (d9) |
+| a7871da | ship-check allows folders named `inputs` (D50) | Only file over 256 KB under docs/inputs is columns.yml (314 KB), a column registry, not game data; exemption is by folder name | none | holds; broader than needed (d8) |
+| 2fece4b, b14d04c, e3acc9b | AUDIT.md list entries | Commit ids and descriptions match the commits | none needed | holds |
+
+### Records re-derived from raw sources
+
+Raw source: BCData GitHub copy at ce139aac2d644ecca895e90fc1151f8f1729ae74, partial clone in the session scratch folder (nothing committed). Rules as in section 3 below: unitbuy.csv row = unit_id (index 13 rarity, 50 level cap, 51 plus cap); names from `Unit_Explanation{unit_id+1}_{en,ja,ko,tw}.csv` first field; forms by bc-dataset's rule in its ID_SCHEME.md, reimplemented independently for this check.
+
+Sampling: Python `random.Random(20261105).sample` of 12 (region, unit_id) pairs over all regions of site/data/units.json, plus `random.Random(20261105).sample` of 3 jp unit_ids because the first draw had none. Seed **20261105**. Run against site/data/units.json at b14d04c.
+
+| Region | unit_id | rarity raw / json | max level | plus level | forms raw / json | Names in json | Result |
+|---|---|---|---|---|---|---|---|
+| en | 402 | 2 / 2 | 50 / 50 | 0 / 0 | 3 / 3 | Shinji & Cat; Plug Suit Shinji; Plug Suit Shinji Black | match |
+| en | 527 | 2 / 2 | 50 / 50 | 0 / 0 | 3 / 3 | Slime Cat; Jellycat; Jelly Dumpling Cat | match |
+| en | 618 | 4 / 4 | 60 / 60 | 70 / 70 | 3 / 3 | Shiro Amakusa; Wargod Amakusa; Immortal Amakusa | match |
+| en | 695 | 2 / 2 | 50 / 50 | 0 / 0 | 2 / 2 | Killer Tank Cat; True Killer Tank Cat | match |
+| jp | 131 | 3 / 3 | 50 / 50 | 70 / 70 | 2 / 2 | 2 of 2 equal | match |
+| jp | 697 | 2 / 2 | 50 / 50 | 0 / 0 | 3 / 3 | 3 of 3 equal | match |
+| jp | 819 | 2 / 2 | 50 / 50 | 0 / 0 | 2 / 2 | 2 of 2 equal | match |
+| kr | 13 | 1 / 1 | 50 / 50 | 0 / 0 | 3 / 3 | 3 of 3 equal | match |
+| kr | 68 | 3 / 3 | 50 / 50 | 70 / 70 | 3 / 3 | 3 of 3 equal | match |
+| kr | 809 | 2 / 2 | 50 / 50 | 80 / 80 | 2 / 2 | 2 of 2 equal | match |
+| tw | 21 | 1 / 1 | 50 / 50 | 0 / 0 | 3 / 3 | 3 of 3 equal | match |
+| tw | 96 | 3 / 3 | 50 / 50 | 0 / 0 | 3 / 3 | 3 of 3 equal | match |
+| tw | 294 | 2 / 2 | 50 / 50 | 80 / 80 | 2 / 2 | 2 of 2 equal | match |
+| tw | 732 | 5 / 5 | 50 / 50 | 0 / 0 | 1 / 1 | no name (null) | match |
+| tw | 780 | 2 / 2 | 50 / 50 | 0 / 0 | 2 / 2 | 2 of 2 equal | match |
+
+15 of 15 match on every field, including the form count. Whole-list check against the b584f08 zip tables (units, unit_forms, names with entity_type `unit_form`): 0 mismatches in 830 / 837 / 830 / 830 units. As before, this checks the list against its upstream, not against the game.
+
+### Independence map against bc-dataset's registry
+
+For rarity_code, max_level, max_plus_level, form_name (`names.name`) and forms (`units.form_count`), `field_status` and `independence_unproven` in every region equal both the zips' `_columns.csv` and docs/inputs/bc-dataset/columns.yml (schema 1.1.0, 150 columns each, 0 disagreements). Every value is `single-source` with the flag false; the registry has no `cross-checked` column at all. in_cat_guide and rarity_label stay unmapped and `unverified`.
+
+### The app (Playwright, /opt/pw-browsers Chromium, 360x740, touch, served by `python -m http.server`)
+
+- No horizontal scroll at start, with the list, with the status table open and with a unit's details open (scrollWidth 360 = clientWidth).
+- "How sure is each value?" lists 7 values, each with its status and meaning: five `single-source` ("from one source only") and two `unverified`. Cap lines read "Cap in the data: 20 (single-source)." and the over-cap warning names `single-source`.
+- `cross-checked*` cannot appear with the real data (nothing is cross-checked). On a copy of the site whose units.json marks rarity code and level cap `cross-checked` with the flag true and the plus cap with the flag false, the table shows `cross-checked*` with "two sources agree, but they are not shown to be independent of each other", `cross-checked` with "two independent sources agree", and the cap line and warning carry the asterisk.
+- Keyboard: from page load, Tab reaches the skip link, name, region and "Create profile"; Enter creates the profile; Enter on a form chip toggles it and keeps focus. 40 further Tab stops all show a 3 px outline; none lands on the hidden file input.
+- Network: 18 requests, 0 to another origin; no console errors.
+- Export, clear IndexedDB and localStorage, import, export again: the profiles are identical. The browser's owned.json export passes schemas/owned.schema.json.
+- Offline: after the service worker took control, an offline reload showed the saved collection and the footer "unpublished bc-dataset snapshot b584f08".
+
+## D3. Docs
+
+- README numbers: `tools/claims.py --lint-numbers` finds only "30" (heading), "3" (seconds in the example) and "2.0" (licence name), as in the first audit. Every count and status is in a claim marker.
+- Stale statements found and fixed: listed under d3 to d7.
+- docs/LAUNCH_CHECKLIST.md now matches the repo: blocker 1 names snapshot b584f08, item 2 records that the M2 label question is settled (D46, D49) and points here; blocker 3 (phones) unchanged; Q12 still open.
+- User-facing text: docs/ACCURACY.md named who decided; now it says why in players' terms and points to docs/DECISIONS.md (d2). DATA_MODEL.md has two older "Andrew's decision of 2026-10-22" mentions from Stage 2, outside this delta; left as they are.
+
+## D4. Decisions and statuses
+
+Every post-audit change has a recorded decision with a basis: D46 (cross-checked*), D47 (plus_level), D48 (04eb5bc rebuild), D49 (relabel after issue 50), D50 (ship-check), plus D51 added by this audit (d7). Each status in docs/ACCURACY.md has evidence in bc-dataset's registry (sources per column, `verification_rule.independent_sources` = bcu only, battlecatsinfo listed as a consistency check) and in units.json. docs/PROGRESS.md still starts with `Status: STAGE 3 COMPLETE`.
+
+## D5. Findings
+
+### Minor, fixed
+
+**d1. Two parts of 3d68b08 had no test. Fixed in 4512e51.** validate_units' new rule (a flag on a status other than cross-checked is an error) was untested, and tests/test_units_data.py compared flags with the registry for four fields but not form_name. Reproduce on b14d04c: replace that rule's condition with `False`; the whole suite still passes. Tests: tests/test_contracts.py::test_independence_flag_on_a_status_other_than_cross_checked_is_an_error (fails with the rule removed, checked), and form_name added to tests/test_units_data.py::test_independence_flags_equal_the_inputs_registry.
+
+**d2. docs/ACCURACY.md named who decided. Fixed in 1b68d2c.** The `cross-checked-star` caveat said "Andrew's rule of 2026-10-31" (from 3d68b08, kept in 8103de4). Now: "A program that learned from another is not a second source", with a link to DECISIONS D46 and D49.
+
+**d3. Launch and first-run steps named the old snapshot. Fixed in 01c8e90.** docs/LAUNCH_CHECKLIST.md blocker 1 and docs/FIRST_RUN_CHECKLIST.md item 0 named commit 17e5326; LAUNCH_CHECKLIST item 2 still said "Andrew to decide on the cross-checked label". Reproduce: `grep -n 17e5326 docs/LAUNCH_CHECKLIST.md docs/FIRST_RUN_CHECKLIST.md` on b14d04c.
+
+**d4. CHANGELOG had no entry for the post-audit changes. Fixed in 01c8e90.** units.json schema 1.1.0, the relabel and the rebuilds were missing, and "Added" named snapshot 17e5326 as current. A "Changed (after the Stage 3 audit)" block now lists them.
+
+**d5. OPEN_QUESTIONS and PROGRESS predated D46 to D50. Fixed in 01c8e90.** Q3 said form names are cross-checked and Q4 that the caps are cross-checked; Q13 named only 17e5326; Q16 said bc-dataset's audit was unfinished; PROGRESS listed "decide on the cross-checked label" as a launch blocker.
+
+**d6. README credits left out battlecatsinfo. Fixed in 1b68d2c.** The README caveat names battlecatsinfo as the program whose agreement counts as one source, but the credits named only BCU and the nyanko crate (which bc-dataset no longer counts, per NOTICE). Credits now say BCU is the source, battlecatsinfo a consistency check, nyanko read for understanding.
+
+**d7. Two status changes had no recorded basis. Fixed in 01c8e90 (D51).** D48 and D49 list the units.json fields that changed, but not ACCURACY's registry-sourced rows: unit ID went cross-checked, cross-checked*, single-source; form number went cross-checked to single-source at 04eb5bc. Reproduce: compare `git show 3c6c89e:docs/ACCURACY.md` with HEAD and search DECISIONS for either change.
+
+### Minor, open
+
+**d8. The D50 exemption is wider than its reason.** tools/ship_check.py matches `allowed_data_dirs` by folder name anywhere in a path, so a large file in any folder named `inputs` (for example a future site/inputs/) would pass the size check. Today the only such folder is docs/inputs. Not fixed: narrowing it means path-based matching in the template's tool, a change to a shared interface (CLAUDE.md section 7), not a clear defect fix. Low risk; ship-check's other checks (media, secrets, external URLs) still apply there.
+
+**d9. The basis for D49 could not be read here.** https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 is quoted in NOTICE, README, ACCURACY and DECISIONS, but this sandbox reaches github.com only through git, and a WebFetch of the page was not permitted. Needs a human: open the issue and confirm that battlecatsinfo's main developer said most formulas were referenced from Battle Cats Ultimate early on. If the wording differs, fix the paraphrase; the statuses only went down, so the app errs on the cautious side either way.
+
+**d10. Three status cells can lag a data refresh.** claims/checklist.py takes unit ID, form number and game version statuses from docs/inputs/bc-dataset/columns.yml, which the refresh workflow does not update; the other cells come from units.json, which it does. After a refresh from a release whose registry differs, `make claims` would still pass with the old cells. Not fixed: choosing which registry is authoritative for docs is a design change. Recopy docs/inputs with each refresh (docs/FIRST_RUN_CHECKLIST.md item 0 is where a person would notice).
+
+### Nits, open
+
+- n1. Schema and DATA_DICTIONARY examples for `field_status` still show form_name `cross-checked` and `independence_unproven` true for rarity_code. They are examples, not data.
+- n2. The "Post-audit changes" list in the first audit section omits the two input copies 740a246 and 0cda068 (orchestrator commits). Covered in D2 above; the earlier text is left unchanged.
+- n3. The README status row "Level and plus-level caps" shows only the max_level claim; if the two caps ever had different statuses, the row would hide it. Today both are single-source.
+
+Not findings, noted: in one offline run a tick made a few milliseconds before a reload was not saved (the IndexedDB write was still in flight); with 500 ms between tick and reload it was saved every time. Delta audit scripts (seeded sampler, raw re-derivation, Playwright checks, synthetic `cross-checked*` copy) were kept in the session scratch folder, not committed, because they read upstream game files.
+
+## D6. Fixes
+
+| Commit | Finding | Test |
+|---|---|---|
+| 4512e51 | d1 | tests/test_contracts.py::test_independence_flag_on_a_status_other_than_cross_checked_is_an_error; form_name in tests/test_units_data.py::test_independence_flags_equal_the_inputs_registry |
+| 1b68d2c | d2, d6 | docs only; caveat markers and claims still checked by `make claims` |
+| 01c8e90 | d3, d4, d5, d7 | docs only |
+
+No fix changed a number, a status or the scope.
+
+## D7. Still open
+
+- B1 and B2 from the first audit: tagged bc-dataset releases from current data, and phone checks. Both outside this repo.
+- d8, d9, d10 and the nits above, for the reasons given.
+- From the first audit and unchanged: M3 (completion counts every listed unit until bc-dataset publishes a Cat Guide flag), m4 (form counts of en 714 and jp 202), m7 (small checkboxes on phones), Q12 (name search).
+
 # Stage 3 audit: bc-checklist
 
 Audit run by a fresh Claude session that did not build the repo, on 2026-10-23 and 2026-10-29 to 2026-10-30 (UTC), in a cloud sandbox behind an egress proxy. Audited commit: c119fcd (end of Stage 2). Fixes are commits ee6bf46 to 247fa35 plus the commit that adds this file. Builder claims were treated as unverified; docs/DECISIONS.md and docs/PROGRESS.md were read only at step 6.

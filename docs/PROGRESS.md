@@ -2,7 +2,7 @@ Status: STAGE 3 COMPLETE
 
 # Progress: bc-checklist
 
-- Post-audit changes (2026-11-01, 2026-11-05): cross-checked* carried from bc-dataset, unit list rebuilt from bc-dataset 04eb5bc, plus_level decision, NOTICE and claim fixes; listed at the end of docs/AUDIT.md. Then (D49) battlecatsinfo counted as one source with BCU, unit list rebuilt from bc-dataset b584f08, every status single-source. Not re-audited.
+- Post-audit changes (2026-11-01, 2026-11-05): cross-checked* carried from bc-dataset, unit list rebuilt from bc-dataset 04eb5bc, plus_level decision, NOTICE and claim fixes; listed at the end of docs/AUDIT.md. Then (D49) battlecatsinfo counted as one source with BCU, unit list rebuilt from bc-dataset b584f08, every status single-source. Delta audit of 3c6c89e..b14d04c done on 2026-11-06 (docs/AUDIT.md, top section): changes sound, 10 minor (7 fixed in 4512e51, 1b68d2c, 01c8e90; 3 open), 3 nits; ship verdict unchanged, B1 and B2 still open.
 - Stage: 2 (build), complete on 2026-10-23. M1 to M4 done; `make verify` and `make ship-check` pass, also from a fresh clone.
 - Stage 3 (audit), complete on 2026-10-30: docs/AUDIT.md. Verdict: do not ship yet; ship after the launch blockers below. 2 blockers (need bc-dataset and a phone), 3 major (1 fixed, 1 fixed in docs with a decision left, 1 open by design), 7 minor (3 fixed). Fixes ee6bf46 to 247fa35, each with a test.
 - Next: Andrew's decisions in docs/AUDIT.md ("Needs a human"), then launch steps.
