@@ -15,13 +15,12 @@ Status: STAGE 3 COMPLETE
 - M2 (2026-10-23): src/refresh/build_units.py with gates and src/refresh/field_map.json; site/data/units.json from the bc-dataset snapshot 17e5326 (en, jp, kr, tw), tied to docs/inputs by table hashes (D37, D38); site/app/model.js and store.js with Node tests.
 - M3: the site (index.html with CSP, main.js, app.css, sw.js, manifest, icon), src/site_version.py, src/refresh/check_release.py, workflows pages.yml and refresh.yml with SHA-pinned actions; headless Chromium checks.
 - M4: README, PRIVACY, FAQ, DATA_MODEL, ACCURACY, HUMAN_VERIFICATION, FIRST_RUN_CHECKLIST, LAUNCH_CHECKLIST, MAINTAINING, SELF_CHECK, STAGE2_REPORT, NOTICE, CHANGELOG, ROADMAP, CONTRIBUTING.
-- Decisions D12 to D45 in docs/DECISIONS.md.
+- Decisions D12 to D45 in docs/DECISIONS.md; post-audit D46 to D51.
 
 ## Launch blockers (docs/LAUNCH_CHECKLIST.md)
 
 1. Replace the unpublished snapshot with tagged bc-dataset releases (refresh workflow pull request).
-2. Decide on the "cross-checked" label (docs/AUDIT.md M2).
-3. Phone checks (docs/HUMAN_VERIFICATION.md steps 1 and 2).
+2. Phone checks (docs/HUMAN_VERIFICATION.md steps 1 and 2).
 
 ## Open (docs/OPEN_QUESTIONS.md)
 

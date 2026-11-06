@@ -18,6 +18,20 @@ Breaking changes to outputs or schemas happen only in major versions.
   instead of reporting zero cases as a pass.
 - README and docs/ACCURACY.md say what "cross-checked" covers for this list.
 
+### Changed (after the Stage 3 audit)
+
+- `units.json` schema 1.1.0: each region list carries `independence_unproven`
+  beside `field_status`, copied from bc-dataset's registry. The app and docs
+  show `cross-checked*` when two sources agree without shown independence
+  (docs/DECISIONS.md D46).
+- The unit list was rebuilt from bc-dataset snapshot b584f08 (after 04eb5bc).
+  The unit records are unchanged; every game fact is now `single-source`,
+  because battlecatsinfo is not independent of Battle Cats Ultimate (D48, D49).
+- docs/ACCURACY.md and the README take their status cells and counts from
+  `make claims`.
+- NOTICE lists battlecatsinfo and the nyanko data crate, both via bc-dataset.
+- `make ship-check` allows large data files in folders named `inputs` (D50).
+
 ### Added
 
 - The checklist web app in `site/`: profiles per account and region,
@@ -29,8 +43,9 @@ Breaking changes to outputs or schemas happen only in major versions.
   across tabs; backup reminder; persistent storage request.
 - Installable and offline: service worker with a hashed version and a
   "Reload now" prompt; manifest and icon; strict Content-Security-Policy.
-- The unit list for en, jp, kr and tw from the bc-dataset snapshot
-  17e5326 (unpublished; to be replaced by tagged releases before launch).
+- The unit list for en, jp, kr and tw from an unpublished bc-dataset
+  snapshot (17e5326 at first, now b584f08; to be replaced by tagged releases
+  before launch).
 - `src/refresh/build_units.py` (gated builder), `src/refresh/field_map.json`,
   `src/refresh/check_release.py` and the `refresh` and `pages` workflows.
 - docs/PRIVACY.md, docs/FAQ.md, docs/SELF_CHECK.md and full versions of the
