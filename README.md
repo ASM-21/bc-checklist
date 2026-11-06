@@ -102,7 +102,7 @@ Use the "Report a wrong value" issue form: game version, region, what the game o
 ## Credits, license and non-affiliation
 
 - Unit data: bc-dataset (this suite), built from [BCData by fieryhenry](https://github.com/fieryhenry/BCData) (GitHub copy at commit ce139aa).
-- Column meanings: bc-dataset cites [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common) and the nyanko data crate; this repo's Stage 1 also read Battle Cats Ultimate and [tbcml](https://github.com/fieryhenry/tbcml). No code was copied. Licences: [NOTICE](NOTICE).
+- Column meanings: bc-dataset takes them from [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common), compares its values with [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) as a consistency check, and read the nyanko data crate for understanding; this repo's Stage 1 also read Battle Cats Ultimate and [tbcml](https://github.com/fieryhenry/tbcml). No code was copied. Licences: [NOTICE](NOTICE).
 
 Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
 
