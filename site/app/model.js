@@ -149,9 +149,45 @@ export function bulkUpdate(profile, units, action, now) {
   return out.units === profile.units ? profile : { ...out, updated_utc: now };
 }
 
+// Ticked forms that the list does not have, on units it still lists (for
+// example after a dataset update lowered a unit's form count). They stay
+// saved; the app lists them so they never vanish from the screen unexplained.
+// Archived units are left out: the Archived view shows their forms.
+export function unlistedForms(profile, list) {
+  if (!list) return [];
+  const listed = new Map(list.units.map((u) => [u.unit_id, new Set(u.forms.map((f) => f.form))]));
+  const out = [];
+  for (const s of profile.units) {
+    if (s.archived || !listed.has(s.unit_id)) continue;
+    const forms = s.forms.filter((f) => !listed.get(s.unit_id).has(f));
+    if (forms.length) out.push({ unit_id: s.unit_id, forms });
+  }
+  return out;
+}
+
+// One plain sentence about what a new unit list changed in a profile, or null
+// when nothing needs saying. `unlisted` is the output of unlistedForms.
+export function dataChangeNote(name, { archived = [], restored = [], unlisted = [] }) {
+  const parts = [];
+  if (archived.length) parts.push(`${archived.length} unit(s) are no longer in the unit list and were archived (kept, not deleted; choose "Archived" under Show to see them).`);
+  if (restored.length) parts.push(`${restored.length} archived unit(s) are back in the list.`);
+  if (unlisted.length) {
+    const n = unlisted.reduce((sum, x) => sum + x.forms.length, 0);
+    const ids = unlisted.map((x) => `#${x.unit_id}`).join(", ");
+    parts.push(`${n} ticked form(s) on ${unlisted.length} unit(s) are not in this list (${ids}). They stay saved and are named on those units.`);
+  }
+  return parts.length ? `Profile "${name}": ${parts.join(" ")}` : null;
+}
+
 // Bring a profile in line with a newly loaded unit list. Units missing from
 // the list are marked archived and kept; units that come back are restored.
+// `unlisted` names ticked forms the list does not have (see unlistedForms).
 export function reconcile(profile, list, now) {
+  const result = reconcileUnits(profile, list, now);
+  return { ...result, unlisted: unlistedForms(result.profile, list) };
+}
+
+function reconcileUnits(profile, list, now) {
   if (!list) return { profile, archived: [], restored: [] };
   const byId = new Map(list.units.map((u) => [u.unit_id, u]));
   const archived = [];
@@ -288,17 +324,23 @@ export function makeBackup(profiles, now) {
 
 // owned.json: one entry per owned (unit_id, form). Units marked owned with no
 // form ticked are left out and counted in `skipped`. Archived units are left
-// out too, since the current list does not have them. A ticked form that the
-// list does not have (for example after a dataset update dropped it) is left
-// out and counted in `unlisted`, so every entry exists in `game_version`'s
-// list; the saved profile keeps it.
+// out too, since the current list does not have them, and owned ones are
+// counted in `archived`. A ticked form that the list does not have (for
+// example after a dataset update dropped it) is left out and counted in
+// `unlisted`, so every entry exists in `game_version`'s list; the saved
+// profile keeps it.
 export function toOwned(profile, list) {
   const units = [];
   let skipped = 0;
   let unlisted = 0;
+  let archived = 0;
   const listed = list ? new Map(list.units.map((u) => [u.unit_id, new Set(u.forms.map((f) => f.form))])) : null;
   for (const s of profile.units) {
-    if (!s.owned || s.archived) continue;
+    if (!s.owned) continue;
+    if (s.archived) {
+      archived += 1;
+      continue;
+    }
     if (s.forms.length === 0) {
       skipped += 1;
       continue;
@@ -321,7 +363,7 @@ export function toOwned(profile, list) {
     game_version: list ? list.game_version : profile.data_game_version,
     units,
   };
-  return { doc, skipped, unlisted };
+  return { doc, skipped, unlisted, archived };
 }
 
 const CSV_HEADER = [

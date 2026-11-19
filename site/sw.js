@@ -8,7 +8,7 @@
 //   banner). It never touches saved collections: those live in IndexedDB or
 //   localStorage, which this file does not open.
 
-const VERSION = "afbdfcf0a868e5ec";
+const VERSION = "2706a62f0cd9eca1";
 const CACHE = `bc-checklist-${VERSION}`;
 const FILES = [
   "./",

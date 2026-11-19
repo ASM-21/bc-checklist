@@ -288,6 +288,11 @@ function dataNotice(profile, list) {
   if (!M.catGuideAvailable(list)) {
     parts.push(h("p", {}, `Completion counts every unit in this data list (${list.units.length} units). The in-game Cat Guide shows fewer, because the data has no "shown in the Cat Guide" flag yet, so some entries here are not real collectable cats.`));
   }
+  const unlisted = M.unlistedForms(profile, list);
+  if (unlisted.length) {
+    const n = unlisted.reduce((sum, x) => sum + x.forms.length, 0);
+    parts.push(h("p", {}, `${n} ticked form(s) on ${unlisted.length} unit(s) are not in this list, for example because a data update changed a unit's form count: ${unlisted.map((x) => `#${x.unit_id} (form ${x.forms.join(", ")})`).join("; ")}. They stay saved and are in backups and CSV exports, but are not counted and not in owned.json.`));
+  }
   return h("div", { class: "notice" }, parts);
 }
 
@@ -350,6 +355,8 @@ function unitRow(profile, list, unit, state) {
     "aria-label": `${M.formLabel(f)}, form ${f.form}`,
     onclick: () => editActive((p, t) => M.toggleForm(p, unit, f.form, t)),
   }, M.formLabel(f)));
+  const listedForms = new Set(unit.forms.map((f) => f.form));
+  const hiddenForms = state.forms.filter((f) => !listedForms.has(f));
   const warnings = M.levelWarnings(list, unit, state);
   const capText = (field, value) => (value !== null && M.isShown(list, field) ? `Cap in the data: ${value} (${M.statusLabel(list, field)}).` : "No cap in the data.");
   const num = (field, min, label, cap, capField) => h("label", { class: "field" }, h("span", {}, label),
@@ -380,6 +387,7 @@ function unitRow(profile, list, unit, state) {
       h("span", { class: `rarity r-${unit.rarity_code}` }, M.rarityText(list, unit.rarity_code)),
       wish),
     unit.forms.length ? h("div", { class: "forms", role: "group", "aria-label": `Forms of ${name}` }, chips) : h("p", { class: "hint" }, "No forms listed in the data."),
+    hiddenForms.length ? h("p", { class: "hint" }, `Also saved: form ${hiddenForms.join(", ")}, which this list does not have. Kept in backups; not counted.`) : null,
     details);
 }
 
@@ -465,12 +473,15 @@ async function importFile(file) {
   if (result.applied.length) parts.push(`The file was converted from an older format (${result.applied.join(", ")}).`);
   if (!confirm(parts.join(" "))) return;
   await guarded(async () => {
+    const notes = [];
     for (const p of result.doc.profiles) {
-      const { profile } = M.reconcile(p, M.regionList(ui.units, p.region), now());
-      await ui.store.put(profile);
+      const change = M.reconcile(p, M.regionList(ui.units, p.region), now());
+      await ui.store.put(change.profile);
+      const note = M.dataChangeNote(p.name, change);
+      if (note) notes.push(note);
     }
     if (!activeProfile()) await ui.store.saveSettings({ active_profile_id: result.doc.profiles[0].profile_id });
-    say(`Imported ${result.doc.profiles.length} profile(s).`);
+    say([`Imported ${result.doc.profiles.length} profile(s).`, ...notes].join(" "));
   });
 }
 
@@ -493,11 +504,12 @@ function exportSection(profile, list) {
   const last = ui.store.settings.last_backup_utc;
   const csv = () => download(`bc-checklist-${fileSafe(profile.name)}-${profile.region}.csv`, M.toCsv(profile, list), "text/csv");
   const owned = () => {
-    const { doc, skipped, unlisted } = M.toOwned(profile, list);
+    const { doc, skipped, unlisted, archived } = M.toOwned(profile, list);
     download("owned.json", `${JSON.stringify(doc, null, 2)}\n`, "application/json");
     const notes = [];
     if (skipped) notes.push(`${skipped} unit(s) are marked owned with no form ticked, so they are not in it. Tick their forms to include them.`);
     if (unlisted) notes.push(`${unlisted} ticked form(s) are not in the current unit list, so they are not in it. They stay saved in your profile.`);
+    if (archived) notes.push(`${archived} archived unit(s) marked owned are not in it, because the current unit list does not have them. They stay saved in your profile.`);
     say(notes.length ? `owned.json saved. ${notes.join(" ")}` : "owned.json saved. Load it in bc-counters.");
   };
   return h("section", { class: "card", "aria-labelledby": "h-export" },
@@ -593,16 +605,18 @@ async function start() {
     return;
   }
   // Bring every profile in line with the loaded list (archive or restore units).
+  // One note per changed profile, so no profile's note hides another's.
   if (ui.units) {
+    const notes = [];
     for (const p of [...ui.store.profiles]) {
-      const { profile, archived, restored } = M.reconcile(p, M.regionList(ui.units, p.region), now());
-      if (profile !== p) {
+      const change = M.reconcile(p, M.regionList(ui.units, p.region), now());
+      if (change.profile !== p) {
         await guarded(() => ui.store.edit(p.profile_id, (cur) => M.reconcile(cur, M.regionList(ui.units, cur.region), now()).profile, { countsAsEdit: false }));
-        if (archived.length || restored.length) {
-          ui.message = { kind: "info", text: `Profile "${p.name}": ${archived.length} unit(s) are no longer in the unit list and were archived (kept, not deleted); ${restored.length} came back.` };
-        }
+        const note = M.dataChangeNote(p.name, change);
+        if (note) notes.push(note);
       }
     }
+    if (notes.length && !ui.message) ui.message = { kind: "info", text: notes.join(" ") };
   }
   if (navigator.storage && navigator.storage.persisted) {
     navigator.storage.persisted().then((v) => { ui.persisted = v ? true : null; render(); }, () => {});

@@ -1,0 +1,249 @@
+{
+  "format": "bc-checklist-profiles",
+  "schema_version": "1.0.0",
+  "exported_utc": "2026-11-05T22:40:00.000Z",
+  "profiles": [
+    {
+      "profile_id": "p-olden",
+      "name": "SYNTHETIC EN save on the old list",
+      "region": "en",
+      "data_game_version": "14.7.0",
+      "completion_set": "cat_guide",
+      "created_utc": "2026-11-05T22:40:00.000Z",
+      "updated_utc": "2026-11-05T22:40:00.000Z",
+      "units": [
+        {
+          "unit_id": 0,
+          "owned": true,
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "level": 30,
+          "plus_level": 5,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "Cat"
+        },
+        {
+          "unit_id": 76,
+          "owned": true,
+          "forms": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "level": null,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "Thundia"
+        },
+        {
+          "unit_id": 155,
+          "owned": true,
+          "forms": [],
+          "level": null,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "SYNTHETIC note on a unit the new list leaves out",
+          "archived": false,
+          "last_seen_name": null
+        },
+        {
+          "unit_id": 324,
+          "owned": true,
+          "forms": [
+            0,
+            1
+          ],
+          "level": null,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "Curling Cat"
+        },
+        {
+          "unit_id": 449,
+          "owned": true,
+          "forms": [
+            0,
+            1
+          ],
+          "level": null,
+          "plus_level": null,
+          "wishlist": true,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "Headmistress Jeanne"
+        },
+        {
+          "unit_id": 673,
+          "owned": true,
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "level": null,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "ネコチーター"
+        },
+        {
+          "unit_id": 714,
+          "owned": true,
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "level": 50,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "Coastal Explorer Kanna"
+        },
+        {
+          "unit_id": 788,
+          "owned": false,
+          "forms": [],
+          "level": null,
+          "plus_level": null,
+          "wishlist": true,
+          "note": "SYNTHETIC wishlist note",
+          "archived": false,
+          "last_seen_name": null
+        }
+      ]
+    },
+    {
+      "profile_id": "p-oldjp",
+      "name": "SYNTHETIC JP save on the old list",
+      "region": "jp",
+      "data_game_version": "15.0.0",
+      "completion_set": "cat_guide",
+      "created_utc": "2026-11-05T22:40:00.000Z",
+      "updated_utc": "2026-11-05T22:40:00.000Z",
+      "units": [
+        {
+          "unit_id": 202,
+          "owned": true,
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "level": null,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "ネコ小籠包"
+        },
+        {
+          "unit_id": 401,
+          "owned": true,
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "level": null,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "雷の精霊ボルト"
+        },
+        {
+          "unit_id": 471,
+          "owned": true,
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "level": 40,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "ヘラクライスト"
+        },
+        {
+          "unit_id": 497,
+          "owned": true,
+          "forms": [
+            0
+          ],
+          "level": null,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": null
+        },
+        {
+          "unit_id": 745,
+          "owned": false,
+          "forms": [],
+          "level": null,
+          "plus_level": null,
+          "wishlist": true,
+          "note": "",
+          "archived": false,
+          "last_seen_name": null
+        }
+      ]
+    },
+    {
+      "profile_id": "p-oldkr",
+      "name": "SYNTHETIC KR save on the old list",
+      "region": "kr",
+      "data_game_version": "14.7.0",
+      "completion_set": "cat_guide",
+      "created_utc": "2026-11-05T22:40:00.000Z",
+      "updated_utc": "2026-11-05T22:40:00.000Z",
+      "units": [
+        {
+          "unit_id": 635,
+          "owned": true,
+          "forms": [
+            0,
+            1,
+            2
+          ],
+          "level": null,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "100만불 고양이"
+        },
+        {
+          "unit_id": 788,
+          "owned": true,
+          "forms": [
+            0,
+            1
+          ],
+          "level": null,
+          "plus_level": null,
+          "wishlist": false,
+          "note": "",
+          "archived": false,
+          "last_seen_name": "상자 고양이"
+        }
+      ]
+    }
+  ]
+}

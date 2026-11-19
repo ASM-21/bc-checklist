@@ -181,3 +181,32 @@ def test_js_owned_json_matches_owned_schema(js_exports, region):
     assert set(pairs) <= listed, "only forms the unit list has"
     assert doc["game_version"] == block["game_version"]
     assert js_exports[region]["owned"]["skipped"] > 0
+
+
+OLD_SAVE_SCRIPT = """
+import { readFileSync } from "node:fs";
+import * as M from "./site/app/model.js";
+const units = JSON.parse(readFileSync("site/data/units.json", "utf8"));
+const old = JSON.parse(readFileSync("fixtures/saves/backup-on-b584f08-list.json", "utf8"));
+const t = "2026-11-19T00:00:00.000Z";
+const list = (p) => M.regionList(units, p.region);
+const profiles = old.profiles.map((p) => M.reconcile(p, list(p), t).profile);
+const owned = Object.fromEntries(profiles.map((p) => [p.region, M.toOwned(p, list(p))]));
+console.log(JSON.stringify({ backup: M.makeBackup(profiles, t), owned }));
+"""
+
+
+@pytest.fixture(scope="module")
+def old_save_exports():
+    if NODE is None:
+        pytest.skip("node is not installed")
+    proc = subprocess.run([NODE, "--input-type=module", "-e", OLD_SAVE_SCRIPT], cwd=ROOT,
+                          capture_output=True, text=True, check=True)
+    return json.loads(proc.stdout)
+
+
+def test_old_save_exports_match_the_schemas(old_save_exports):
+    # A save made on the b584f08 list, exported after the data change (tests/js/saves.test.js).
+    assert schema_errors("profile", old_save_exports["backup"]) == []
+    for region, result in old_save_exports["owned"].items():
+        assert schema_errors("owned", result["doc"]) == [], region
