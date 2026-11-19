@@ -39,14 +39,14 @@ def release(tag: str, *, draft=False, prerelease=False, digest=None, asset_name=
 def env(tmp_path):
     out = tmp_path / "data"
     out.mkdir()
-    units, prov = build_units.build([FIX / "en-14.7.0", FIX / "jp-15.0.0"],
+    units, prov = build_units.build([FIX / "en-15.6.1", FIX / "jp-15.7.2"],
                                     repo=build_units.DEFAULT_REPO, tags={}, commit=COMMIT,
                                     retrieved_utc="2026-10-22T21:45:53Z",
                                     field_map=build_units.load_field_map())
     (out / "units.json").write_text(dumps(units), encoding="utf-8")
     (out / "PROVENANCE.json").write_text(dumps(prov), encoding="utf-8")
     zips = {}
-    for label in ("en-14.7.0", "jp-15.0.0"):
+    for label in ("en-15.6.1", "jp-15.7.2"):
         zips[label] = make_zip(FIX / label, tmp_path / f"{label}.zip")
     return tmp_path, out, zips
 
@@ -72,7 +72,7 @@ def test_newest_release_per_region_ignores_drafts_and_odd_tags():
 def test_waiting_while_a_region_has_no_release(env):
     tmp, out, zips = env
     before = (out / "units.json").read_bytes()
-    result = check_release.run(client(tmp, [release("en-14.7.0")], zips), dry_run=False,
+    result = check_release.run(client(tmp, [release("en-15.6.1")], zips), dry_run=False,
                                out=out, work=tmp / "work")
     assert result["decision"] == "waiting" and not result["changed"]
     assert (out / "units.json").read_bytes() == before
@@ -80,13 +80,13 @@ def test_waiting_while_a_region_has_no_release(env):
 
 def test_builds_from_tagged_releases(env):
     tmp, out, zips = env
-    rels = [release("en-14.7.0", digest=hashlib.sha256(zips["en-14.7.0"]).hexdigest()),
-            release("jp-15.0.0")]
+    rels = [release("en-15.6.1", digest=hashlib.sha256(zips["en-15.6.1"]).hexdigest()),
+            release("jp-15.7.2")]
     result = check_release.run(client(tmp, rels, zips), dry_run=False, out=out,
                                work=tmp / "work")
     assert result["decision"] == "build" and result["changed"]
     units = json.loads((out / "units.json").read_text(encoding="utf-8"))
-    assert units["dataset_tag"] == "en-14.7.0,jp-15.0.0" and units["dataset_commit"] is None
+    assert units["dataset_tag"] == "en-15.6.1,jp-15.7.2" and units["dataset_commit"] is None
     # A second run finds nothing new.
     again = check_release.run(client(tmp, rels, zips), dry_run=False, out=out,
                               work=tmp / "work")
@@ -96,7 +96,7 @@ def test_builds_from_tagged_releases(env):
 def test_digest_mismatch_stops_and_writes_nothing(env):
     tmp, out, zips = env
     before = (out / "units.json").read_bytes()
-    rels = [release("en-14.7.0", digest="0" * 64), release("jp-15.0.0")]
+    rels = [release("en-15.6.1", digest="0" * 64), release("jp-15.7.2")]
     with pytest.raises(check_release.FetchProblem, match="hash to"):
         check_release.run(client(tmp, rels, zips), dry_run=False, out=out, work=tmp / "work")
     assert (out / "units.json").read_bytes() == before
@@ -104,7 +104,7 @@ def test_digest_mismatch_stops_and_writes_nothing(env):
 
 def test_dry_run_downloads_nothing(env):
     tmp, out, zips = env
-    rels = [release("en-14.7.0"), release("jp-15.0.0")]
+    rels = [release("en-15.6.1"), release("jp-15.7.2")]
     result = check_release.run(client(tmp, rels, zips), dry_run=True, out=out, work=tmp / "work")
     assert result["decision"] == "build" and not (tmp / "work").exists()
 

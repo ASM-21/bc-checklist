@@ -140,12 +140,13 @@ test("a dataset update that renames one unit and removes another keeps saved dat
 });
 
 test("the same unit can have a different form list per region", () => {
-  const kr = M.regionList(UNITS, "kr");
-  const diff = EN.units.find((u) => {
-    const k = kr.units.find((x) => x.unit_id === u.unit_id);
+  // Since bc-dataset reads form counts per region (its D-60), en and kr agree
+  // on every shared unit in the 15.6.1 data; en and jp do not.
+  const diff = UNITS.regions.filter((r) => r.region !== "en").some((other) => EN.units.some((u) => {
+    const k = other.units.find((x) => x.unit_id === u.unit_id);
     return k && k.forms.length !== u.forms.length;
-  });
-  assert.ok(diff, "the real en and kr lists differ for at least one unit");
+  }));
+  assert.ok(diff, "the real en list and another region's list differ for at least one unit");
 });
 
 test("filters", () => {

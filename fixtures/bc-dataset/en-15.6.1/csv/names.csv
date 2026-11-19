@@ -1,0 +1,88 @@
+region,game_version,lang,entity_type,unit_id,form,enemy_id,stage_id,name
+en,15.6.1,en,unit_form,0,0,,,Cat
+en,15.6.1,en,unit_form,0,1,,,Macho Cat
+en,15.6.1,en,unit_form,0,2,,,Mohawk Cat
+en,15.6.1,en,unit_form,1,0,,,Tank Cat
+en,15.6.1,en,unit_form,1,1,,,Wall Cat
+en,15.6.1,en,unit_form,1,2,,,Eraser Cat
+en,15.6.1,en,unit_form,2,0,,,Axe Cat
+en,15.6.1,en,unit_form,2,1,,,Brave Cat
+en,15.6.1,en,unit_form,2,2,,,Dark Cat
+en,15.6.1,en,unit_form,3,0,,,Gross Cat
+en,15.6.1,en,unit_form,3,1,,,Sexy Legs Cat
+en,15.6.1,en,unit_form,3,2,,,Macho Leg Cat
+en,15.6.1,en,unit_form,4,0,,,Cow Cat
+en,15.6.1,en,unit_form,4,1,,,Giraffe Cat
+en,15.6.1,en,unit_form,4,2,,,Lion Cat
+en,15.6.1,en,unit_form,5,0,,,Bird Cat
+en,15.6.1,en,unit_form,5,1,,,UFO Cat
+en,15.6.1,en,unit_form,5,2,,,The Flying Cat
+en,15.6.1,en,unit_form,6,0,,,Fish Cat
+en,15.6.1,en,unit_form,6,1,,,Whale Cat
+en,15.6.1,en,unit_form,6,2,,,Island Cat
+en,15.6.1,en,unit_form,7,0,,,Lizard Cat
+en,15.6.1,en,unit_form,7,1,,,Dragon Cat
+en,15.6.1,en,unit_form,7,2,,,King Dragon Cat
+en,15.6.1,en,unit_form,8,0,,,Titan Cat
+en,15.6.1,en,unit_form,8,1,,,Mythical Titan Cat
+en,15.6.1,en,unit_form,8,2,,,Jamiera Cat
+en,15.6.1,en,unit_form,9,0,,,Actress Cat
+en,15.6.1,en,unit_form,9,1,,,Mother Cat
+en,15.6.1,en,unit_form,9,2,,,Beefcake Cat
+en,15.6.1,en,unit_form,10,0,,,Kung Fu Cat
+en,15.6.1,en,unit_form,10,1,,,Drunken Master Cat
+en,15.6.1,en,unit_form,10,2,,,Dancer Cat
+en,15.6.1,en,unit_form,11,0,,,Mr.
+en,15.6.1,en,unit_form,11,1,,,Super Mr.
+en,15.6.1,en,unit_form,11,2,,,Hyper Mr.
+en,15.6.1,en,unit_form,12,0,,,Bondage Cat
+en,15.6.1,en,unit_form,12,1,,,Bondage CatNEO
+en,15.6.1,en,unit_form,12,2,,,Ultimate Bondage Cat
+en,15.6.1,en,unit_form,13,0,,,Dom Cat
+en,15.6.1,en,unit_form,13,1,,,Executioner
+en,15.6.1,en,unit_form,13,2,,,Dark Lazer
+en,15.6.1,en,unit_form,14,0,,,Cats in a Box
+en,15.6.1,en,unit_form,14,1,,,Cat Gang
+en,15.6.1,en,unit_form,14,2,,,Heavy Assault C.A.T.
+en,15.6.1,en,unit_form,15,0,,,Panties Cat
+en,15.6.1,en,unit_form,15,1,,,Leaf Cat
+en,15.6.1,en,unit_form,15,2,,,Lollycat
+en,15.6.1,en,unit_form,16,0,,,Moneko
+en,15.6.1,en,unit_form,16,1,,,Miss Moneko
+en,15.6.1,en,unit_form,16,2,,,Superstar Moneko
+en,15.6.1,en,unit_form,17,0,,,Tricycle Cat
+en,15.6.1,en,unit_form,17,1,,,Biker Cat
+en,15.6.1,en,unit_form,17,2,,,Unicycle Cat
+en,15.6.1,en,unit_form,18,0,,,Ninja Cat
+en,15.6.1,en,unit_form,18,1,,,Frog Ninja Cat
+en,15.6.1,en,unit_form,18,2,,,Flying Ninja Cat
+en,15.6.1,en,unit_form,19,0,,,Zombie Cat
+en,15.6.1,en,unit_form,19,1,,,Devil Cat
+en,15.6.1,en,unit_form,19,2,,,Skelecat
+en,15.6.1,en,unit_form,20,0,,,Samurai Cat
+en,15.6.1,en,unit_form,20,1,,,Knight Cat
+en,15.6.1,en,unit_form,20,2,,,Pastry Cat
+en,15.6.1,en,unit_form,21,0,,,Sumo Cat
+en,15.6.1,en,unit_form,21,1,,,Madame Sumo
+en,15.6.1,en,unit_form,21,2,,,Riceball Cat
+en,15.6.1,en,unit_form,22,0,,,Boogie Cat
+en,15.6.1,en,unit_form,22,1,,,Samba Cat
+en,15.6.1,en,unit_form,22,2,,,Gato Amigo
+en,15.6.1,en,unit_form,23,0,,,Skirt Cat
+en,15.6.1,en,unit_form,23,1,,,Tights Cat
+en,15.6.1,en,unit_form,23,2,,,Loincloth Cat
+en,15.6.1,en,unit_form,24,0,,,Valkyrie Cat
+en,15.6.1,en,unit_form,24,1,,,True Valkyrie Cat
+en,15.6.1,en,unit_form,24,2,,,Holy Valkyrie Cat
+en,15.6.1,en,unit_form,25,0,,,Bahamut Cat
+en,15.6.1,en,unit_form,25,1,,,Crazed Bahamut Cat
+en,15.6.1,en,unit_form,25,2,,,Awakened Bahamut Cat
+en,15.6.1,en,unit_form,26,0,,,Kerihime
+en,15.6.1,en,unit_form,26,1,,,Full color Kerihime
+en,15.6.1,en,unit_form,26,2,,,Bridal Princess Punt
+en,15.6.1,en,unit_form,27,0,,,Cat Princess
+en,15.6.1,en,unit_form,27,1,,,Cat Princess beauty
+en,15.6.1,en,unit_form,28,0,,,Capsule Cat
+en,15.6.1,en,unit_form,28,1,,,Cramped Cats
+en,15.6.1,en,unit_form,29,0,,,Masked Cat
+en,15.6.1,en,unit_form,29,1,,,Luchador Cat

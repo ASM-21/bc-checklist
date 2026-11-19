@@ -15,7 +15,7 @@ from src.refresh import build_units
 from src.refresh.contracts import ROOT, schema_errors
 
 FIX = ROOT / "fixtures" / "bc-dataset"
-EN, JP = FIX / "en-14.7.0", FIX / "jp-15.0.0"
+EN, JP = FIX / "en-15.6.1", FIX / "jp-15.7.2"
 COMMIT = "17e53266ed28a26d561f740e82436f2a8b1d763b"
 WHEN = "2026-10-22T21:45:53Z"
 
@@ -171,12 +171,12 @@ def test_untagged_snapshot_needs_commit():
 
 def test_mixed_tags_fail():
     with pytest.raises(build_units.GateError, match="every region"):
-        run([EN, JP], tags={"en": "en-14.7.0"})
+        run([EN, JP], tags={"en": "en-15.6.1"})
 
 
 def test_tags_are_joined_in_region_order():
-    units, prov = run([JP, EN], tags={"en": "en-14.7.0", "jp": "jp-15.0.0"}, commit=None)
-    assert units["dataset_tag"] == prov["tag"] == "en-14.7.0,jp-15.0.0"
+    units, prov = run([JP, EN], tags={"en": "en-15.6.1", "jp": "jp-15.7.2"}, commit=None)
+    assert units["dataset_tag"] == prov["tag"] == "en-15.6.1,jp-15.7.2"
 
 
 def test_change_gate():

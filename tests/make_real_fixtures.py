@@ -6,7 +6,7 @@ the registry rows for those tables, and rewrites _versions with the subset's
 row counts and hashes so the builder's hash gate can run on it. Run from the
 repo root:
 
-    python tests/make_real_fixtures.py path/to/bc-dataset-en-14.7.0.zip ...
+    python tests/make_real_fixtures.py path/to/bc-dataset-en-15.6.1.zip ...
 
 The rows are real bc-dataset output (see fixtures/bc-dataset/README.md); only
 the selection and the _versions rows are changed.

@@ -1,0 +1,5 @@
+region,game_version,table,rows,csv_sha256,source_name,source_repo,source_commit,source_folder,retrieved_utc,builder_version,schema_version
+en,15.6.1,_columns,42,4dc05ccb2d4e7de4218ede2a3786d46a6994e85d0fa41801a65071b28296cab7,"BCData (fieryhenry), Forgejo",https://git.battlecatsmodding.org/fieryhenry/BCData,8644713249966c10a880e056c2f3e58fe21cd4a3,15.6.1en,2026-11-12T00:05:11Z,0.1.0,1.3.3
+en,15.6.1,names,87,c0c3882a9451c05ebd76571fc65431f0f310f28ccea5cedd8a7d15509d9e011f,"BCData (fieryhenry), Forgejo",https://git.battlecatsmodding.org/fieryhenry/BCData,8644713249966c10a880e056c2f3e58fe21cd4a3,15.6.1en,2026-11-12T00:05:11Z,0.1.0,1.3.3
+en,15.6.1,unit_forms,87,43227059386a8b52e241c37be22a338c0728b53993d0c07a5907287bc121d1b7,"BCData (fieryhenry), Forgejo",https://git.battlecatsmodding.org/fieryhenry/BCData,8644713249966c10a880e056c2f3e58fe21cd4a3,15.6.1en,2026-11-12T00:05:11Z,0.1.0,1.3.3
+en,15.6.1,units,30,f547686582ecadf30ed7e51b8b0c3ff46c16357f0e442dbc36da46b942adddc9,"BCData (fieryhenry), Forgejo",https://git.battlecatsmodding.org/fieryhenry/BCData,8644713249966c10a880e056c2f3e58fe21cd4a3,15.6.1en,2026-11-12T00:05:11Z,0.1.0,1.3.3
