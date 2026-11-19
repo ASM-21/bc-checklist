@@ -166,4 +166,5 @@ details > summary { cursor: pointer; min-height: 2.5rem; display: flex; align-it
 .empty { color: var(--muted); padding: 1rem 0; }
 
 .foot { color: var(--muted); font-size: 0.85rem; padding-bottom: 2rem; border-top: 1px solid var(--line); margin-top: 2rem; }
+.foot .credit { overflow-wrap: anywhere; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

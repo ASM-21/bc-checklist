@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 
 import pytest
 import yaml
@@ -93,3 +94,18 @@ def test_independence_flags_equal_the_inputs_registry(region):
         row = reg[key]
         assert block["field_status"][field] == row["verification"], field
         assert block["independence_unproven"][field] == bool(row["independence_unproven"])
+
+
+CREDIT = ("game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) "
+          "which is hosted by fieryhenry (https://codeberg.org/fieryhenry)")
+
+
+def test_data_credit_is_where_the_data_is_shown_or_shipped():
+    # The credit fieryhenry asked for (docs/DECISIONS.md D54, bc-dataset D-57).
+    assert CREDIT in PROV["note"]
+    for name in ("README.md", "NOTICE"):
+        text = " ".join((ROOT / name).read_text(encoding="utf-8").split())
+        assert CREDIT in text, name
+    html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    footer = html[html.index("<footer"):html.index("</footer>")]
+    assert CREDIT in " ".join(re.sub(r"<[^>]+>", "", footer).split())

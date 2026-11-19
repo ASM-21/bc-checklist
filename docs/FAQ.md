@@ -32,7 +32,7 @@ The unit list comes from older game versions (shown in the app's footer and at t
 
 ## What happens to my ticks when the unit list is updated?
 
-New units appear as not owned. If a unit disappears from the list, your saved data for it is kept and shown under "Archived", never deleted. If it comes back, it is restored.
+New units appear as not owned. If a unit disappears from the list, your saved data for it is kept and shown under "Archived", never deleted. If it comes back, it is restored. If a unit loses a form you ticked, the tick is kept and named on that unit; it is not counted and not in `owned.json` while the list lacks that form. The app tells you what changed the first time it loads the new list.
 
 ## Can I import my owned-cats code from Battle Cats Rolls?
 

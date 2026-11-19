@@ -5,7 +5,8 @@ is accurate and passes its audit. The v1 scope is in docs/SPEC.md section 4.
 
 ## Now
 
-- Stage 3 audit by a fresh session.
+- A delta audit of the rebuild from live game data and the saved-progress
+  fixes (docs/AUDIT.md, "Post-audit changes").
 - Launch blockers in docs/LAUNCH_CHECKLIST.md: tagged bc-dataset releases
   instead of the snapshot, and phone checks.
 

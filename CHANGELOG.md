@@ -7,6 +7,34 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+### Changed (bc-dataset f48d1eb, live game data)
+
+- The unit list was rebuilt from bc-dataset snapshot f48d1eb, whose game
+  data is sourced from BCData on fieryhenry's Forgejo: EN, KR and TW 15.6.1
+  and JP 15.7.2 (before: 14.7.0, and JP 15.0.0). Units: EN 830 to 874, JP
+  837 to 870, KR 830 to 875, TW 830 to 874 (docs/DECISIONS.md D52).
+- Form counts now come from the picture book file, bounded by the stat
+  file's rows (bc-dataset D-60, D-66), so some units list fewer or more
+  forms: EN 714 and JP 202 now have 2; Heracrist (471) has 2 in EN, KR and
+  TW and 3 in JP.
+- Placeholder unit IDs are left out (bc-dataset D-61): 155 in every
+  region, 788 in EN, TW and JP, JP 497 to 500 and 740 to 745. Saved
+  entries for them are archived, not deleted.
+- The data credit for BCData is in the app footer, README, NOTICE and
+  site/data/PROVENANCE.json (D54).
+
+### Fixed (saved progress across a data change, D53)
+
+- A ticked form that a new unit list no longer has is named on its unit
+  and in the profile's notice, instead of disappearing from the screen.
+  It stays saved, as before.
+- Importing a backup says which units were archived and which ticked
+  forms the list lacks.
+- On load, the note for every changed profile is shown, not only the
+  last one.
+- The `owned.json` export says how many owned archived units it leaves
+  out.
+
 ### Fixed (Stage 3 audit, docs/AUDIT.md)
 
 - `owned.json` leaves out ticked forms the current unit list does not
@@ -44,7 +72,7 @@ Breaking changes to outputs or schemas happen only in major versions.
 - Installable and offline: service worker with a hashed version and a
   "Reload now" prompt; manifest and icon; strict Content-Security-Policy.
 - The unit list for en, jp, kr and tw from an unpublished bc-dataset
-  snapshot (17e5326 at first, now b584f08; to be replaced by tagged releases
+  snapshot (17e5326 at first, now f48d1eb; to be replaced by tagged releases
   before launch).
 - `src/refresh/build_units.py` (gated builder), `src/refresh/field_map.json`,
   `src/refresh/check_release.py` and the `refresh` and `pages` workflows.

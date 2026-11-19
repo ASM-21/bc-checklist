@@ -47,7 +47,7 @@
       "x-unit": null
     },
     "note": {
-      "description": "One plain sentence about the state of the data, shown to maintainers.",
+      "description": "Plain sentences about the state of the data, shown to maintainers, followed by the data credit for BCData.",
       "examples": [
         "No bc-dataset release has been vendored yet, so the unit list is empty."
       ],

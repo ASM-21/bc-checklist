@@ -57,6 +57,12 @@ TABLES = ("units", "unit_forms", "names", "_columns", "_versions")
 STATUSES = ("verified-in-game", "cross-checked", "single-source", "unverified")
 REGIONS = ("en", "jp", "kr", "tw")
 DEFAULT_REPO = "https://github.com/ASM-21/bc-dataset"
+# The credit fieryhenry asked for when he agreed to automated fetches and to
+# published releases (bc-dataset D-57, docs/DECISIONS.md D54). It travels with
+# the shipped unit list in PROVENANCE.json, and is in the site footer.
+DATA_CREDIT = ("Credit: game data sourced from BCData "
+               "(https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted "
+               "by fieryhenry (https://codeberg.org/fieryhenry).")
 
 
 class SourceError(Exception):
@@ -340,7 +346,7 @@ def build(sources: list[Path], *, repo: str, tags: dict[str, str], commit: str |
     text = dumps(units)
     note = ("Built from tagged bc-dataset releases." if joined else
             "Built from an unpublished bc-dataset snapshot, identified by its commit. "
-            "Replace it with a tagged release before launch.")
+            "Replace it with a tagged release before launch.") + " " + DATA_CREDIT
     prov = {"schema_version": current_version("provenance"), "source_repo": repo,
             "tag": joined, "source_commit": commit, "retrieved_utc": retrieved_utc,
             "inputs": sorted(inputs, key=lambda i: i["name"]),

@@ -108,7 +108,7 @@ Where site/data/units.json came from (CLAUDE.md section 2: source repo, tag, sha
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
 | `inputs` | array | yes | no | none | Every bc-dataset file used to build units.json, sorted by name. Empty while no release has been vendored. | `[]` |
-| `note` | string | yes | no | none | One plain sentence about the state of the data, shown to maintainers. | `"No bc-dataset release has been vendored yet, so the unit...` |
+| `note` | string | yes | no | none | Plain sentences about the state of the data, shown to maintainers, followed by the data credit for BCData. | `"No bc-dataset release has been vendored yet, so the unit...` |
 | `output_sha256` | string | yes | no | none | SHA-256 of site/data/units.json as written, lowercase hex. A test checks that it matches the file. | `"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b...` |
 | `retrieved_utc` | string or null | yes | yes | utc | When the release files were downloaded, ISO 8601 UTC with a Z suffix. Null while no release has been vendored. | `"2026-10-22T12:00:00Z"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. The schema's default is the current version. | `"1.0.0"` |

@@ -71,6 +71,9 @@ def test_builds_valid_output_from_real_fixtures():
     # Values straight from the fixture rows (bc-dataset units, unit_forms, names).
     assert cat["unit_id"] == 0 and cat["rarity_code"] == 0
     assert [f["name"] for f in cat["forms"]] == ["Cat", "Macho Cat", "Mohawk Cat"]
+    assert prov["note"].endswith(build_units.DATA_CREDIT)
+    tagged = run([EN], tags={"en": "en-15.6.1"}, commit=None)[1]
+    assert tagged["note"].endswith(build_units.DATA_CREDIT)
 
 
 def test_counts_match_the_fixture_tables():

@@ -3,7 +3,7 @@
 bc-checklist is a private, offline collection checklist for The Battle Cats (EN, JP, KR and TW): tick the cats and forms you own, note levels, keep a wishlist, and see what you are missing.
 It runs in your browser as an installable web app. Nothing is uploaded, and there is no account.
 
-<!-- caveat:stale-data -->**Data status:** the unit list is <!-- claim:units-data-version -->unpublished bc-dataset snapshot f48d1eb<!-- /claim -->, from game versions <!-- claim:units-region-versions -->en 15.6.1, jp 15.7.2, kr 15.6.1, tw 15.6.1<!-- /claim -->. Those versions are old, so cats added to the game since then are missing. The list is not yet from a published bc-dataset release; that must change before launch.
+<!-- caveat:stale-data -->**Data status:** the unit list is <!-- claim:units-data-version -->unpublished bc-dataset snapshot f48d1eb<!-- /claim -->, from game versions <!-- claim:units-region-versions -->en 15.6.1, jp 15.7.2, kr 15.6.1, tw 15.6.1<!-- /claim -->. These are the newest versions in BCData when bc-dataset last fetched it; cats the game adds later are missing until the list is refreshed. The list is not yet from a published bc-dataset release; that must change before launch.
 
 > This tool never asks for your transfer code or confirmation code. Never enter them anywhere.
 
@@ -91,7 +91,8 @@ Every field of every file: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md), g
 - **How do I back up, or move to another phone?** Use "Export backup", copy the file, and "Import a backup file" on the other device.
 - **Why does my count not match the Cat Guide?** The data has no Cat Guide flag yet, so every listed unit counts.
 - **Why are rarities numbers?** The data has no rarity names yet.
-- **Why are new cats missing?** The data is from an old game version (see "Data status" above).
+- **Why is a new cat missing?** The list is from the game versions in "Data status" above. A cat added after that appears when the list is refreshed from a newer bc-dataset release.
+- **A form I ticked is no longer shown. Is it lost?** No. A data update can change how many forms a unit has. Your tick stays saved and is named on that unit; it is in backups and CSV exports, but not counted and not in `owned.json`.
 
 More, including why there are no icons: [docs/FAQ.md](docs/FAQ.md). Privacy in plain words: [docs/PRIVACY.md](docs/PRIVACY.md).
 
@@ -101,7 +102,7 @@ Use the "Report a wrong value" issue form: game version, region, what the game o
 
 ## Credits, license and non-affiliation
 
-- Unit data: bc-dataset (this suite), built from [BCData by fieryhenry](https://github.com/fieryhenry/BCData) (GitHub copy at commit ce139aa).
+- Unit data: bc-dataset (this suite); game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry).
 - Column meanings: bc-dataset takes them from [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common), compares its values with [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) as a consistency check, and read the nyanko data crate for understanding; this repo's Stage 1 also read Battle Cats Ultimate and [tbcml](https://github.com/fieryhenry/tbcml). No code was copied. Licences: [NOTICE](NOTICE).
 
 Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)).
