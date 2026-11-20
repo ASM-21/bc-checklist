@@ -239,8 +239,12 @@ function profileSection(profile) {
       h("p", {}, "Make a profile for each game account you want to track, for example one for EN and one for JP. You can also import a backup file you exported before."),
       newProfileForm(true));
   }
+  const label = (p) => `${p.name} (${p.region.toUpperCase()})`;
+  // A long name is cut short in the closed picker on a phone; the title and
+  // the options keep it whole.
   const select = h("select", {
     id: "profile-select",
+    title: profile ? label(profile) : null,
     dataset: { key: "profile-select" },
     onchange: (e) => guarded(async () => {
       await ui.store.saveSettings({ active_profile_id: e.target.value });
@@ -248,7 +252,7 @@ function profileSection(profile) {
       ui.open.clear();
       render();
     }),
-  }, profiles.map((p) => h("option", { value: p.profile_id, selected: profile && p.profile_id === profile.profile_id }, `${p.name} (${p.region.toUpperCase()})`)));
+  }, profiles.map((p) => h("option", { value: p.profile_id, selected: profile && p.profile_id === profile.profile_id }, label(p))));
   if (!profile) {
     queueMicrotask(() => guarded(async () => {
       await ui.store.saveSettings({ active_profile_id: profiles[0].profile_id });

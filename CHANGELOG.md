@@ -23,6 +23,12 @@ Breaking changes to outputs or schemas happen only in major versions.
 - The data credit for BCData is in the app footer, README, NOTICE and
   site/data/PROVENANCE.json (D54).
 
+### Fixed (layout, D56)
+
+- A long profile name no longer makes the page scroll sideways on a phone.
+  The picker cuts the name short and shows it in full as its title and in
+  its options.
+
 ### Fixed (saved progress across a data change, D53)
 
 - A ticked form that a new unit list no longer has is named on its unit

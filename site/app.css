@@ -121,9 +121,13 @@ select, input[type="text"], input[type="number"], input[type="search"], textarea
 }
 textarea { width: 100%; min-height: 4.5rem; }
 label { display: inline-flex; align-items: center; gap: 0.4rem; }
-.field { display: flex; flex-direction: column; gap: 0.25rem; margin: 0.4rem 0; }
+.field { display: flex; flex-direction: column; gap: 0.25rem; margin: 0.4rem 0; min-width: 0; max-width: 100%; }
 .field > span { font-size: 0.9rem; color: var(--muted); }
 .row-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; }
+/* A flex item is at least as wide as its content unless min-width is 0, so a
+   select with a long option (a long profile name) could widen the page. */
+.row-wrap > * { min-width: 0; max-width: 100%; }
+select { text-overflow: ellipsis; }
 .hint { font-size: 0.85rem; color: var(--muted); margin: 0.2rem 0; }
 .status { font-size: 0.8rem; color: var(--muted); }
 
