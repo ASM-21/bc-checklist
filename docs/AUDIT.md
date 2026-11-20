@@ -1,3 +1,35 @@
+# Post-audit changes (after the delta audit)
+
+Made after the delta audit below, whose last audited commit is ce4c197 (the commit that added that audit's section). None of these has been audited. Open blockers B1 and B2 stay open: B1 needs tagged bc-dataset releases (the data is now current, but still an unpublished snapshot), and B2 is Andrew's phone check.
+
+| Commit | By | Change | Decision |
+|---|---|---|---|
+| bbb10e8 | orchestrator | docs/inputs/bc-dataset copied from bc-dataset f48d1eb: live game data, EN, KR and TW 15.6.1 and JP 15.7.2 (before: 14.7.0, and JP 15.0.0) | none (inputs) |
+| 07f536b | builder | site/data/units.json and PROVENANCE.json rebuilt with build_units.py from the dev-only zips; service worker VERSION bumped; real fixtures remade (fixtures/bc-dataset/en-15.6.1, jp-15.7.2) and tests pointed at them; claim markers rewritten by `make claims` | D52, D55 |
+| 6fb46f6 | builder | Saved progress across a data change: ticked forms the list lacks are named on the unit and in the data notice; import and load say what changed for every profile; owned.json counts owned archived units it leaves out; a backup made on the old list (fixtures/saves/) with tests | D53 |
+| 5006179 | builder | BCData credit in the app footer, README, NOTICE and the PROVENANCE.json note (written by build_units.py); docs updated for the new data version, form rule and placeholder rule | D54 |
+| the commit that adds this section | builder | This list, and the matching list and resume prompt in docs/PROGRESS.md | none |
+
+Counts before (bc-dataset b584f08) and after (f48d1eb), from site/data/units.json:
+
+| Region | Game version | Units | Forms | Units with no name |
+|---|---|---|---|---|
+| en | 14.7.0 to 15.6.1 | 830 to 874 | 2062 to 2155 | 114 to 119 |
+| jp | 15.0.0 to 15.7.2 | 837 to 870 | 2080 to 2153 | 36 to 30 |
+| kr | 14.7.0 to 15.6.1 | 830 to 875 | 2063 to 2157 | 99 to 104 |
+| tw | 14.7.0 to 15.6.1 | 830 to 874 | 2062 to 2154 | 90 to 95 |
+
+Upstream changes checked in the rebuilt list (D52): placeholder IDs left out, 155 everywhere, 788 in en, tw and jp (kr keeps it), jp 497 to 500 and 740 to 745; en 714 and jp 202 at 2 forms; Heracrist 471 at 2 forms in en, kr and tw and 3 in jp; en 76 form 2 "Divine Thundia β" and en 324 form 1 "Cleanerbot Cat"; 45 or 46 new units per region; plus-level caps raised on 23 units per region, none lowered; no rarity code or level cap changed; every status still `single-source`.
+
+Builder checks (not an audit): `make verify` and `make ship-check` pass from a fresh clone of 5006179 (pytest 303 passed, 2 skipped; node --test 84 pass; claims ok, 52 markers, 8 caveats). A browser check (Playwright, Chromium, 360x740) imported the old-list backup (fixtures/saves/) into the site as committed at ce4c197, then served this site at the same address: (A) load with no service worker: one note per changed profile, nothing repeated on the next load, forms the list lacks named on the unit; (B) import into the new site: the same notes; (C) installed copy: the old cached code runs once with the new list, then "Reload now" swaps the cache and the new code shows the notice; offline reload works. In every run the exported backup kept every saved value, and no request went to another origin. The scripts read only repo files and stayed in the session scratch folder.
+
+Found, not fixed (for the delta audit):
+
+- **Profile picker wider than a phone.** The profile select grows to its longest option; with the fixture's 38-character profile names it is 371 px wide on a 360 px screen, so the page scrolls sideways. Same on the site at ce4c197; names may be 60 characters. Not caused by this change; a likely fix is `max-width: 100%` on select. Worth checking in B2.
+- **Old installed copies, first load.** Until the player presses "Reload now", the cached old app code runs with the new list (data is fetched network first). It archives units correctly but shows only the last profile's note and nothing about forms; the new code then shows the forms in its notice. No data is lost.
+- **Odd upstream name, not new.** Unit 673 has one form in every region, named ネコチーター (Japanese) in the en, kr and tw data as well; the old list had the same name with 3 forms. Reported, not changed (bc-dataset owns names).
+- d10 from the delta audit: the registry-based status cells now match the list, because bbb10e8 recopied the inputs with the data. The design gap stays.
+
 # Delta audit: post-audit changes
 
 Run by a fresh Claude session that neither built nor first audited this repo, on 2026-11-05 and 2026-11-06 (UTC), in a cloud sandbox behind an egress proxy. Scope: every commit from 3c6c89e (end of the Stage 3 audit) to b14d04c: 740a246, 3d68b08, 0159a45, 6f5cfb3, 38ca455, e3acc9b, 0cda068, 8103de4, 2fece4b, a7871da, b14d04c. The builder's claims about them were treated as unverified; docs/DECISIONS.md and docs/PROGRESS.md were read only after the code, data and docs checks. Fixes: 4512e51, 1b68d2c, 01c8e90, plus the commit that adds this section (the commit after 01c8e90).
