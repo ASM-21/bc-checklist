@@ -8,7 +8,9 @@ Made after the delta audit below, whose last audited commit is ce4c197 (the comm
 | 07f536b | builder | site/data/units.json and PROVENANCE.json rebuilt with build_units.py from the dev-only zips; service worker VERSION bumped; real fixtures remade (fixtures/bc-dataset/en-15.6.1, jp-15.7.2) and tests pointed at them; claim markers rewritten by `make claims` | D52, D55 |
 | 6fb46f6 | builder | Saved progress across a data change: ticked forms the list lacks are named on the unit and in the data notice; import and load say what changed for every profile; owned.json counts owned archived units it leaves out; a backup made on the old list (fixtures/saves/) with tests | D53 |
 | 5006179 | builder | BCData credit in the app footer, README, NOTICE and the PROVENANCE.json note (written by build_units.py); docs updated for the new data version, form rule and placeholder rule | D54 |
-| the commit that adds this section | builder | This list, and the matching list and resume prompt in docs/PROGRESS.md | none |
+| d5d76bf | builder | This list, and the matching list and resume prompt in docs/PROGRESS.md | none |
+| f806605 | builder | Fixed the profile picker that widened the page at 360 px (found below): `.field` and `.row-wrap` children may shrink; the picker's title and options keep the full name; tests/js/layout.test.js in headless Chromium, failing on the old CSS, skipped where Playwright is not installed | D56 |
+| the commit that adds these two rows | builder | docs/ACCURACY.md: names are shown as each region's game files hold them, unit 673 as the example; these rows and docs/PROGRESS.md | D57 |
 
 Counts before (bc-dataset b584f08) and after (f48d1eb), from site/data/units.json:
 
@@ -23,11 +25,11 @@ Upstream changes checked in the rebuilt list (D52): placeholder IDs left out, 15
 
 Builder checks (not an audit): `make verify` and `make ship-check` pass from a fresh clone of 5006179 (pytest 303 passed, 2 skipped; node --test 84 pass; claims ok, 52 markers, 8 caveats). A browser check (Playwright, Chromium, 360x740) imported the old-list backup (fixtures/saves/) into the site as committed at ce4c197, then served this site at the same address: (A) load with no service worker: one note per changed profile, nothing repeated on the next load, forms the list lacks named on the unit; (B) import into the new site: the same notes; (C) installed copy: the old cached code runs once with the new list, then "Reload now" swaps the cache and the new code shows the notice; offline reload works. In every run the exported backup kept every saved value, and no request went to another origin. The scripts read only repo files and stayed in the session scratch folder.
 
-Found, not fixed (for the delta audit):
+Found by the builder's checks (for the delta audit):
 
-- **Profile picker wider than a phone.** The profile select grows to its longest option; with the fixture's 38-character profile names it is 371 px wide on a 360 px screen, so the page scrolls sideways. Same on the site at ce4c197; names may be 60 characters. Not caused by this change; a likely fix is `max-width: 100%` on select. Worth checking in B2.
+- **Profile picker wider than a phone. Fixed in f806605 (D56).** The profile select grew to its longest option; with the fixture's 38-character profile names it is 371 px wide on a 360 px screen, so the page scrolls sideways. Same on the site at ce4c197; names may be 60 characters. Not caused by this change. The fix lets the picker's field shrink (`min-width: 0`); tests/js/layout.test.js checks 360 px with two 60-character names.
 - **Old installed copies, first load.** Until the player presses "Reload now", the cached old app code runs with the new list (data is fetched network first). It archives units correctly but shows only the last profile's note and nothing about forms; the new code then shows the forms in its notice. No data is lost.
-- **Odd upstream name, not new.** Unit 673 has one form in every region, named ネコチーター (Japanese) in the en, kr and tw data as well; the old list had the same name with 3 forms. Reported, not changed (bc-dataset owns names).
+- **Odd upstream name, not new. Explained (D57).** Unit 673 has one form in every region, named ネコチーター (Japanese) in the en, kr and tw data as well; the old list had the same name with 3 forms. The suite orchestrator found the name in the EN game file itself (BCData 14.4.0en resLocal/Unit_Explanation674_en.csv), so the data is right as it is; docs/ACCURACY.md says names are shown as each region's files hold them.
 - d10 from the delta audit: the registry-based status cells now match the list, because bbb10e8 recopied the inputs with the data. The design gap stays.
 
 # Delta audit: post-audit changes
