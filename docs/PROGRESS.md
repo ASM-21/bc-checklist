@@ -3,7 +3,7 @@ Status: STAGE 3 COMPLETE
 # Progress: bc-checklist
 
 - Post-audit changes (2026-11-01, 2026-11-05): cross-checked* carried from bc-dataset, unit list rebuilt from bc-dataset 04eb5bc, plus_level decision, NOTICE and claim fixes; listed at the end of docs/AUDIT.md. Then (D49) battlecatsinfo counted as one source with BCU, unit list rebuilt from bc-dataset b584f08, every status single-source. Delta audit of 3c6c89e..b14d04c done on 2026-11-06 (docs/AUDIT.md, top section): changes sound, 10 minor (7 fixed in 4512e51, 1b68d2c, 01c8e90; 3 open), 3 nits; ship verdict unchanged, B1 and B2 still open.
-- Post-audit changes after the delta audit (2026-11-19 and 2026-11-20; last audited commit ce4c197), not audited yet, listed at the top of docs/AUDIT.md:
+- Post-audit changes after the delta audit (2026-11-19 and 2026-11-20; ce4c197..578e6ff), audited by delta audit 2 on 2026-11-20 and 2026-11-25 (docs/AUDIT.md, top section): changes sound; minor 3 (all fixed in docs: 54aabf4, c35bb1f, 8996506), nits 3 (1 fixed in a486c85, 2 open); ship verdict unchanged, B1 and B2 still open. The changes, listed in docs/AUDIT.md under "Post-audit changes (after the delta audit)":
   - bbb10e8 (orchestrator): bc-dataset inputs copied from f48d1eb, live game data (EN, KR, TW 15.6.1; JP 15.7.2).
   - 07f536b: unit list rebuilt from those zips with build_units.py (en 830 to 874 units, jp 837 to 870, kr 830 to 875, tw 830 to 874); service worker VERSION bumped; real fixtures remade (D52, D55).
   - 6fb46f6: saved progress across a data change; four silent spots fixed and tested with a backup made on the old list (D53).
@@ -14,7 +14,7 @@ Status: STAGE 3 COMPLETE
   - `make verify` and `make ship-check` pass from a fresh clone.
 - Stage: 2 (build), complete on 2026-10-23. M1 to M4 done; `make verify` and `make ship-check` pass, also from a fresh clone.
 - Stage 3 (audit), complete on 2026-10-30: docs/AUDIT.md. Verdict: do not ship yet; ship after the launch blockers below. 2 blockers (need bc-dataset and a phone), 3 major (1 fixed, 1 fixed in docs with a decision left, 1 open by design), 7 minor (3 fixed). Fixes ee6bf46 to 247fa35, each with a test.
-- Next: a delta audit of the post-audit changes (resume prompt below); then Andrew's decisions in docs/AUDIT.md ("Needs a human") and the launch steps.
+- Next: Andrew's items in docs/AUDIT.md (delta audit 2, E12) and the launch steps: B1 with bc-dataset releases built from a fresh BCData fetch (the list is one minor version behind the game, Q7), then B2 on real phones.
 - Final report: docs/STAGE2_REPORT.md. Self-check (not the audit): docs/SELF_CHECK.md.
 
 ## Done
@@ -28,7 +28,7 @@ Status: STAGE 3 COMPLETE
 
 ## Launch blockers (docs/LAUNCH_CHECKLIST.md)
 
-1. Replace the unpublished snapshot with tagged bc-dataset releases (refresh workflow pull request). The data itself is now current (bc-dataset f48d1eb); the tag is still missing, so B1 stays open.
+1. Replace the unpublished snapshot with tagged bc-dataset releases (refresh workflow pull request), built from a fresh BCData fetch: the data is live BCData (bc-dataset f48d1eb) but already one minor version behind the game per the wiki (Q7), and the tag is still missing, so B1 stays open.
 2. Phone checks (docs/HUMAN_VERIFICATION.md steps 1 and 2).
 
 ## Open (docs/OPEN_QUESTIONS.md)
@@ -39,6 +39,4 @@ Status: STAGE 3 COMPLETE
 
 ## Resume prompt
 
-Delta audit: "bc-checklist, delta audit of the post-audit changes ce4c197..HEAD (bbb10e8, 07f536b, 6fb46f6, 5006179, d5d76bf, f806605 and the commit after it). You did not build these. Read CLAUDE.md, then docs/AUDIT.md (top section: the list and the builder's checks, which are claims to re-check, not results), and read docs/DECISIONS.md D52 to D57 and docs/PROGRESS.md only after your own checks. Re-derive at least 20 seeded random records of site/data/units.json from the dev-only bc-dataset zips named in docs/inputs/bc-dataset/PROVENANCE.json (sha256 there); check the before and after counts and the upstream changes D52 lists (placeholders, form counts, renames); try to break the saved-progress handling with backups made on the old list (fixtures/saves/, tests/js/saves.test.js) in Node and in a browser at 360 px; check that the BCData credit is where the data is shown or shipped; run make verify and make ship-check from a fresh clone. Fix clear defects in place with a test, record findings at the top of docs/AUDIT.md, keep the Status line of docs/PROGRESS.md, and leave B1 and B2 open."
-
-After that: "bc-checklist after the audits: read CLAUDE.md, docs/PROGRESS.md and docs/AUDIT.md. When bc-dataset has tagged releases, run the refresh workflow, check its pull request against docs/FIRST_RUN_CHECKLIST.md, and rerun make verify and make ship-check."
+"bc-checklist after the audits: read CLAUDE.md, docs/PROGRESS.md and docs/AUDIT.md (top section, delta audit 2). When bc-dataset has tagged releases built from a fresh BCData fetch, run the refresh workflow, check its pull request against docs/FIRST_RUN_CHECKLIST.md item 0, and rerun make verify and make ship-check. Any change after 578e6ff plus the delta audit 2 commits is unaudited; list it at the top of docs/AUDIT.md with its decision."

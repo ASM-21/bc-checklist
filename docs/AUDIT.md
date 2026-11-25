@@ -1,3 +1,208 @@
+# Delta audit 2: ce4c197..HEAD (live data)
+
+Run by a fresh Claude session that neither built this repo nor ran its earlier audits, on 2026-11-20 and 2026-11-25 (UTC), in a cloud sandbox behind an egress proxy. Scope: every commit after ce4c197 up to 578e6ff: bbb10e8 (orchestrator input copy), 07f536b, 6fb46f6, 5006179, d5d76bf, f806605 and 578e6ff. The builder's account in the next section ("Post-audit changes (after the delta audit)") was treated as claims, and docs/DECISIONS.md and docs/PROGRESS.md were read only after the code, data, browser and docs checks. Fixes: 54aabf4, c35bb1f, 8996506, a486c85, plus the commit that adds this section. Audit scripts (seeded sampler, re-derivation against the zips and the raw BCData copy, saves made by the ce4c197 code, Playwright runs) stayed in the session scratch folder, not committed, because the re-derivation reads raw game files.
+
+## Summary
+
+Verdict on the changes: **sound; keep them.** The unit list is exactly what the repo's own refresh pipeline makes from bc-dataset's dev-only zips (byte for byte, units.json and PROVENANCE.json), nothing is hand-edited, and 54 re-derived records match the zips' tables, and agree with the raw BCData copy except where the game changed after that copy's versions. Saved progress survives the data change in Node and in headless Chromium: loading, importing and exporting a backup made by the ce4c197 app on the ce4c197 list keeps every saved value in all four regions, archives the placeholder units, names every ticked form the new list lacks, and refuses each corrupted file without touching saved data. An installed copy picks up the new list, offers "Reload now", and keeps working offline before and after the update. The 360 px fix holds, and its test fails on the old CSS. The defects found were in docs (all fixed). **The ship verdict does not change: do not ship yet. B1 (tagged bc-dataset releases from current data) and B2 (phone checks) still stand.**
+
+Counts by severity: blocker 0 new (B1 and B2 carried over, both open), major 0, minor 3 (3 fixed), nit 3 (1 fixed, 2 open).
+
+Top risks:
+
+1. The list is already behind the game. The wiki dates version 15.7 internationally to 2026-10-27 and 16.0 in Japan to 2026-11-09 (suite orchestrator's reading of Game_Updates, revision 516670), so the 15.6.1 and 15.7.2 list lacks one minor version of cats in every region. B1's tagged releases must come from a fresh BCData fetch (minor e2, now in the launch checklist).
+2. Completion still counts every listed unit (M3 from the first audit, open by design): EN counts 874 units, while the Cat Guide flag at EN 14.7.0 marks 708 of the 824 listed units that version has. A player who owns every Cat Guide cat sees roughly 85% to 87%.
+3. Every game fact still rests on one origin and one reading (all `single-source`): the form list is bc-dataset's picture-book rule (D-60, D-66) and the left-out placeholder units are its D-61 default, which awaits Andrew upstream. Neither has been checked in game.
+
+Needs a human: B1 (tagged releases, from a fresh fetch); B2 (docs/HUMAN_VERIFICATION.md steps 1, 2 and 7 on real phones); bc-dataset D-61 (placeholders left out) is Andrew's call in bc-dataset; the open items carried from the earlier audits (d9 issue 50 wording, Q12 name search, m7 checkbox size, step 4 form counts in game).
+
+## E1. Fresh clone: make verify and make ship-check
+
+| Clone of | `make verify` | `make ship-check` |
+|---|---|---|
+| 578e6ff (scope head) | pass: ruff clean; pytest 303 passed, 2 skipped (both bc-template only); node --test 85 pass, 0 skipped (the 360 px layout test ran: Playwright is installed here); schemas ok (6 schemas, 22 data files; warning that tests/golden has no cases); data dictionary current; claims ok (52 markers, 8 caveats); examples ok (5 commands); site offline check ok; social preview ok | pass ("ready to ship") |
+| the commit that adds this section | see E10 | see E10 |
+
+No failures.
+
+## E2. Each change checked
+
+| Commit | Claim | Checked | Test | Result |
+|---|---|---|---|---|
+| bbb10e8 | Orchestrator copy of bc-dataset f48d1eb inputs | All 141 files match the sha256 in docs/inputs/bc-dataset/PROVENANCE.json, none extra or missing; the four dev zips match their SHA256SUMS and the sha256 in PROVENANCE.json and LATEST.json | none needed (inputs) | holds |
+| 07f536b | units.json and PROVENANCE.json rebuilt with build_units.py from the zips; fixtures remade; tests pointed at them | Ran `python -m src.refresh.build_units` on the four zips with the commit and retrieved_utc from PROVENANCE.json: both files are byte-identical to the committed ones. Again with ce4c197's units.json in the output folder: every gate passes; change notes en +46 / -2, jp +45 / -12 (1.4%, under the 2% gate), kr +46 / -1, tw +46 / -2. tests/make_real_fixtures.py on the en and jp zips gives the committed fixtures exactly. Test edits only follow the fixture rename, except D55 (below) | tests/test_build_units.py, tests/test_check_release.py, tests/test_units_data.py | holds |
+| 07f536b, 5006179, f806605 | Service worker VERSION bumped | VERSION equals src/site_version.py's hash of site/ (test); the old installed copy updates in Chromium (E5) | tests/test_site.py (site_version) | holds |
+| 6fb46f6 | Saved progress across a data change: hidden forms named, import notes, one note per profile, owned.json counts owned archived units | Code read; tests/make_old_save.mjs remakes fixtures/saves/ byte for byte with both the ce4c197 and the current model.js; 4 of the 6 tests in tests/js/saves.test.js fail with ce4c197's model.js, as D53 says; browser runs in E5 with my own saves made by the ce4c197 code | tests/js/saves.test.js, tests/test_site.py::test_old_save_exports_match_the_schemas | holds |
+| 5006179 | BCData credit in footer, README, NOTICE, PROVENANCE.json; docs for the new data | Credit present in all four plus ACCURACY, in fieryhenry's words (E7); build_units.py writes it; docs checked in E8 | tests/test_units_data.py::test_data_credit_is_where_the_data_is_shown_or_shipped, tests/test_build_units.py | holds; one stale evidence pointer in ACCURACY (e1, fixed) |
+| d5d76bf, 578e6ff | AUDIT.md and PROGRESS.md lists; D57 note on unit 673 | Commit ids and descriptions match the commits. Unit 673's name ネコチーター is in BCData's EN file in the GitHub copy at 14.4.0 (commit 76b2f1d) and 14.7.0; its picture book row gives cell 0 = 0 (not in the Cat Guide) and 1 form, with stats of 1 HP and 9999 range, so 1 form follows from the rule | none needed | holds |
+| f806605 | Long profile names no longer widen the page at 360 px | With the CSS and main.js of 5006179, tests/js/layout.test.js fails ("page is 643 px wide on a 360 px screen"); with f806605 it passes. Browser runs in E6 | tests/js/layout.test.js | holds; CI skips it (n4) |
+
+## E3. Records re-derived
+
+Sources: the four dev-only zips (csv/units.csv, unit_forms.csv, names.csv) and the raw BCData GitHub copy at ce139aac2d644ecca895e90fc1151f8f1729ae74 (folders 14.7.0en, 14.7.0kr, 14.7.0tw, 15.0.0jp; partial clone by git into the session scratch folder, only the files for the sample). Rules reimplemented for this check from bc-dataset's ID_SCHEME.md, not from its code: unitbuy.csv row = unit_id, index 13 rarity, 50 level cap, 51 plus cap; forms = cell 2 of the unit's nyankoPictureBookData.csv row (unitbuy fallback when there is no row), never more than the stat file's rows; names = first field of each line of Unit_Explanation{N}_{lang}.csv, dropping empty, digit-only, NNN-k placeholder and repeated names; placeholder = each listed form's stat row equals the Cat's (unit001.csv) on the Cat's columns, and no name.
+
+Sampling: Python `random.Random(20261120).sample` of 20 (region, unit_id) pairs over all four regions of site/data/units.json at 578e6ff; `random.Random(20261121).sample` of 5 pairs among units added since ce4c197's list (en 874 was also in the first draw); plus the named cases 76, 155, 324, 471, 714 and 788 in every region, jp 202 and jp 740 to 745. Seeds **20261120** and **20261121**. 54 records in all.
+
+Result: **54 of 54 equal the zip tables** on rarity code, both caps, form count and every form name (and absent units are absent from both). 46 records exist in the raw copy: all 13 absent ones (155 in every region, 788 in en, jp and tw, jp 740 to 745) are placeholders there by the rule above (kr 788 is not: it has Stealth Cat's own stats and names, and the list keeps it); of the 33 listed ones, 28 equal the raw files on every field and 5 differ only where the game changed after 14.7.0 or 15.0.0: three plus caps raised (jp 635 20 to 25, kr 652 50 to 55, jp 202 25 to 30) and two EN renames (76 forms 2 and 3 gained "β", 324 form 1 "Zamboney Cat" to "Cleanerbot Cat"; both match the wiki per the orchestrator's 2026-11-11 spot check). The 8 units added after the raw copy (en 874, jp 848, 862, 876, 880, kr 873, tw 848, 873) are checked against the zips only. As before, this checks the list against its upstream, not against the game; the live BCData files behind the zips were not reachable here.
+
+| Draw | Region | unit_id | List (rarity; level + plus cap; forms; names) | Zip tables | Raw BCData copy | Result |
+|---|---|---|---|---|---|---|
+| random | en | 435 | 4; 60+70; 2; Li'l Valkyrie; Wind Dancer Valkyrie | equal | equal on every field | match |
+| random | en | 518 | 2; 50+0; 2; Akuma Giraffe; Akuma Lion | equal | equal on every field | match |
+| random | en | 549 | 4; 60+70; 2; The 6th Angel; 6th Angel Cat | equal | equal on every field | match |
+| random | en | 570 | 4; 60+70; 3; Skull Rider Vars; Nightmare King Vars; Halloween Knight Vars | equal | equal on every field | match |
+| random | en | 874 | 4; 60+70; 2; (no name); (no name) | equal | not in the copy (added later) | match (tables) |
+| random | jp | 17 | 1; 50+0; 3; ネコリンリン; ネコワイルド; イチリンリン | equal | equal on every field | match |
+| random | jp | 329 | 2; 50+0; 3; ネコエッグ; ネコエッグ２; ネコエッグ３ | equal | equal on every field | match |
+| random | jp | 391 | 3; 50+70; 3; 橘みずき; 橘みずきCC; 野球マン２号CC | equal | equal on every field | match |
+| random | jp | 481 | 5; 50+9; 2; 超越科学者ヘヴン博士; 時空科学者アビス博士 | equal | equal on every field | match |
+| random | jp | 635 | 1; 50+25; 2; 100万ドルのネコ; 1億ドルのネコ | equal | plus cap 20 at the older version | match (version change) |
+| random | jp | 714 | 4; 60+70; 2; 波打ち際の冒険家カンナ; 大海原のダイバーカンナ | equal | equal on every field | match |
+| random | jp | 848 | 2; 50+0; 2; ネコ炭治郎; ネコ炭治郎CC | equal | not in the copy (added later) | match (tables) |
+| random | jp | 876 | 4; 60+0; 1; (no name) | equal | not in the copy (added later) | match (tables) |
+| random | kr | 72 | 4; 60+70; 3; 백호; 분노의 백호; 진노의 백호 | equal | equal on every field | match |
+| random | kr | 169 | 4; 60+70; 3; 쿠비루가; 쿠비란파사란; E・쿠비란파사란 | equal | equal on every field | match |
+| random | kr | 383 | 1; 50+0; 3; 수수께끼의 가면 우라라; 고양이 가면 우라라; 고양이 가면신 우라라 | equal | equal on every field | match |
+| random | kr | 652 | 1; 1+55; 2; 고양이 칠판지우개; 고양이 칠판대장 | equal | plus cap 50 at the older version | match (version change) |
+| random | tw | 295 | 2; 50+80; 2; 小焰貓; 魔法少女小焰貓 | equal | equal on every field | match |
+| random | tw | 326 | 4; 60+70; 2; 莫比烏斯; 奇蹟調和莫比烏斯 | equal | equal on every field | match |
+| random | tw | 873 | 4; 60+70; 2; 搖滾俏喵; 搖滾明星俏喵 | equal | not in the copy (added later) | match (tables) |
+| added | jp | 862 | 4; 60+70; 2; 婚礼・服部半蔵; 新郎・服部半蔵 | equal | not in the copy (added later) | match (tables) |
+| added | jp | 880 | 4; 60+70; 2; 志々雄真実; 志々雄真実CC | equal | not in the copy (added later) | match (tables) |
+| added | kr | 873 | 4; 60+70; 2; 록 꼬꼬미; 록 스타 꼬꼬미 | equal | not in the copy (added later) | match (tables) |
+| added | tw | 848 | 2; 50+0; 2; 炭治郎貓; 炭治郎貓CC | equal | not in the copy (added later) | match (tables) |
+| named | en | 76 | 4; 60+70; 4; Thundia; Thundia, type β; Divine Thundia β; Ultimate Thundia β | equal | older name form 2 "Divine Thundia", form 3 "Ultimate Thundia" | match (version change) |
+| named | jp | 76 | 4; 60+70; 4; 雷神のサンディア; 雷神のサンディアβ; 迅雷神のサンディアβ; アルティメットサンディアβ | equal | equal on every field | match |
+| named | kr | 76 | 4; 60+70; 4; 번개의 신・산디아; 번개의 신・산디아β; 천둥의 신・산디아β; 얼티밋・산디아β | equal | equal on every field | match |
+| named | tw | 76 | 4; 60+70; 4; 雷神珊迪亞; 雷神珊迪亞β; 迅雷神珊迪亞β; 究極珊迪亞β | equal | equal on every field | match |
+| named | en | 155 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | jp | 155 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | kr | 155 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | tw | 155 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | en | 324 | 2; 50+0; 3; Curling Cat; Cleanerbot Cat; Green Shell Cat | equal | older name form 1 "Zamboney Cat" | match (version change) |
+| named | jp | 324 | 2; 50+0; 3; ネコストーン; ネコクリーナー; ネコカメカー | equal | equal on every field | match |
+| named | kr | 324 | 2; 50+0; 3; 고양이 스톤; 고양이 클리너; 고양이 거북 카 | equal | equal on every field | match |
+| named | tw | 324 | 2; 50+0; 3; 冰壺貓; 地板清潔機器貓; 貓咪烏龜車 | equal | equal on every field | match |
+| named | en | 471 | 4; 60+70; 2; Heracrist; Perfect Heracrist | equal | equal on every field | match |
+| named | jp | 471 | 4; 60+70; 3; ヘラクライスト; 完璧ヘラクライスト; ブラックライスト | equal | equal on every field | match |
+| named | kr | 471 | 4; 60+70; 2; 헤라클라이스트; 퍼펙트 헤라클라이스트 | equal | equal on every field | match |
+| named | tw | 471 | 4; 60+70; 2; 耶穌大力士; 完美耶穌大力士 | equal | equal on every field | match |
+| named | en | 714 | 4; 60+70; 2; Coastal Explorer Kanna; Deep-Diver Kanna | equal | equal on every field | match |
+| named | kr | 714 | 4; 60+70; 2; 비치 다이빙 모험가 칸나; 테크니컬 다이버 칸나 | equal | equal on every field | match |
+| named | tw | 714 | 4; 60+70; 2; 岸邊冒險家佳奈; 大海潛水家佳奈 | equal | equal on every field | match |
+| named | en | 788 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | jp | 788 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | kr | 788 | 1; 50+0; 2; 상자 고양이; 깜짝상자 고양이 | equal | equal on every field | match |
+| named | tw | 788 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | jp | 202 | 1; 50+30; 2; ネコ小籠包; ネコ大籠包 | equal | plus cap 25 at the older version | match (version change) |
+| named | jp | 740 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | jp | 741 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | jp | 742 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | jp | 743 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | jp | 744 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+| named | jp | 745 | absent | absent too | placeholder (2 listed forms equal the Cat's, no name) | match |
+
+Whole list: since build_units.py on the zips gives the committed units.json byte for byte (E2), every record of the list equals the zip tables, not only the sample.
+
+## E4. Headline claims and the choices they rest on
+
+Every number in the README is inside a claim marker (`tools/claims.py --lint-numbers` finds only "30" in a heading, "3" seconds in the server example and "2.0" in the licence name). Counts recomputed from site/data/units.json and from the ce4c197 list agree with the README table and with the builder's before and after table.
+
+| Claim (README, ACCURACY) | Choice it rests on | Varied to | Result | Survives? |
+|---|---|---|---|---|
+| Units: EN 874, JP 870, KR 875, TW 874 | bc-dataset leaves out placeholder IDs (D-61, D-66) | keep them | EN 876, JP 882, KR 876, TW 876 | survives as "units in the data list"; the README says completion counts the list, and ACCURACY "Known limits" names the placeholder rule |
+| same | count every listed unit | Cat Guide flag (picture book cell 0 = 1), only readable here at EN, KR, TW 14.7.0 and JP 15.0.0 | EN 708 of the 824 listed units that version has (50 later units unknown, 38 of them named); JP 796 of 825; KR 728 of 825; TW 730 of 824 | does not survive as "cats you can collect"; disclosed by caveat completion-counts-all and on screen (M3, open by design) |
+| Forms: EN 2155, JP 2153, KR 2157, TW 2154 | form rule = picture book count capped by stat rows (D-60, D-66) | the earlier name-based rule (D-18) on the same units | EN 2160 (+5: 479, 567, 673, 714), JP 2156 (+3: 202, 673), KR 2163 (+6), TW 2160 (+6) | does not survive a change of rule; disclosed by caveat form-list-derived. The wiki agrees with the new rule for en 714 and jp 202 (orchestrator's reading) |
+| Units with no name: EN 119, JP 30, KR 104, TW 95 | a unit counts only if every form is unnamed | a unit with any unnamed form | EN 119, JP 31, KR 104, TW 97 (unnamed forms: 229, 39, 197, 170) | survives as stated ("no name in the data") |
+| Completion percentage | owned over every listed unit, floored to one decimal (`percent`) | Cat Guide denominator; rounding | a full Cat Guide collection in EN shows about 85.3% to 86.7% (746 to 758 of 874); floor means 873 of 874 shows 99.8%, never 100% early | survives as defined on screen ("Counted over every unit in the data list"); not the game's number |
+| Game versions EN, KR, TW 15.6.1, JP 15.7.2 | newest BCData folders at Forgejo commit 8644713 | the game's current version | wiki: 15.7 international since 2026-10-27, 16.0 Japan since 2026-11-09 | survives as worded ("the newest versions in BCData when bc-dataset last fetched it"); Q7 and the launch checklist now say the list is behind (e2) |
+| Statuses: 8 single-source, 2 unverified, 0 cross-checked | bc-dataset's registry, copied by design (D21, D32) | the zips' `_columns.csv` and docs/inputs/bc-dataset/columns.yml | equal for every mapped field in every region; the registry's 20 `cross-checked*` columns are stat and spawn columns this app does not use | survives. The labels would change only if bc-dataset counted the orchestrator's 20-unit wiki sample (rarity 20 of 20, forms 20 of 20) as a second source for these columns, which is bc-dataset's call |
+| Each field's label in the app ("How sure is each value?") | `field_status` per region | checked in Chromium | 7 rows, five `single-source`, two `unverified`, each with its one-line meaning | survives |
+
+## E5. Saved progress across the data change (headless Chromium, 360x740, touch)
+
+Saves: a backup made by the ce4c197 model.js on the ce4c197 list (a scratch script, not the repo's fixture), with four profiles: EN (59-character name, notes on 5 units: 155 owned and 788 wishlisted, which the new list drops; 714, 673, 479 and 567 with forms the new list lacks; 449 gaining a form; 0 with level 50 +10; 76 and 324 renamed), JP (notes on 4 units: 202 losing form 2; 497 and 740 dropped, 740 with a level; 745 wishlisted; 401 gaining a form; 471 at 3 forms), KR (635, 648 losing a form; 788 kept), TW (77, 622 losing a form; 155 dropped). The same address served the site as committed at ce4c197, then at 578e6ff; the comparison covers owned, forms, level, plus_level, wishlist and note of every saved unit.
+
+- A, no service worker: imported on the old site (every value kept), then the new site loaded. One banner held one sentence per changed profile (EN: 2 archived, 5 forms on #479, #567, #673, #714; JP: 3 archived, #202; KR: #635, #648; TW: 1 archived, #77, #622). A second load showed nothing again. Each unit names its hidden forms ("Also saved: form 2, which this list does not have"); the profile notice lists them; "Archived" shows 155 and 788 with their notes. The exported backup kept every value; archived flags en 155, 788; jp 497, 740, 745; tw 155; data versions updated. owned.json (EN 19 entries, JP 8) validates against schemas/owned.schema.json and names only listed forms; its message counts 5 hidden forms and 1 owned archived unit, which with the 19 entries accounts for every tick. The CSV keeps every row, hidden forms and notes included.
+- Corrupted imports on the new site, each refused with a plain message and the saved data unchanged (exports before and after equal): truncated JSON, a level of "fifty", region "xx", plain text, no profiles, format 9.0.0. A file with a byte-order mark and a NUL in a note is a valid backup and was imported.
+- B, the old backup imported straight into the new site: the import message carries the same per-profile notes; the export kept every value.
+- C, installed copy (service worker, `cache-control: max-age=600` as on GitHub Pages): the old app installed and controlling, backup imported, then the new site published. First load: the old cached code runs with the new list (data is network first), archives correctly and shows only the last profile's old-style note (TW); then "Reload now" appeared, the new worker took over (one cache left, bc-checklist-bf8ce3ff6ac7b2e2), and the new code shows the hidden forms. Every value kept. With the server down, a reload still showed the new list and the saved data.
+- D, offline before the update: the installed old copy, server down, kept working with the old list (footer b584f08) and exported every value; online again, it updated as in C.
+- No request went to another origin in any run.
+
+## E6. The site at 360 px and 1280 px
+
+17 profiles (the four above plus 13 with 58 to 60-character names, spaced and unbroken, one with 1,000-character unbroken notes). At both widths, no horizontal scroll and no element past the right edge (45 checks): start, after import with the long banner, the unbroken-name profile, the archived view and a unit's details with the 1,000-character notes, the three longest unit names in each region with their details open (for example kr #582 "하츠네 미쿠CC MAGICAL MIRAI 2020 오사카", jp #583 "初音ミクCC マジカルミライ2020東京"), the status table and the add-profile form. Keyboard at 360 px: 60 Tab stops from page load, each visible with a 3 px outline, none on the hidden file input; Enter on a form chip toggles it and keeps focus. Offline after the first load: the reload shows the list, the 17 profiles and the footer. 0 requests to other origins, no console errors.
+
+## E7. Legal and content sweep of ce4c197..HEAD
+
+| Check | Result |
+|---|---|
+| Raw game files, dumps | none. site/data/units.json (1.5 MB) holds names and numbers derived by bc-dataset; fixtures/bc-dataset are 30-unit cuts of the zip tables; fixtures/saves is a backup with SYNTHETIC names and notes; docs/inputs samples are bc-dataset's 20-row samples. The re-derivation's raw files stayed in the scratch folder |
+| Assets | no binary file in the diff; no image, audio or font |
+| Descriptions or story text | none; longest shipped string is a 31-character unit name |
+| Secrets | none (token, key and private-key patterns over the diff; ship-check passes) |
+| Personal data | none beyond the identity block (name, GitHub, ORCID in CITATION.cff); no employer; profile names and notes in fixtures are SYNTHETIC |
+| Commit addresses | author and committer `Andrew Morrissey <77601626+ASM-21@users.noreply.github.com>` on all 47 commits, including this audit's five |
+| Non-affiliation text | verbatim in README, NOTICE, the site footer and docs/TAKEDOWN.md |
+| docs/TAKEDOWN.md | present, plain, names issues and the GitHub profile |
+| fieryhenry's credit | his words ("game data sourced from BCData ... which is hosted by fieryhenry ...", both addresses) where the data is shown (the site footer, static HTML, so it shows without JavaScript; README; ACCURACY) and where it is shipped (site/data/PROVENANCE.json next to units.json, written by build_units.py so a refresh keeps it; NOTICE). His suggestion used link text; the repo writes the address in brackets after each name, which he allowed ("or something to that effect") |
+| NOTICE | lists live BCData at 8644713 (no licence, credit asked), bc-dataset f48d1eb, the wiki and BCSFE-Python as bc-dataset uses them; no new upstream read by this repo |
+
+## E8. Decisions, statuses and open items (read after the checks above)
+
+Every change after ce4c197 has a decision with a basis: D52 (rebuild), D53 (saved progress), D54 (credit), D55 (region test), D56 (360 px), D57 (unit 673); bbb10e8 is an input copy. Their facts hold: renamed forms on kept units en 43, kr 22, tw 12, jp 0; kept units with fewer forms en 4, jp 2, kr 5, tw 5; plus caps raised on 23 units per region, none lowered; no rarity code or level cap changed; en and kr list the same form count for every shared unit, en and jp do not; 4 of 6 saves tests fail on the old model.js; the credit test checks all four places. D55 widens one test from en-and-kr to en-and-any-region because en and kr now agree; it still checks the spec's edge case on real data, so it is not weakened. Every status in docs/ACCURACY.md has evidence in the zip registry, docs/inputs and units.json; one evidence pointer was wrong (e1, fixed). docs/PROGRESS.md still starts with `Status: STAGE 3 COMPLETE`. B1 and B2 are open with exact steps in docs/LAUNCH_CHECKLIST.md (blocker 1, now asking for a fresh fetch) and docs/HUMAN_VERIFICATION.md (steps 1, 2, 7).
+
+## E9. Findings
+
+### Blockers (carried, open)
+
+- **B1.** The list is an unpublished snapshot (`tag` null, `source_commit` f48d1eb) and already one minor version behind the game (e2). Needs bc-dataset tagged releases built from a fresh BCData fetch, then the refresh workflow's pull request (docs/LAUNCH_CHECKLIST.md blocker 1, docs/FIRST_RUN_CHECKLIST.md item 0).
+- **B2.** Nothing has run on a real phone. Needs docs/HUMAN_VERIFICATION.md steps 1, 2 and 7 on one Android and one iPhone browser.
+
+### Minor, fixed
+
+**e1. ACCURACY cited the wrong browser check. Fixed in 54aabf4.** The rule row "A dataset update keeps saved data ... ticked forms ... named on screen, and the app says what changed" (added in 5006179) gave "browser check in SELF_CHECK.md" as evidence; that check is from 2026-10-23 and predates both features. Reproduce: `git log --format='%h %ad' --date=short -- docs/SELF_CHECK.md` lists only c119fcd (2026-10-23), before 6fb46f6. Now it points to E5 here. Docs only.
+
+**e2. The docs did not say the list is behind the game. Fixed in c35bb1f.** Q7 said the versions were "not compared with the game here", and launch blocker 1 asked only for tagged releases. The orchestrator's wiki reading (captures/2026-11-09-wiki-checks.md, Game_Updates revision 516670) dates 15.7 internationally to 2026-10-27 and 16.0 in Japan to 2026-11-09, so releases tagged from the f48d1eb tables would launch a list missing a version of cats. Q7 now records it; blocker 1 asks for releases built from a fresh BCData fetch. Docs only; the wiki reading is the orchestrator's, not an in-game check.
+
+**e3. Human step 7 would report a false failure. Fixed in 8996506.** It said to press "Reload now" and then look for a notice naming archived units. In run C the archive note appears once, on the first load with the new list (run by the installed code, before "Reload now"), and not after the reload. Reproduce: run C above, or reason from main.js `start()`: a profile already reconciled to the new list's version gets no new note. The step now says where and when to look. Docs only.
+
+### Nits
+
+- **n4. The 360 px test is skipped in CI. Fixed in docs in a486c85.** tests/js/layout.test.js needs Playwright, which CI does not install (D56), so CI never checks the phone layout and the first run shows `skipped 1`. FIRST_RUN_CHECKLIST item 1 now says so and names the two ways to check it. The test itself is honest (skips with a note, never passes).
+- **n5. Installed copies of the ce4c197 code show one note on the first load. Open.** In run C the old cached code shows only the last profile's note, and after "Reload now" the new code has nothing to say about the other profiles' archived units (they are already reconciled). No data is lost; "Archived" lists them. This affects only copies installed before 6fb46f6, and none is public (the site is not published), so after launch every installed copy runs the fixed code. Not fixable in the new code without recording unseen changes, which is a feature.
+- **n6. A few ACCURACY and HUMAN_VERIFICATION examples are not claim markers. Open.** For example "Heracrist (471) has 2 forms in en, kr and tw and 3 in jp" (true at 578e6ff, E3). README is clean; these are examples a refresh could make stale. Same kind as n1 from the first delta audit.
+
+Not findings, noted: Playwright's `serviceWorkers: "block"` makes `register()` resolve to nothing, and main.js then logs "Cannot read properties of undefined (reading 'waiting')"; real browsers resolve a registration or reject, so the app is fine. The importer refuses a 61-character profile name (my first save had one); the app's own create field and Rename both cap names at 60, so the app cannot write such a backup.
+
+## E10. Fixes
+
+| Commit | Finding | Test |
+|---|---|---|
+| 54aabf4 | e1 | docs only; `make claims` still passes |
+| c35bb1f | e2 | docs only |
+| 8996506 | e3 | docs only |
+| a486c85 | n4 | docs only |
+| the commit that adds this section | this section; ACCURACY, ROADMAP, LAUNCH_CHECKLIST blocker 2 and PROGRESS no longer call the rebuild unaudited | docs only |
+
+No fix changed a number, a status, the data or the scope. Final run, from a fresh clone of the commit that adds this section: `make verify` and `make ship-check` both pass (pytest 303 passed, 2 skipped; node --test 85 pass; claims ok, 52 markers, 8 caveats).
+
+## E11. Still open
+
+- B1 and B2 (E9), outside this repo.
+- n5 and n6 above.
+- Carried from the earlier audits, unchanged: M3 (completion counts every listed unit until bc-dataset publishes a Cat Guide flag, Q13); m7 (small checkboxes, check on a phone); d8 (ship-check `inputs` exemption by folder name); d9 (confirm battlecatsinfo issue 50's wording); d10 (unit ID, form and game version status cells come from docs/inputs, which a refresh does not update; today they match, because bbb10e8 recopied the inputs); n1 to n3. m4 (form counts of en 714 and jp 202) is settled in the data by bc-dataset's new rule, which the wiki supports per the orchestrator's reading; it still needs the in-game look in HUMAN_VERIFICATION step 4.
+- Upstream: bc-dataset's own delta audit of its D-54 to D-68 has not run (Q16); if it changes the tables, the inputs are recopied and the list rebuilt. bc-dataset D-61 (placeholders left out) is a default that awaits Andrew there.
+
+## E12. For a human or a browser
+
+1. Andrew: B1, with releases built from a fresh BCData fetch (docs/LAUNCH_CHECKLIST.md blocker 1).
+2. A person with phones: docs/HUMAN_VERIFICATION.md steps 1, 2 and 7 (B2), and step 4 for en 714, jp 202 and jp 471.
+3. Andrew, in bc-dataset: accept or change D-61 (placeholder units left out). If they are published with a flag instead, saved entries for them return from "Archived" on their own.
+4. Andrew: d9 (open battlecatsinfo issue 50 and confirm the quoted wording) and Q12 (GitHub name search), as before.
+5. Any machine with Playwright: `make verify` after a change to site/app.css or the page layout, since CI skips tests/js/layout.test.js (n4).
+
 # Post-audit changes (after the delta audit)
 
 Made after the delta audit below, whose last audited commit is ce4c197 (the commit that added that audit's section). None of these has been audited. Open blockers B1 and B2 stay open: B1 needs tagged bc-dataset releases (the data is now current, but still an unpublished snapshot), and B2 is Andrew's phone check.

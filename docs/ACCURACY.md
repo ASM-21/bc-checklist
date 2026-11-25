@@ -2,7 +2,7 @@
 
 How far each value this tool shows can be trusted (CLAUDE.md A3). Accuracy here means two things: the unit list is what bc-dataset publishes, and your saved collection is never lost or changed by the tool.
 
-The Stage 3 audit ran on 2026-10-30 ([AUDIT.md](AUDIT.md)): 20 seeded random records re-derived from the raw BCData files all matched the unit list. That checks the list against its upstream, not against the game. The table below is the builder's account; after the audit, the status labels changed twice (see the note under the table), and the unit list was rebuilt from live BCData (DECISIONS.md D52). That rebuild has not been audited yet.
+The Stage 3 audit ran on 2026-10-30 ([AUDIT.md](AUDIT.md)): 20 seeded random records re-derived from the raw BCData files all matched the unit list. That checks the list against its upstream, not against the game. The table below is the builder's account; after the audit, the status labels changed twice (see the note under the table), and the unit list was rebuilt from live BCData (DECISIONS.md D52). Delta audit 2 (AUDIT.md, top section) checked that rebuild: the list is exactly what the refresh pipeline makes from bc-dataset's tables, and seeded records match those tables and the raw BCData copy, again against the upstream, not the game.
 
 ## Status table: game facts
 
