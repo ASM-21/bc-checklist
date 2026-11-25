@@ -32,7 +32,7 @@ These are not game facts, so they have no game status. Each is tested.
 | Rule | Basis | Tested by |
 |---|---|---|
 | Completion: owned units over all units in the region's list (or over Cat Guide units once the flag exists), by rarity code | derived | tests/js/model.test.js: compared with an independent count on the real en list |
-| A dataset update keeps saved data: missing units are archived, returning units restored, ticked forms the list no longer has stay saved and are named on screen, and the app says what changed | derived | tests/js/model.test.js (rename plus removal); tests/js/saves.test.js with a backup the app made on the older list (fixtures/saves/); browser check in SELF_CHECK.md |
+| A dataset update keeps saved data: missing units are archived, returning units restored, ticked forms the list no longer has stay saved and are named on screen, and the app says what changed | derived | tests/js/model.test.js (rename plus removal); tests/js/saves.test.js with a backup the app made on the older list (fixtures/saves/); browser checks in AUDIT.md (delta audit 2: load, import and an installed copy, with saves made by the older app on the older list) |
 | Backup export then import gives back exactly the same data | derived | tests/js/model.test.js, tests/js/migrate.test.js |
 | Older backup formats are migrated step by step; newer ones are refused | derived | tests/js/migrate.test.js (synthetic chain; the real chain is empty at format 1.0.0) |
 | Bad imports (unknown, missing or wrong-type fields) are refused with the path of each problem, and nothing changes | derived | tests/js/validate.test.js, tests/test_contracts.py, browser check |
