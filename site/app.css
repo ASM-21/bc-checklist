@@ -7,6 +7,7 @@
   --muted: #5b5750;
   --card: #ffffff;
   --line: #d9d4ca;
+  --control: #767676; /* form control borders, at least 3:1 against --bg and --card (WCAG 1.4.11) */
   --accent: #0b5cad;
   --accent-fg: #ffffff;
   --ok: #1e6b35;
@@ -35,6 +36,7 @@
     --muted: #b3aea4;
     --card: #1e2126;
     --line: #3a3f47;
+    --control: #8a8a8a;
     --accent: #7db7f2;
     --accent-fg: #0b1a2a;
     --ok: #7fd396;
@@ -115,7 +117,7 @@ select, input[type="text"], input[type="number"], input[type="search"], textarea
   min-height: 2.75rem;
   padding: 0.4rem 0.6rem;
   border-radius: 0.5rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control);
   background: var(--bg);
   max-width: 100%;
 }
