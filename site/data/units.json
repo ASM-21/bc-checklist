@@ -1,10 +1,10 @@
 {
-  "dataset_commit": "f48d1eb15a9b31b4af2dedf1e703b78dd962b180",
+  "dataset_commit": null,
   "dataset_repo": "https://github.com/ASM-21/bc-dataset",
-  "dataset_tag": null,
+  "dataset_tag": "en-15.6.1,jp-15.7.2,kr-15.6.1,tw-15.6.1",
   "regions": [
     {
-      "dataset_tag": null,
+      "dataset_tag": "en-15.6.1",
       "field_status": {
         "form_name": "single-source",
         "forms": "single-source",
@@ -16516,7 +16516,7 @@
       ]
     },
     {
-      "dataset_tag": null,
+      "dataset_tag": "jp-15.7.2",
       "field_status": {
         "form_name": "single-source",
         "forms": "single-source",
@@ -32984,7 +32984,7 @@
       ]
     },
     {
-      "dataset_tag": null,
+      "dataset_tag": "kr-15.6.1",
       "field_status": {
         "form_name": "single-source",
         "forms": "single-source",
@@ -49513,7 +49513,7 @@
       ]
     },
     {
-      "dataset_tag": null,
+      "dataset_tag": "tw-15.6.1",
       "field_status": {
         "form_name": "single-source",
         "forms": "single-source",

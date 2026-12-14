@@ -60,7 +60,7 @@ Both are hidden in the app and listed in docs/OPEN_QUESTIONS.md:
 
 <!-- caveat:form-list-derived -->Which forms a unit has is a rule bc-dataset derives, not one raw value: the picture book count, capped by the stat file's rows, with a fallback to other fields for units the picture book file does not list. The meaning of that count rests on one reading (a save editor's) and a few wiki cases. A form the game adds later, or that a region gets later, is missing until the files have it. The form list needs the human check in docs/HUMAN_VERIFICATION.md.
 
-- The unit list is an unpublished bc-dataset snapshot, not yet a tagged release (README "Data status"; docs/DATA_MODEL.md). Its versions are the newest in BCData when bc-dataset fetched it; later game updates are missing until a refresh.
+- The unit list is built from bc-dataset's tagged releases, one per region (README "Data status"; docs/DATA_MODEL.md). Later game updates are missing until bc-dataset publishes a newer release and the weekly refresh rebuilds the list.
 - bc-dataset leaves out unit IDs whose files only repeat the values of unit 0 (the Cat) and that have no name (its D-61, a default it applied that awaits Andrew). Those IDs are not in the list; a saved entry for one is archived, not deleted.
 - Nothing has been checked in game yet. Golden cases are compared only when their game version equals the list's, so observations from today's game stay "skipped" until the list catches up; observations from wiki page revisions of the list's versions can be compared now.
 - IndexedDB, persistent storage, installing the app and the update prompt run only in a browser. They were checked in headless Chromium (SELF_CHECK.md) but not yet on a real phone (docs/HUMAN_VERIFICATION.md).

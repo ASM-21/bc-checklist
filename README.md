@@ -3,7 +3,7 @@
 bc-checklist is a private, offline collection checklist for The Battle Cats (EN, JP, KR and TW): tick the cats and forms you own, note levels, keep a wishlist, and see what you are missing.
 It runs in your browser as an installable web app. Nothing is uploaded, and there is no account.
 
-<!-- caveat:stale-data -->**Data status:** the unit list is <!-- claim:units-data-version -->unpublished bc-dataset snapshot f48d1eb<!-- /claim -->, from game versions <!-- claim:units-region-versions -->en 15.6.1, jp 15.7.2, kr 15.6.1, tw 15.6.1<!-- /claim -->. These are the newest versions in BCData when bc-dataset last fetched it; cats the game adds later are missing until the list is refreshed. The list is not yet from a published bc-dataset release; that must change before launch.
+<!-- caveat:stale-data -->**Data status:** the unit list is <!-- claim:units-data-version -->bc-dataset en-15.6.1,jp-15.7.2,kr-15.6.1,tw-15.6.1<!-- /claim -->, from game versions <!-- claim:units-region-versions -->en 15.6.1, jp 15.7.2, kr 15.6.1, tw 15.6.1<!-- /claim -->. These are the versions in bc-dataset's newest releases when the list was last rebuilt; cats the game adds later are missing until bc-dataset publishes a newer release and the weekly refresh picks it up.
 
 > This tool never asks for your transfer code or confirmation code. Never enter them anywhere.
 
