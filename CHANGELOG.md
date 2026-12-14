@@ -7,6 +7,15 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+### Changed
+
+- The unit list now comes from bc-dataset's first published releases
+  (en-15.6.1, jp-15.7.2, kr-15.6.1, tw-15.6.1) instead of an unpublished
+  snapshot. The cats and forms are the same game versions as before; the app
+  footer now names the release tags, so anyone can download the exact data the
+  list was built from and check it. The weekly refresh takes newer releases from
+  here on.
+
 ### Fixed
 
 - Accessibility: text boxes and drop-down menus now have borders with at least

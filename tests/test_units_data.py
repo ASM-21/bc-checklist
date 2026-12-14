@@ -29,10 +29,17 @@ def sample(region: str, table: str) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
-def test_snapshot_is_the_inputs_commit():
+def test_unit_list_is_the_inputs_release_or_snapshot():
+    """A tagged list names, per region, the release tag the inputs were copied from; an
+    untagged snapshot names the inputs' commit instead (D34, D37)."""
     inputs_prov = json.loads((INPUTS / "PROVENANCE.json").read_text(encoding="utf-8"))
-    assert UNITS["dataset_commit"] == inputs_prov["source_commit"] == PROV["source_commit"]
-    assert UNITS["dataset_tag"] is None  # unpublished snapshot: launch blocker (D37)
+    if UNITS["dataset_tag"] is None:  # unpublished snapshot
+        assert UNITS["dataset_commit"] == inputs_prov["source_commit"] == PROV["source_commit"]
+        return
+    tags = inputs_prov["tag"]
+    assert isinstance(tags, dict) and inputs_prov["published"] is True
+    assert {b["region"]: b["dataset_tag"] for b in UNITS["regions"]} == tags
+    assert UNITS["dataset_tag"] == PROV["tag"] == ",".join(tags[r] for r in sorted(tags))
 
 
 @pytest.mark.parametrize("region", REGIONS)
