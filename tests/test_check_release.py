@@ -122,3 +122,32 @@ def test_main_reports_fetch_errors_with_a_failure_key(tmp_path, monkeypatch, cap
     assert "changed=false" in gh.read_text(encoding="utf-8")
     err = capsys.readouterr().err
     assert "What to do" in err and "Traceback" not in err
+
+
+def test_build_moves_the_inputs_with_the_list(env):
+    """The samples, data dictionary and provenance in docs/inputs/bc-dataset/ are copied
+    from the same zips, so tests/test_units_data.py checks the new list against its own
+    releases (issue #4)."""
+    tmp, out, zips = env
+    inputs = tmp / "inputs"
+    shutil.copytree(ROOT / "docs" / "inputs" / "bc-dataset", inputs)
+    rels = [release("en-15.6.1"), release("jp-15.7.2")]
+    result = check_release.run(client(tmp, rels, zips), dry_run=False, out=out,
+                               work=tmp / "work", inputs=inputs)
+    assert result["changed"]
+    prov = json.loads((inputs / "PROVENANCE.json").read_text(encoding="utf-8"))
+    assert prov["tag"] == {"en": "en-15.6.1", "jp": "jp-15.7.2"}
+    assert prov["release_assets"]["en-15.6.1"]["sha256"] == \
+        hashlib.sha256(zips["en-15.6.1"]).hexdigest()
+    for name, digest in prov["files_sha256"].items():
+        assert hashlib.sha256((inputs / name).read_bytes()).hexdigest() == digest, name
+    for region, label in (("en", "en-15.6.1"), ("jp", "jp-15.7.2")):
+        versions = (FIX / label / "csv" / "_versions.csv").read_bytes()
+        assert (inputs / "samples" / region / "_versions.csv").read_bytes() == versions
+        rows = (inputs / "samples" / region / "units.csv").read_text(encoding="utf-8")
+        assert len(rows.splitlines()) <= check_release.inputs_copy.SAMPLE_ROWS + 1
+    # Nothing new: a second run leaves the inputs as they are.
+    before = (inputs / "PROVENANCE.json").read_bytes()
+    check_release.run(client(tmp, rels, zips), dry_run=False, out=out, work=tmp / "work2",
+                      inputs=inputs)
+    assert (inputs / "PROVENANCE.json").read_bytes() == before

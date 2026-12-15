@@ -1,75 +1,75 @@
 {
   "inputs": [
     {
-      "name": "en-15.6.1/_columns.csv",
+      "name": "en-16.0.0/_columns.csv",
       "sha256": "3697638de404d420b8b5708002cba5cacce7dd990c44a0e2485e35fb09469a66"
     },
     {
-      "name": "en-15.6.1/names.csv",
-      "sha256": "f8a0132dd36a90a4a9d465cc76006cf1572cd0dbdbf801cbef62ec047d3d9265"
+      "name": "en-16.0.0/names.csv",
+      "sha256": "07a2c2bdfd0ea02621ea821620a027828ef18b713553721d94838dfe5271cb9d"
     },
     {
-      "name": "en-15.6.1/unit_forms.csv",
-      "sha256": "50af37a987d3b5fd160e2b5125dc6e48278db4eaa19f114c6d4ffcac902ffd08"
+      "name": "en-16.0.0/unit_forms.csv",
+      "sha256": "88fae4b596963e89e4ee09dc8339cc354812fcb47e10744ad544058107e96418"
     },
     {
-      "name": "en-15.6.1/units.csv",
-      "sha256": "9ba8e22d1fa1995c61e4cf97783c243257e1fbb1afc78f5d7a6f614fd52fa3db"
+      "name": "en-16.0.0/units.csv",
+      "sha256": "61079c6c107139ea931bef01cfcb5a8aaf42244a30d482e1723f0e8a205de47b"
     },
     {
-      "name": "jp-15.7.2/_columns.csv",
+      "name": "jp-16.1.0/_columns.csv",
       "sha256": "3697638de404d420b8b5708002cba5cacce7dd990c44a0e2485e35fb09469a66"
     },
     {
-      "name": "jp-15.7.2/names.csv",
-      "sha256": "cb8f15f7cf64dd3925de8620902f12a998086caf7be2e6fd733c84de7b2ec9cb"
+      "name": "jp-16.1.0/names.csv",
+      "sha256": "df4ed0e7aa963b060c3227fb73162c74f3b4a89fd9a38ec3a29c37b8866ff14d"
     },
     {
-      "name": "jp-15.7.2/unit_forms.csv",
-      "sha256": "0b35dbdd6d392d6d577f3cf0ad5d67e95e9e11974c11e499d2edc047eaf0eaac"
+      "name": "jp-16.1.0/unit_forms.csv",
+      "sha256": "ed4ee16ed9d95758e87f73fc537e55ba141252ff262e822663062d746a6da94e"
     },
     {
-      "name": "jp-15.7.2/units.csv",
-      "sha256": "fe7e12a25a8728cf90f9b5549d8ba358e30270fe701a8785f48a281354d75224"
+      "name": "jp-16.1.0/units.csv",
+      "sha256": "af24a0c18a216f027d3d524cae8ea8a948a06374fb75b012fb16802d920abcbc"
     },
     {
-      "name": "kr-15.6.1/_columns.csv",
+      "name": "kr-16.0.0/_columns.csv",
       "sha256": "3697638de404d420b8b5708002cba5cacce7dd990c44a0e2485e35fb09469a66"
     },
     {
-      "name": "kr-15.6.1/names.csv",
-      "sha256": "d59815b35202cb23c0be7c038fa6f0ba5c1f1d05d786de17405717ceeccb15ce"
+      "name": "kr-16.0.0/names.csv",
+      "sha256": "ec5d4ca6f8b08a5134ad35db617f11b94822c83b9c66754155d62eaa8a1c801b"
     },
     {
-      "name": "kr-15.6.1/unit_forms.csv",
-      "sha256": "1b1c61e4fead0d29eb19839130efd82cc5183310cf6b1c9c518c402814b6da74"
+      "name": "kr-16.0.0/unit_forms.csv",
+      "sha256": "9b13a15b82d7a93e60766f187dd552610ebb7a35042da3f6deb0462345098c65"
     },
     {
-      "name": "kr-15.6.1/units.csv",
-      "sha256": "af685b885787ead177b7490062fb21681da7e70cc42024bd728c77d2b472ee6b"
+      "name": "kr-16.0.0/units.csv",
+      "sha256": "e46217ad490dca790e716c05f37002d84466841549cb7b5d17118d0d0d7a410c"
     },
     {
-      "name": "tw-15.6.1/_columns.csv",
+      "name": "tw-16.0.0/_columns.csv",
       "sha256": "3697638de404d420b8b5708002cba5cacce7dd990c44a0e2485e35fb09469a66"
     },
     {
-      "name": "tw-15.6.1/names.csv",
-      "sha256": "ac8c189b3261dd0ea0ef9d872706c0148e644c9974336c4bb380df1b533e6996"
+      "name": "tw-16.0.0/names.csv",
+      "sha256": "6f6e01aa25026e8d8374dda2ab81403b765cd003f63de332ccedac569ab66ba0"
     },
     {
-      "name": "tw-15.6.1/unit_forms.csv",
-      "sha256": "9e700b13f4694255701c2684d0c3dffde674827b79581e214360e964ccf9fedb"
+      "name": "tw-16.0.0/unit_forms.csv",
+      "sha256": "04fee841a1b65192f2ccb15bba17792153c1a8290ba9c765b4fbc1dbc76f8ef7"
     },
     {
-      "name": "tw-15.6.1/units.csv",
-      "sha256": "5ab134699b437f2503ba84c7a22980db0357cc1fd0abc57e83f55c535e423817"
+      "name": "tw-16.0.0/units.csv",
+      "sha256": "c5035f2d1cce6af9698ee5ad96668f6b6604cacba819a25452e550c2b402f840"
     }
   ],
   "note": "Built from tagged bc-dataset releases. Credit: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry).",
-  "output_sha256": "e90dd4b695cec768eddc11f68d8c0e78f38a188594ebfbc99eeecadf8bf0255e",
-  "retrieved_utc": "2026-12-14T18:37:35Z",
+  "output_sha256": "56578c3c99766236550eb47eba0cb7bc19bc4ae9b2c0cea51edce0b5265fba15",
+  "retrieved_utc": "2026-12-15T08:09:49Z",
   "schema_version": "1.0.0",
   "source_commit": null,
   "source_repo": "https://github.com/ASM-21/bc-dataset",
-  "tag": "en-15.6.1,jp-15.7.2,kr-15.6.1,tw-15.6.1"
+  "tag": "en-16.0.0,jp-16.1.0,kr-16.0.0,tw-16.0.0"
 }

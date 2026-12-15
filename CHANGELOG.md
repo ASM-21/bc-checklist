@@ -9,6 +9,10 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- The unit list is rebuilt from bc-dataset's 16.x releases (en-16.0.0,
+  jp-16.1.0, kr-16.0.0, tw-16.0.0): 12 new cats in EN, KR and TW and 10 in JP,
+  none removed. Saved profiles keep everything they had.
+
 - The unit list now comes from bc-dataset's first published releases
   (en-15.6.1, jp-15.7.2, kr-15.6.1, tw-15.6.1) instead of an unpublished
   snapshot. The cats and forms are the same game versions as before; the app
@@ -17,6 +21,14 @@ Breaking changes to outputs or schemas happen only in major versions.
   here on.
 
 ### Fixed
+
+- The weekly refresh failed every time bc-dataset published newer releases
+  (issue #4): it rebuilt the unit list but left the copied inputs in
+  docs/inputs/bc-dataset/ on the old releases, so `make verify` compared the
+  new list with the old data and stopped. The refresh now copies the samples,
+  the data dictionary and the provenance from the same release zips
+  (src/refresh/inputs_copy.py). The earlier `refresh:fetch` failure (issue #2)
+  came from bc-dataset's releases not being public yet; they are now.
 
 - Accessibility: text boxes and drop-down menus now have borders with at least
   3:1 contrast in light and dark mode (WCAG 2.1 1.4.11), so they can be found on
