@@ -1,10 +1,10 @@
 {
   "dataset_commit": null,
   "dataset_repo": "https://github.com/ASM-21/bc-dataset",
-  "dataset_tag": "en-15.6.1,jp-15.7.2,kr-15.6.1,tw-15.6.1",
+  "dataset_tag": "en-16.0.0,jp-16.1.0,kr-16.0.0,tw-16.0.0",
   "regions": [
     {
-      "dataset_tag": "en-15.6.1",
+      "dataset_tag": "en-16.0.0",
       "field_status": {
         "form_name": "single-source",
         "forms": "single-source",
@@ -14,7 +14,7 @@
         "rarity_code": "single-source",
         "rarity_label": "unverified"
       },
-      "game_version": "15.6.1",
+      "game_version": "16.0.0",
       "independence_unproven": {
         "form_name": false,
         "forms": false,
@@ -737,7 +737,7 @@
             },
             {
               "form": 1,
-              "name": "Unknown Cat"
+              "name": "Kesalan Pasalan"
             },
             {
               "form": 2,
@@ -3274,6 +3274,10 @@
             {
               "form": 2,
               "name": "Divine Kalisa χ"
+            },
+            {
+              "form": 3,
+              "name": "Ultimate Kalisa χ"
             }
           ],
           "in_cat_guide": null,
@@ -4328,7 +4332,7 @@
           ],
           "in_cat_guide": null,
           "max_level": 50,
-          "max_plus_level": 35,
+          "max_plus_level": 40,
           "rarity_code": 1,
           "unit_id": 213
         },
@@ -7968,6 +7972,10 @@
             {
               "form": 2,
               "name": "Gigavolta"
+            },
+            {
+              "form": 3,
+              "name": "Teravolta"
             }
           ],
           "in_cat_guide": null,
@@ -14521,6 +14529,10 @@
             {
               "form": 1,
               "name": "Wargod Mitsuhide"
+            },
+            {
+              "form": 2,
+              "name": "Immortal Mitsuhide"
             }
           ],
           "in_cat_guide": null,
@@ -15773,7 +15785,7 @@
           ],
           "in_cat_guide": null,
           "max_level": 50,
-          "max_plus_level": 20,
+          "max_plus_level": 25,
           "rarity_code": 1,
           "unit_id": 831
         },
@@ -16194,11 +16206,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "Barista Cat"
             },
             {
               "form": 1,
-              "name": null
+              "name": "Silver Nyanko Ranger"
             }
           ],
           "in_cat_guide": null,
@@ -16211,11 +16223,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "Squad Leader Cat"
             },
             {
               "form": 1,
-              "name": null
+              "name": "Gold Nyanko Ranger"
             }
           ],
           "in_cat_guide": null,
@@ -16343,11 +16355,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "PAC-MAN"
             },
             {
               "form": 1,
-              "name": null
+              "name": "Cat PAC-MAN"
             }
           ],
           "in_cat_guide": null,
@@ -16360,11 +16372,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "Blinky Cat"
             },
             {
               "form": 1,
-              "name": null
+              "name": "Blinky Cat CC"
             }
           ],
           "in_cat_guide": null,
@@ -16377,11 +16389,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "Inky Cat"
             },
             {
               "form": 1,
-              "name": null
+              "name": "Inky Cat CC"
             }
           ],
           "in_cat_guide": null,
@@ -16487,11 +16499,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "Ryuichi"
             },
             {
               "form": 1,
-              "name": null
+              "name": "Ryuichi & Ryuji"
             }
           ],
           "in_cat_guide": null,
@@ -16512,11 +16524,207 @@
           "max_plus_level": 0,
           "rarity_code": 4,
           "unit_id": 875
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 0,
+          "rarity_code": 4,
+          "unit_id": 876
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "Hare of Inaba"
+            },
+            {
+              "form": 1,
+              "name": "Mega Shark vs. The White Hare"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 877
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 878
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 879
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 880
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 9,
+          "rarity_code": 5,
+          "unit_id": 881
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 882
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 883
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 884
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 885
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "Eternis the Voyager"
+            },
+            {
+              "form": 1,
+              "name": "Eternis the Truthseeker"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 886
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 0,
+          "rarity_code": 4,
+          "unit_id": 887
         }
       ]
     },
     {
-      "dataset_tag": "jp-15.7.2",
+      "dataset_tag": "jp-16.1.0",
       "field_status": {
         "form_name": "single-source",
         "forms": "single-source",
@@ -16526,7 +16734,7 @@
         "rarity_code": "single-source",
         "rarity_label": "unverified"
       },
-      "game_version": "15.7.2",
+      "game_version": "16.1.0",
       "independence_unproven": {
         "form_name": false,
         "forms": false,
@@ -19786,6 +19994,10 @@
             {
               "form": 2,
               "name": "冥界のＸＸカリファ"
+            },
+            {
+              "form": 3,
+              "name": "アルティメットＸＸカリファ"
             }
           ],
           "in_cat_guide": null,
@@ -25438,6 +25650,10 @@
             {
               "form": 1,
               "name": "巨大神兵ベンケイ"
+            },
+            {
+              "form": 2,
+              "name": "巨大神機ビッグバンベンケイ"
             }
           ],
           "in_cat_guide": null,
@@ -30589,7 +30805,7 @@
           ],
           "in_cat_guide": null,
           "max_level": 50,
-          "max_plus_level": 20,
+          "max_plus_level": 25,
           "rarity_code": 1,
           "unit_id": 730
         },
@@ -32980,11 +33196,177 @@
           "max_plus_level": 9,
           "rarity_code": 5,
           "unit_id": 881
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "監獄ネコ"
+            },
+            {
+              "form": 1,
+              "name": "脱獄ネコ"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 882
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "監獄ネコガール"
+            },
+            {
+              "form": 1,
+              "name": "脱獄ネコガール"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 883
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "監獄タンクネコ"
+            },
+            {
+              "form": 1,
+              "name": "脱獄ネコカベ"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 884
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "監獄ちびネコ"
+            },
+            {
+              "form": 1,
+              "name": "脱獄ちびネコアーマー"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 885
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "悠久の冒険者エターニス"
+            },
+            {
+              "form": 1,
+              "name": "真理の探究者エターニス"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 886
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 0,
+          "rarity_code": 4,
+          "unit_id": 887
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "幼獣アル"
+            },
+            {
+              "form": 1,
+              "name": "神獣アルミス"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 888
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "恋慕の狐娘ヒメユリ"
+            },
+            {
+              "form": 1,
+              "name": "恋煩いの狐姫ヒメユリ"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 889
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "チョコボックスネコ"
+            },
+            {
+              "form": 1,
+              "name": "チョコボックス金ネコ"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 890
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "ネコ大根"
+            },
+            {
+              "form": 1,
+              "name": "ネコ大根餅"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 5,
+          "rarity_code": 1,
+          "unit_id": 891
         }
       ]
     },
     {
-      "dataset_tag": "kr-15.6.1",
+      "dataset_tag": "kr-16.0.0",
       "field_status": {
         "form_name": "single-source",
         "forms": "single-source",
@@ -32994,7 +33376,7 @@
         "rarity_code": "single-source",
         "rarity_label": "unverified"
       },
-      "game_version": "15.6.1",
+      "game_version": "16.0.0",
       "independence_unproven": {
         "form_name": false,
         "forms": false,
@@ -36254,6 +36636,10 @@
             {
               "form": 2,
               "name": "명계의XX칼리파"
+            },
+            {
+              "form": 3,
+              "name": "얼티밋XX칼리파"
             }
           ],
           "in_cat_guide": null,
@@ -37308,7 +37694,7 @@
           ],
           "in_cat_guide": null,
           "max_level": 50,
-          "max_plus_level": 35,
+          "max_plus_level": 40,
           "rarity_code": 1,
           "unit_id": 213
         },
@@ -40948,6 +41334,10 @@
             {
               "form": 2,
               "name": "벼락의 정령왕 기가볼트"
+            },
+            {
+              "form": 3,
+              "name": "벼락의 대정령 테라볼타"
             }
           ],
           "in_cat_guide": null,
@@ -47501,6 +47891,10 @@
             {
               "form": 1,
               "name": "분노의 알리칸토"
+            },
+            {
+              "form": 2,
+              "name": "지략의 알리칸토"
             }
           ],
           "in_cat_guide": null,
@@ -48770,7 +49164,7 @@
           ],
           "in_cat_guide": null,
           "max_level": 50,
-          "max_plus_level": 20,
+          "max_plus_level": 25,
           "rarity_code": 1,
           "unit_id": 831
         },
@@ -49191,11 +49585,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "바리스타 냥코"
             },
             {
               "form": 1,
-              "name": null
+              "name": "실버 냥코"
             }
           ],
           "in_cat_guide": null,
@@ -49208,11 +49602,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "사령관 냥코"
             },
             {
               "form": 1,
-              "name": null
+              "name": "골드 냥코"
             }
           ],
           "in_cat_guide": null,
@@ -49340,11 +49734,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "PAC-MAN"
             },
             {
               "form": 1,
-              "name": null
+              "name": "PAC-MAN 고양이"
             }
           ],
           "in_cat_guide": null,
@@ -49357,11 +49751,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "고양이 Blinky"
             },
             {
               "form": 1,
-              "name": null
+              "name": "고양이 Blinky CC"
             }
           ],
           "in_cat_guide": null,
@@ -49374,11 +49768,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "고양이 Inky"
             },
             {
               "form": 1,
-              "name": null
+              "name": "고양이 Inky CC"
             }
           ],
           "in_cat_guide": null,
@@ -49484,11 +49878,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "류이치"
             },
             {
               "form": 1,
-              "name": null
+              "name": "류이치 & 류지"
             }
           ],
           "in_cat_guide": null,
@@ -49509,11 +49903,207 @@
           "max_plus_level": 0,
           "rarity_code": 4,
           "unit_id": 875
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 0,
+          "rarity_code": 4,
+          "unit_id": 876
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "이나바의 흰 토끼"
+            },
+            {
+              "form": 1,
+              "name": "메가 샤크 VS 흰 토끼"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 877
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 878
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 879
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 880
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 9,
+          "rarity_code": 5,
+          "unit_id": 881
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 882
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 883
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 884
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 885
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "유구한 모험가 이터니스"
+            },
+            {
+              "form": 1,
+              "name": "진리의 탐구자 이터니스"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 886
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 0,
+          "rarity_code": 4,
+          "unit_id": 887
         }
       ]
     },
     {
-      "dataset_tag": "tw-15.6.1",
+      "dataset_tag": "tw-16.0.0",
       "field_status": {
         "form_name": "single-source",
         "forms": "single-source",
@@ -49523,7 +50113,7 @@
         "rarity_code": "single-source",
         "rarity_label": "unverified"
       },
-      "game_version": "15.6.1",
+      "game_version": "16.0.0",
       "independence_unproven": {
         "form_name": false,
         "forms": false,
@@ -52779,6 +53369,10 @@
             {
               "form": 2,
               "name": "冥界卡莉法ＸＸ"
+            },
+            {
+              "form": 3,
+              "name": "究極卡莉法ＸＸ"
             }
           ],
           "in_cat_guide": null,
@@ -53833,7 +54427,7 @@
           ],
           "in_cat_guide": null,
           "max_level": 50,
-          "max_plus_level": 35,
+          "max_plus_level": 40,
           "rarity_code": 1,
           "unit_id": 213
         },
@@ -53943,11 +54537,11 @@
           "forms": [
             {
               "form": 0,
-              "name": "艾倫‧歐尼爾"
+              "name": "艾倫・歐尼爾"
             },
             {
               "form": 1,
-              "name": "艾倫‧歐尼爾CC"
+              "name": "艾倫・歐尼爾CC"
             }
           ],
           "in_cat_guide": null,
@@ -57473,6 +58067,10 @@
             {
               "form": 2,
               "name": "天雷精靈王基加波特"
+            },
+            {
+              "form": 3,
+              "name": "天雷大精靈泰拉波特"
             }
           ],
           "in_cat_guide": null,
@@ -64026,6 +64624,10 @@
             {
               "form": 1,
               "name": "武神・明智光秀"
+            },
+            {
+              "form": 2,
+              "name": "智謀武神・明智光秀"
             }
           ],
           "in_cat_guide": null,
@@ -65278,7 +65880,7 @@
           ],
           "in_cat_guide": null,
           "max_level": 50,
-          "max_plus_level": 20,
+          "max_plus_level": 25,
           "rarity_code": 1,
           "unit_id": 831
         },
@@ -65699,11 +66301,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "咖啡師貓"
             },
             {
               "form": 1,
-              "name": null
+              "name": "銀戰士貓"
             }
           ],
           "in_cat_guide": null,
@@ -65716,11 +66318,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "司令官貓"
             },
             {
               "form": 1,
-              "name": null
+              "name": "金戰士貓"
             }
           ],
           "in_cat_guide": null,
@@ -65835,7 +66437,7 @@
             },
             {
               "form": 1,
-              "name": "真AssassinCC"
+              "name": "真Assassin CC"
             }
           ],
           "in_cat_guide": null,
@@ -65848,11 +66450,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "PAC-MAN"
             },
             {
               "form": 1,
-              "name": null
+              "name": "PAC-MAN貓"
             }
           ],
           "in_cat_guide": null,
@@ -65865,11 +66467,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "Blinky貓"
             },
             {
               "form": 1,
-              "name": null
+              "name": "Blinky貓CC"
             }
           ],
           "in_cat_guide": null,
@@ -65882,11 +66484,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "Inky貓"
             },
             {
               "form": 1,
-              "name": null
+              "name": "Inky貓CC"
             }
           ],
           "in_cat_guide": null,
@@ -65992,11 +66594,11 @@
           "forms": [
             {
               "form": 0,
-              "name": null
+              "name": "龍一"
             },
             {
               "form": 1,
-              "name": null
+              "name": "龍一＆龍二"
             }
           ],
           "in_cat_guide": null,
@@ -66017,6 +66619,202 @@
           "max_plus_level": 0,
           "rarity_code": 4,
           "unit_id": 875
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 0,
+          "rarity_code": 4,
+          "unit_id": 876
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "因幡的白兔"
+            },
+            {
+              "form": 1,
+              "name": "巨鯊戰白兔"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 877
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 878
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 879
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 880
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 9,
+          "rarity_code": 5,
+          "unit_id": 881
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 882
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 883
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 884
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            },
+            {
+              "form": 1,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 50,
+          "max_plus_level": 0,
+          "rarity_code": 1,
+          "unit_id": 885
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": "永恆的冒險者艾塔妮絲"
+            },
+            {
+              "form": 1,
+              "name": "真理的探究者艾塔妮絲"
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 70,
+          "rarity_code": 4,
+          "unit_id": 886
+        },
+        {
+          "forms": [
+            {
+              "form": 0,
+              "name": null
+            }
+          ],
+          "in_cat_guide": null,
+          "max_level": 60,
+          "max_plus_level": 0,
+          "rarity_code": 4,
+          "unit_id": 887
         }
       ]
     }

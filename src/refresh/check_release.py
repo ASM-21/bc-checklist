@@ -10,7 +10,10 @@ Used by .github/workflows/refresh.yml. Steps:
      tag differs from the current one, download those zips (checking the
      asset's sha256 digest when the API gives one) and run the builder with
      all its gates (src/refresh/build_units.py).
-  4. Write outputs for the workflow: changed, title, failure_key; and a pull
+  4. Copy the inputs the tests check the list against (samples, the data
+     dictionary, provenance) into docs/inputs/bc-dataset/ from the same zips
+     (src/refresh/inputs_copy.py), so the list and its inputs move together.
+  5. Write outputs for the workflow: changed, title, failure_key; and a pull
      request body in .cache/refresh/pr-body.md.
 
 Nothing is written when a region has no tagged release yet, when nothing
@@ -35,7 +38,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from src.refresh import build_units
+from src.refresh import build_units, inputs_copy
 from src.refresh.contracts import ROOT, UNITS_PATH
 from tools.polite_http import FetchError, PoliteClient
 from tools.stable_json import dumps, write_text_if_changed
@@ -98,7 +101,8 @@ def _download(client: PoliteClient, asset: dict[str, Any], dest: Path) -> str:
 
 
 def run(client: PoliteClient, *, dry_run: bool, out: Path,
-        work: Path = WORK) -> dict[str, Any]:
+        work: Path = WORK, inputs: Path | None = None) -> dict[str, Any]:
+    """inputs: the docs/inputs/bc-dataset folder to update with the list, or None."""
     try:
         releases = client.get(API).json()
     except (FetchError, ValueError) as exc:
@@ -113,11 +117,12 @@ def run(client: PoliteClient, *, dry_run: bool, out: Path,
     if decision != "build" or dry_run:
         return result
     regions = [b["region"] for b in current.get("regions", [])] or sorted(best)
-    sources, tags, hashes = [], {}, []
+    sources, tags, hashes, digests = [], {}, [], {}
     for region in regions:
         info = best[region]
         dest = work / f"{info['tag']}.zip"
-        hashes.append(f"{info['asset']['name']}: sha256 {_download(client, info['asset'], dest)}")
+        digests[region] = _download(client, info["asset"], dest)
+        hashes.append(f"{info['asset']['name']}: sha256 {digests[region]}")
         sources.append(dest)
         tags[region] = info["tag"]
     retrieved = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -127,6 +132,9 @@ def run(client: PoliteClient, *, dry_run: bool, out: Path,
     notes += build_units.change_gate(current or None, units, 2.0, False)
     changed = write_text_if_changed(units_path, dumps(units))
     changed |= write_text_if_changed(out / "PROVENANCE.json", dumps(prov))
+    if inputs is not None:
+        changed |= inputs_copy.update_inputs(dict(zip(regions, sources, strict=True)), tags,
+                                             digests, retrieved, inputs)
     result.update(changed=changed, tags=units["dataset_tag"], notes=notes + hashes)
     return result
 
@@ -154,7 +162,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     code, key, result = 0, None, {}
     try:
-        result = run(PoliteClient(), dry_run=args.dry_run, out=args.out)
+        inputs = inputs_copy.INPUTS_DIR if args.out == UNITS_PATH.parent else None
+        result = run(PoliteClient(), dry_run=args.dry_run, out=args.out, inputs=inputs)
         for note in result["notes"]:
             print(f"note: {note}")
         print(f"check_release: {result['decision']}"

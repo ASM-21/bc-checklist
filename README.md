@@ -3,7 +3,7 @@
 bc-checklist is a private, offline collection checklist for The Battle Cats (EN, JP, KR and TW): tick the cats and forms you own, note levels, keep a wishlist, and see what you are missing.
 It runs in your browser as an installable web app. Nothing is uploaded, and there is no account.
 
-<!-- caveat:stale-data -->**Data status:** the unit list is <!-- claim:units-data-version -->bc-dataset en-15.6.1,jp-15.7.2,kr-15.6.1,tw-15.6.1<!-- /claim -->, from game versions <!-- claim:units-region-versions -->en 15.6.1, jp 15.7.2, kr 15.6.1, tw 15.6.1<!-- /claim -->. These are the versions in bc-dataset's newest releases when the list was last rebuilt; cats the game adds later are missing until bc-dataset publishes a newer release and the weekly refresh picks it up.
+<!-- caveat:stale-data -->**Data status:** the unit list is <!-- claim:units-data-version -->bc-dataset en-16.0.0,jp-16.1.0,kr-16.0.0,tw-16.0.0<!-- /claim -->, from game versions <!-- claim:units-region-versions -->en 16.0.0, jp 16.1.0, kr 16.0.0, tw 16.0.0<!-- /claim -->. These are the versions in bc-dataset's newest releases when the list was last rebuilt; cats the game adds later are missing until bc-dataset publishes a newer release and the weekly refresh picks it up.
 
 > This tool never asks for your transfer code or confirmation code. Never enter them anywhere.
 
@@ -26,10 +26,10 @@ The unit list in this repo, as `make claims` reads it from `site/data/units.json
 
 | Region | Game version | Units | Forms | Units with no name in the data |
 |---|---|---|---|---|
-| EN | <!-- claim:en-version -->15.6.1<!-- /claim --> | <!-- claim:units-en-count -->874<!-- /claim --> | <!-- claim:forms-en-count -->2155<!-- /claim --> | <!-- claim:nameless-en-count -->119<!-- /claim --> |
-| JP | <!-- claim:jp-version -->15.7.2<!-- /claim --> | <!-- claim:units-jp-count -->870<!-- /claim --> | <!-- claim:forms-jp-count -->2153<!-- /claim --> | <!-- claim:nameless-jp-count -->30<!-- /claim --> |
-| KR | <!-- claim:kr-version -->15.6.1<!-- /claim --> | <!-- claim:units-kr-count -->875<!-- /claim --> | <!-- claim:forms-kr-count -->2157<!-- /claim --> | <!-- claim:nameless-kr-count -->104<!-- /claim --> |
-| TW | <!-- claim:tw-version -->15.6.1<!-- /claim --> | <!-- claim:units-tw-count -->874<!-- /claim --> | <!-- claim:forms-tw-count -->2154<!-- /claim --> | <!-- claim:nameless-tw-count -->95<!-- /claim --> |
+| EN | <!-- claim:en-version -->16.0.0<!-- /claim --> | <!-- claim:units-en-count -->886<!-- /claim --> | <!-- claim:forms-en-count -->2180<!-- /claim --> | <!-- claim:nameless-en-count -->123<!-- /claim --> |
+| JP | <!-- claim:jp-version -->16.1.0<!-- /claim --> | <!-- claim:units-jp-count -->880<!-- /claim --> | <!-- claim:forms-jp-count -->2174<!-- /claim --> | <!-- claim:nameless-jp-count -->31<!-- /claim --> |
+| KR | <!-- claim:kr-version -->16.0.0<!-- /claim --> | <!-- claim:units-kr-count -->887<!-- /claim --> | <!-- claim:forms-kr-count -->2182<!-- /claim --> | <!-- claim:nameless-kr-count -->108<!-- /claim --> |
+| TW | <!-- claim:tw-version -->16.0.0<!-- /claim --> | <!-- claim:units-tw-count -->886<!-- /claim --> | <!-- claim:forms-tw-count -->2179<!-- /claim --> | <!-- claim:nameless-tw-count -->99<!-- /claim --> |
 
 <!-- caveat:completion-counts-all -->Completion counts every unit in the region's list. The in-game Cat Guide shows fewer, because the data does not yet say which units the Cat Guide shows; units with no name are mostly entries outside the Cat Guide. The app says this on screen. When bc-dataset publishes that flag, the app switches to counting Cat Guide units without a code change.
 
