@@ -9,6 +9,9 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- The README links the live app and shows one screenshot of it
+  (docs/img/site-units.png, D58).
+
 - The unit list is rebuilt from bc-dataset's 16.x releases (en-16.0.0,
   jp-16.1.0, kr-16.0.0, tw-16.0.0): 12 new cats in EN, KR and TW and 10 in JP,
   none removed. Saved profiles keep everything they had.
