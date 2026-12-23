@@ -9,9 +9,11 @@ It runs in your browser as an installable web app. Nothing is uploaded, and ther
 
 ## Use it in 30 seconds
 
-1. Open the app at https://asm-21.github.io/bc-checklist/ (live once the repo is published; see docs/LAUNCH_CHECKLIST.md).
+1. Open the app at https://asm-21.github.io/bc-checklist/.
 2. Create a profile: give it a name and pick your game region.
 3. Tick "Owned" or a form chip on each cat you have. Export a backup now and then.
+
+![The unit list of an EN profile: search and filters at the top, then each cat with its Owned box, its rarity, a wishlist button and one chip per form.](docs/img/site-units.png)
 
 To try it from a copy of this repo, serve the `site` folder and open the address it prints (this example stops the server after 3 seconds):
 
