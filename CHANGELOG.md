@@ -7,6 +7,14 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+### Fixed
+
+- tests/js/layout.test.js no longer hangs `node --test` (and so `make test`
+  and `make verify`) on a machine where Playwright is installed but its
+  Chromium is not. It now skips with a note there, as D56 intends, and if
+  Chromium fails to start it fails at once instead of leaving its test
+  server open.
+
 ### Changed
 
 - The README links the live app and shows one screenshot of it
